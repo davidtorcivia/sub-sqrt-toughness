@@ -57,7 +57,7 @@ Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, let
 \begin{enumerate}[label=(\arabic*)]
   \item \emph{(Potential robust-diameter decomposition.)} Let $f \ge 1$ and $D \ge 30\ell\lambda$ be integers. There exists a set $Z$ with $Z_0 \subseteq Z \subseteq V(K)$ such that $K - Z$ is nonempty, every connected component of $K - Z$ satisfies $\mathrm{Robust}(D, f)$, and writing $M := c(K - Z) \ge 1$,
   \begin{equation}\label{eq:decomp-potential}
-    |Z| \;\le\; |Z_0| + f(M - 1) + \frac{10\ell\lambda}{D}\,|K|.
+    |Z| \;\le\; |Z_0| + f(M - 1) + \frac{12\ell\lambda}{D}\,|K|.
   \end{equation}
   \item \emph{(One-shot plain-diameter ball-carving.)} Let $D \ge 8\ell$ be an integer. There exists a set $Z$ with $Z_0 \subseteq Z \subseteq V(K)$ such that $K - Z$ is nonempty, every connected component of $K - Z$ has diameter at most $D$, and
   \begin{equation}\label{eq:decomp-oneshot}
@@ -71,11 +71,11 @@ Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, let
 We prove~(1) and~(2) in turn.
 
 \medskip\noindent\emph{Proof of~(1).}
-Since $n \ge 5$, we have $\ell = \ln n > 1.609$ and $\lambda = \ln\ell > 0.475$, so $D \ge 30\ell\lambda > 22$. In particular, $D \ge 23 \ge 5$, so $r := \lfloor D / 2 \rfloor$ satisfies
+Since $n \ge 5$, we have $\ell = \ln n > 1.609$ and $\lambda = \ln\ell > 0.475$, so $D \ge 30\ell\lambda > 22$. In particular, $D \ge 23 \ge 3$, so $r := \lfloor D / 2 \rfloor$ satisfies
 \[
-  r \;\ge\; \frac{D - 1}{2} \;=\; \frac{2}{5} D + \frac{D - 5}{10} \;\ge\; \frac{2}{5} D \;\ge\; 12\ell\lambda.
+  r \;\ge\; \frac{D - 1}{2} \;\ge\; \frac{D}{3} \;\ge\; 10\ell\lambda.
 \]
-Put $\theta := 2\lambda / r$. Then $0 < \theta \le 1 / (6\ell) < 1$ and $\theta\ell \le 1/6 < 1$.
+Put $\theta := 2\lambda / r$. Then $0 < \theta \le 1 / (5\ell) < 1$ and $\theta\ell \le 1/5 < 1$.
 
 Initialize $Z := Z_0$ and track the potential
 \[
@@ -116,7 +116,7 @@ We claim that $\psi_j - \psi_{j+1} \le \theta \psi_j$ for some $j \in \{0, \dots
 \]
 where the final inequality holds because $n \ge 5 > e^{1/\ln 2}$, a contradiction. Choose such an index $j \in \{0, \dots, r - 1\}$ and set $\partial := B_{j+1} \setminus B_j$. Then $\partial \neq \varnothing$ and
 \[
-  \ln\!\left(\frac{n_{j+1}}{n_j}\right) \;=\; \psi_j - \psi_{j+1} \;\le\; \theta \psi_j \;\le\; \theta \psi_0 \;\le\; \theta\ell \;\le\; \frac{1}{6} \;<\; 1.
+  \ln\!\left(\frac{n_{j+1}}{n_j}\right) \;=\; \psi_j - \psi_{j+1} \;\le\; \theta \psi_j \;\le\; \theta \psi_0 \;\le\; \theta\ell \;\le\; \frac{1}{5} \;<\; 1.
 \]
 Using $e^\zeta - 1 \le 2\zeta$ for $\zeta \in [0, 1]$ (by convexity, since $e - 1 < 2$), we obtain
 \[
@@ -136,7 +136,7 @@ Hence $|\partial| \le 2\theta\,\Delta\Phi$, proving~(ii).
 
 At each iteration, add $F \cup \partial$ from Claim~\ref{cl:potential-step} to $Z$. By~(i), every step deletes at least one vertex, keeps $K - Z$ nonempty, and increases $c(K - Z)$ by at least $1$. Thus the procedure terminates after at most $M - c(K - Z_0) \le M - 1$ steps, where $M := c(K - Z) \ge 1$, and the witness sets $F$ contribute at most $f(M - 1)$ vertices to $Z$. Because $\Phi(K - Z_0) \le |K|\ln|K| \le |K|\ell$ and $\Phi \ge 0$ throughout, summing Claim~\ref{cl:potential-step}(ii) over all steps bounds the total contribution of the layer sets $\partial$ by
 \[
-  2\theta |K|\ell \;=\; \frac{4\ell\lambda}{r}\,|K| \;\le\; \frac{4\ell\lambda}{(2/5)D}\,|K| \;=\; \frac{10\ell\lambda}{D}\,|K|,
+  2\theta |K|\ell \;=\; \frac{4\ell\lambda}{r}\,|K| \;\le\; \frac{4\ell\lambda}{D/3}\,|K| \;=\; \frac{12\ell\lambda}{D}\,|K|,
 \]
 which yields~\eqref{eq:decomp-potential}.
 
@@ -332,7 +332,7 @@ Finally, taking $F = \varnothing$ in $\mathrm{Robust}(D_0, s_0)$ yields $\diam(J
 Combining Lemma~\ref{lem:decomp}(1) and Lemma~\ref{lem:local-switch} yields both a static upper bound on vertices lacking small simple absorbers and an iterative local peeling procedure.
 
 \begin{lemma}[Static bad-vertex bound and iterative local peeling]\label{lem:peeling}
-Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and set $D_* := \lceil 30\ell\lambda \rceil$ and $s_* := 100(D_* + 2)^2$. Let $G^*$ be a graph on at most $n$ vertices, and let $f_0 \ge s_*$ be an integer.
+Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and set $D_* := \lceil 36\ell\lambda \rceil$ and $s_* := 100(D_* + 2)^2$. Let $G^*$ be a graph on at most $n$ vertices, and let $f_0 \ge s_*$ be an integer.
 \begin{enumerate}[label=(\arabic*)]
   \item \emph{(Static bad-vertex bound.)} Suppose $S \subseteq V(G^*)$ has the property that for every $w \in S$, there exists a set $F_w \subseteq V(G^*) \setminus \{w\}$ with $|F_w| \le f_0$ such that $G^*[S] - (F_w \cap S)$ contains no simple absorber for $w$ of support size at most $s_*$. Then
   \[
@@ -350,12 +350,12 @@ Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and
 \setcounter{claim}{0}\stepcounter{claimblock}
 We prove~(1) and~(2)(a) simultaneously. Let $S \subseteq V(G^*)$ be either the given set in~(1) or the removed set $B_{\mathrm{loc}}$ in~(2). If $S = \varnothing$, then $|S| = 0 \le 5 f_0\,\alpha(G^*[S])$ holds trivially. Assume therefore that $S \neq \varnothing$, and put $H_S := G^*[S]$.
 
-Apply Lemma~\ref{lem:decomp}(1) to $H_S$ with $Z_0 := \varnothing$, $D := D_*$, and $f := f_0 + s_* \ge 1$. This produces a set $Z \subseteq S$ with $H_S - Z$ nonempty and $M := c(H_S - Z) \ge 1$ components, each satisfying $\mathrm{Robust}(D_*, f_0 + s_*)$, such that
+Apply Lemma~\ref{lem:decomp}(1) to $H_S$ with $Z_0 := \varnothing$, $D := D_* \ge 36\ell\lambda \ge 30\ell\lambda$, and $f := f_0 + s_* \ge 1$. This produces a set $Z \subseteq S$ with $H_S - Z$ nonempty and $M := c(H_S - Z) \ge 1$ components, each satisfying $\mathrm{Robust}(D_*, f_0 + s_*)$, such that
 \begin{equation}\label{eq:peel-Z}
-  |Z| \;\le\; (f_0 + s_*)(M - 1) + \frac{10\ell\lambda}{D_*}\,|S|
+  |Z| \;\le\; (f_0 + s_*)(M - 1) + \frac{12\ell\lambda}{D_*}\,|S|
   \;\le\; (f_0 + s_*) M + \frac{1}{3}\,|S|,
 \end{equation}
-using $D_* \ge 30\ell\lambda$. Call a component $J$ of $H_S - Z$ \emph{near-bipartite} if there exists $U_J \subseteq V(J)$ with $|U_J| \le f_0 + 3$ such that $J - U_J$ is bipartite, and let $\mathcal{J}_{\mathrm{bip}}$ be the set of near-bipartite components of $H_S - Z$.
+using $D_* \ge 36\ell\lambda$. Call a component $J$ of $H_S - Z$ \emph{near-bipartite} if there exists $U_J \subseteq V(J)$ with $|U_J| \le f_0 + 3$ such that $J - U_J$ is bipartite, and let $\mathcal{J}_{\mathrm{bip}}$ be the set of near-bipartite components of $H_S - Z$.
 
 \begin{claim}\label{cl:peel-bip}
 We have $M \le \alpha(H_S)$ and $\sum_{J \in \mathcal{J}_{\mathrm{bip}}} |J| \le (f_0 + 5)\alpha(H_S)$.

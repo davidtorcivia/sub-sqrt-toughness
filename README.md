@@ -20,10 +20,10 @@ Toolchain: `leanprover/lean4:v4.33.1` with Mathlib `v4.33.1`. All six modules ar
 | Module | Lines | Formalized Deterministic Components |
 |---|---:|---|
 | [`SubSqrtToughness/Defs.lean`](SubSqrtToughness/Defs.lean) | 1,072 | Toughness, robust diameter, simple absorbers, Lemma 2.3, Hamilton-connectedness predicates, classical `Prop` interfaces |
-| [`SubSqrtToughness/Decomposition.lean`](SubSqrtToughness/Decomposition.lean) | 1,821 | Lemma 2.4(1) potential robust-diameter decomposition (layer coeff. 12) and Lemma 2.4(2) one-shot ball-carving (exact coeff. 6) |
+| [`SubSqrtToughness/Decomposition.lean`](SubSqrtToughness/Decomposition.lean) | 1,821 | Lemma 2.4(1) potential robust-diameter decomposition (exact coeff. 12) and Lemma 2.4(2) one-shot ball-carving (exact coeff. 6) |
 | [`SubSqrtToughness/ReflectionSwitch.lean`](SubSqrtToughness/ReflectionSwitch.lean) | 2,136 | Lemma 2.5 local $\mathbb{Z}/(2k)$ reflection switch and ported Hall-cloning rooted absorber helper |
 | [`SubSqrtToughness/ClosureAndGallai.lean`](SubSqrtToughness/ClosureAndGallai.lean) | 2,279 | `MultiPathAbsorber`, Lemma 4.1 exact Gallai halving, Lemma 4.2 deterministic multi-path closure, Corollary 1.2 deletion wrapper |
-| [`SubSqrtToughness/MultiPathCascade.lean`](SubSqrtToughness/MultiPathCascade.lean) | 2,733 | Lemma 2.6 peeling ($D_* \ge 36\ell\lambda$), finite-budget Theorem 1.3 (`linear_multiPath_rooted_absorber`), Lemma 3.1 cascade, Haxell packings, and `hamiltonConnected_of_twoStageCertificate` / `jHamiltonConnected_of_twoStageCertificate` |
+| [`SubSqrtToughness/MultiPathCascade.lean`](SubSqrtToughness/MultiPathCascade.lean) | 2,733 | Lemma 2.6 peeling (exact $D_* \ge 36\ell\lambda$), finite-budget Theorem 1.3 (`linear_multiPath_rooted_absorber`), Lemma 3.1 cascade, Haxell packings, and `hamiltonConnected_of_twoStageCertificate` / `jHamiltonConnected_of_twoStageCertificate` |
 | [`SubSqrtToughness/PathOfCliques.lean`](SubSqrtToughness/PathOfCliques.lean) | 1,496 | Proposition 1.4 exact-order-$n$ family (`proposition_1_4_exact_order`), exact toughness $u$, $\kappa = 2u < \alpha$, Erdős–Hajnal $1/4$, and simple-absorber upper/lower bounds |
 
 The probabilistic two-stage sampling claim (Claim 1 of Theorem 1.1), asymptotic parameter specializations, and the multi-path extension of the Proposition 1.4(2) lower bound are proved in the manuscript (`paper/main.pdf`).
