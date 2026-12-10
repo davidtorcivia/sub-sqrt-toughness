@@ -4,10 +4,10 @@ import Mathlib.Tactic.Ring
 import SubSqrtToughness.Defs
 
 /-!
-# Exact-Toughness Path-of-Cliques Family (Proposition 1.3)
+# Exact-Toughness Path-of-Cliques Family (Proposition 1.4)
 
 Formalization of the exact-toughness path-of-cliques family `pathOfCliquesGraph` establishing
-Proposition 1.3 of the paper:
+Proposition 1.4 of the paper:
 
 1. **Construction (`pathOfCliquesGraph`):**
    Given parameters `u`, `m`, `L` and bag sizes `bagSize : Fin m → ℕ`, build the graph on
@@ -25,9 +25,9 @@ Proposition 1.3 of the paper:
    Constructs an explicit absorber `S` for `w = none` with `S.card = 2 * L + 2`.
 5. **Hereditary Erdős–Hajnal exponent `1/4` (`pathOfCliques_erdos_hajnal`):**
    Every induced subgraph `H = G.induce U` satisfies `U.card ≤ (max (indepNum H) (cliqueNum H)) ^ 4`.
-6. **Exact-order `n` instantiation (`proposition_1_3_exact_order`):**
+6. **Exact-order `n` instantiation (`proposition_1_4_exact_order`):**
    Instantiates the family on exactly `n` vertices for `u ≥ 2` and `n ≥ 32 * u^2`, yielding all
-   quantitative assertions of Proposition 1.3.
+   quantitative assertions of Proposition 1.4 (with the lower bound stated for simple absorbers).
 -/
 
 namespace SubSqrtToughness
@@ -1352,7 +1352,7 @@ theorem pathOfCliques_erdos_hajnal {u m L : ℕ} {bagSize : Fin m → ℕ}
 
 end ErdosHajnal
 
-/-! ## 6. Exact-Order `n` Instantiation (Proposition 1.3) -/
+/-! ## 6. Exact-Order `n` Instantiation (Proposition 1.4) -/
 
 section ExactOrder
 
@@ -1397,16 +1397,17 @@ lemma exactOrder_card {u m n : ℕ} (hm1 : 1 ≤ m) (hn1 : 1 ≤ n) (hmn : 4 * u
   rw [hsplit, hlast, hsum_rest]
   omega
 
-/-- **Proposition 1.3 (Exact-order `n` path-of-cliques instantiation):**
+/-- **Proposition 1.4 (Exact-order `n` path-of-cliques instantiation):**
 For every `u ≥ 2` and `n ≥ 32 * u^2`, setting `m = ⌊(n - 1) / (4u)⌋` and
 `L = ⌊(m - 1) / (2u - 1)⌋`, the path-of-cliques graph `G` with bag profile
 `exactOrderBagSize u m n` has exact order `n` and satisfies:
-1. exact toughness `u` (`IsTough G u` and `∀ ε > 0, ¬ IsTough G (u + ε)`), minimum cut size `2u`,
-   and `2u < α(G)`;
-2. every absorber `S` for `w = none` satisfies `L + 1 ≤ S.card` and `n < 16 * u^2 * S.card`, while
-   there exists an absorber `S` for `w = none` with `S.card = 2 * L + 2` and `u^2 * S.card < n`;
+1. exact toughness `u` (`IsTough G u` and `∀ ε > 0, ¬ IsTough G (u + ε)`) and `2u < α(G)`
+   (minimum cut size `2u` is proved separately in Section 2);
+2. every simple absorber `S` for `w = none` satisfies `L + 1 ≤ S.card` and `n < 16 * u^2 * S.card`,
+   while there exists a simple absorber `S` for `w = none` with `S.card = 2 * L + 2` and
+   `u^2 * S.card < n`;
 3. every induced subgraph `H = G.induce U` satisfies `U.card ≤ (max (indepNum H) (cliqueNum H)) ^ 4`. -/
-theorem proposition_1_3_exact_order {u n : ℕ} (hu : 2 ≤ u) (hn : 32 * u ^ 2 ≤ n) :
+theorem proposition_1_4_exact_order {u n : ℕ} (hu : 2 ≤ u) (hn : 32 * u ^ 2 ≤ n) :
     let m := (n - 1) / (4 * u)
     let L := (m - 1) / (2 * u - 1)
     let bagSize := exactOrderBagSize u m n

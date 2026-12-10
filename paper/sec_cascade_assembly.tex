@@ -19,29 +19,29 @@ Then there exist a partition $V(H_1) = G_{\mathrm{all}} \sqcup B_{\mathrm{ex}}$ 
 \end{lemma}
 
 \begin{proof}
-Set $A_0 := V(H_1)$. For $r = 1, \dots, r_{\mathrm{cas}}$ sequentially, execute Round~$r$ on $A_{r-1}$ as follows. Initialize $\operatorname{load}_r(z) := 0$ for all $z \in V(H_1)$, together with $F_r := \varnothing$, $G_r := \varnothing$, and $B_r^{\mathrm{raw}} := \varnothing$, and process the vertices $w \in A_{r-1}$ in a fixed order.
+Set $X_0 := V(H_1)$. For $r = 1, \dots, r_{\mathrm{cas}}$ sequentially, execute Round~$r$ on $X_{r-1}$ as follows. Initialize $\operatorname{load}_r(z) := 0$ for all $z \in V(H_1)$, together with $F_r := \varnothing$, $G_r := \varnothing$, and $B_r^{\mathrm{raw}} := \varnothing$, and process the vertices $w \in X_{r-1}$ in a fixed order.
 
-When processing $w \in A_{r-1}$, test whether $H_1$ contains $m_{\mathrm{abs}}$ simple absorbers for $w$ on pairwise disjoint supports $A_w^{(1)}, \dots, A_w^{(m_{\mathrm{abs}})} \subseteq V(H_1) \setminus (F_r \cup \{w\})$, each of size at most $s_*$ (here the absorbing paths use root edges incident with $w$ in the ambient graph $H_1$, while the supports themselves lie inside $H_1 - (F_r \cup \{w\})$). If such absorbers exist, add $w$ to $G_r$, record $\mathcal{A}_w := \{A_w^{(1)}, \dots, A_w^{(m_{\mathrm{abs}})}\}$, increment $\operatorname{load}_r(z)$ by $1$ for every $z \in \bigcup_{j=1}^{m_{\mathrm{abs}}} A_w^{(j)}$, and add to $F_r$ every vertex $z$ whose load reaches $L_{\max}$. Otherwise, add $w$ to $B_r^{\mathrm{raw}}$. At the end of Round~$r$, denote the final saturated set by $F_r^{\mathrm{end}}$ and define
+When processing $w \in X_{r-1}$, test whether $H_1$ contains $m_{\mathrm{abs}}$ simple absorbers for $w$ on pairwise disjoint supports $A_w^{(1)}, \dots, A_w^{(m_{\mathrm{abs}})} \subseteq V(H_1) \setminus (F_r \cup \{w\})$, each of size at most $s_*$ (here the absorbing paths use root edges incident with $w$ in the ambient graph $H_1$, while the supports themselves lie inside $H_1 - (F_r \cup \{w\})$). If such absorbers exist, add $w$ to $G_r$, record $\mathcal{A}_w := \{A_w^{(1)}, \dots, A_w^{(m_{\mathrm{abs}})}\}$, increment $\operatorname{load}_r(z)$ by $1$ for every $z \in \bigcup_{j=1}^{m_{\mathrm{abs}}} A_w^{(j)}$, and add to $F_r$ every vertex $z$ whose load reaches $L_{\max}$. Otherwise, add $w$ to $B_r^{\mathrm{raw}}$. At the end of Round~$r$, denote the final saturated set by $F_r^{\mathrm{end}}$ and define
 \[
   B_r \;:=\; B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}
   \qquad\text{and}\qquad
-  A_r \;:=\; B_r^{\mathrm{raw}} \cap F_r^{\mathrm{end}}.
+  X_r \;:=\; B_r^{\mathrm{raw}} \cap F_r^{\mathrm{end}}.
 \]
 
 We verify the partition and item~(1). During Round~$r$, whenever $w$ is added to $G_r$, its $m_{\mathrm{abs}}$ supports are pairwise disjoint and avoid $F_r$; hence each vertex $z \in V(H_1)$ has $\operatorname{load}_r(z)$ incremented by at most $1$ per root $w \in G_r$, and once $\operatorname{load}_r(z) = L_{\max}$ the vertex $z$ enters $F_r$ and is never incremented again in Round~$r$. Thus $\operatorname{load}_r(z) \le L_{\max}$ for every $z \in V(H_1)$. Moreover, every $z \in F_r^{\mathrm{end}}$ attains $\operatorname{load}_r(z) = L_{\max}$, while each $w \in G_r$ contributes $\sum_{j=1}^{m_{\mathrm{abs}}} |A_w^{(j)}| \le m_{\mathrm{abs}} s_*$ to $\sum_{z \in V(H_1)} \operatorname{load}_r(z)$. Double counting gives
 \[
-  |A_r| \;\le\; |F_r^{\mathrm{end}}|
+  |X_r| \;\le\; |F_r^{\mathrm{end}}|
   \;\le\; \frac{1}{L_{\max}} \sum_{z \in V(H_1)} \operatorname{load}_r(z)
   \;\le\; \frac{|G_r|\, m_{\mathrm{abs}} s_*}{L_{\max}}
-  \;\le\; \frac{m_{\mathrm{abs}} s_*}{L_{\max}}\,|A_{r-1}|.
+  \;\le\; \frac{m_{\mathrm{abs}} s_*}{L_{\max}}\,|X_{r-1}|.
 \]
 By induction on $r$,
 \[
-  |A_{r_{\mathrm{cas}}}|
-  \;\le\; \left(\frac{m_{\mathrm{abs}} s_*}{L_{\max}}\right)^{r_{\mathrm{cas}}} |A_0|
+  |X_{r_{\mathrm{cas}}}|
+  \;\le\; \left(\frac{m_{\mathrm{abs}} s_*}{L_{\max}}\right)^{r_{\mathrm{cas}}} |X_0|
   \;\le\; \left(\frac{m_{\mathrm{abs}} s_*}{L_{\max}}\right)^{r_{\mathrm{cas}}} n \;<\; 1,
 \]
-so $A_{r_{\mathrm{cas}}} = \varnothing$. Since each round partitions $A_{r-1} = G_r \sqcup B_r \sqcup A_r$, the sets $G_{\mathrm{all}} := \bigsqcup_{r=1}^{r_{\mathrm{cas}}} G_r$ and $B_{\mathrm{ex}} := \bigsqcup_{r=1}^{r_{\mathrm{cas}}} B_r$ form a partition of $V(H_1)$. Because $G_1, \dots, G_{r_{\mathrm{cas}}}$ are pairwise disjoint, every vertex $z \in V(H_1)$ belongs to $\bigcup_{j=1}^{m_{\mathrm{abs}}} A_w^{(j)}$ for at most $\sum_{r=1}^{r_{\mathrm{cas}}} \operatorname{load}_r(z) \le r_{\mathrm{cas}} L_{\max}$ vertices $w \in G_{\mathrm{all}}$, proving~(1).
+so $X_{r_{\mathrm{cas}}} = \varnothing$. Since each round partitions $X_{r-1} = G_r \sqcup B_r \sqcup X_r$, the sets $G_{\mathrm{all}} := \bigsqcup_{r=1}^{r_{\mathrm{cas}}} G_r$ and $B_{\mathrm{ex}} := \bigsqcup_{r=1}^{r_{\mathrm{cas}}} B_r$ form a partition of $V(H_1)$. Because $G_1, \dots, G_{r_{\mathrm{cas}}}$ are pairwise disjoint, every vertex $z \in V(H_1)$ belongs to $\bigcup_{j=1}^{m_{\mathrm{abs}}} A_w^{(j)}$ for at most $\sum_{r=1}^{r_{\mathrm{cas}}} \operatorname{load}_r(z) \le r_{\mathrm{cas}} L_{\max}$ vertices $w \in G_{\mathrm{all}}$, proving~(1).
 
 For item~(2), let $U \subseteq B_{\mathrm{ex}}$ be arbitrary (the bound is trivial if $U = \varnothing$). Choose an index $r \in [r_{\mathrm{cas}}]$ maximizing $|U_r|$, where $U_r := U \cap B_r$, so that $|U_r| \ge |U| / r_{\mathrm{cas}}$. Fix any vertex $w \in U_r$. Because $w \in B_r = B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}$, the vertex $w$ failed to find $m_{\mathrm{abs}}$ pairwise support-disjoint simple absorbers of size at most $s_*$ in $H_1 - F_r^{\mathrm{now}}$, where $F_r^{\mathrm{now}} \subseteq F_r^{\mathrm{end}}$ was the saturated set when $w$ was processed (and $w \notin F_r^{\mathrm{end}}$ implies $w \notin F_r^{\mathrm{now}}$). Since $F_r^{\mathrm{now}} \subseteq F_r^{\mathrm{end}}$, the graph $H_1 - F_r^{\mathrm{end}}$ likewise contains no $m_{\mathrm{abs}}$ pairwise support-disjoint simple absorbers for $w$ of support size at most $s_*$.
 
@@ -71,7 +71,7 @@ Let $F$ be a $1$-tough graph and let $A \subseteq V(F)$. Then $F$ contains at le
 \end{lemma}
 
 \begin{proof}
-If $|A| \le 1$, the claim is vacuous. Assume $|A| \ge 2$. By Gallai's min-max formula for $A$-paths~\cite{Gallai1961} (noting that truncating any path between distinct vertices of $A$ to remove internal vertices of $A$ does not change the maximum number of pairwise vertex-disjoint paths), the maximum number of pairwise vertex-disjoint $A$-paths in $F$ equals
+If $|A| \le 1$, the claim is vacuous. Assume $|A| \ge 2$. By Gallai's min-max formula for $A$-paths~\cite{Gallai1961} (see~\cite[Section~73.1]{Schrijver2003} for the component form), the maximum number of pairwise vertex-disjoint $A$-paths in $F$ equals
 \[
   \min_{Z \subseteq V(F)} \left(|Z| + \sum_{C} \left\lfloor \frac{|V(C) \cap A|}{2} \right\rfloor \right),
 \]
@@ -120,11 +120,11 @@ There exists a simple path $Q$ in $H - R_{m_{\mathrm{lay}}}$ with distinct endpo
 \begin{claimproof}{cl:closure-halving}
 We construct linear forests $\mathcal{F}_0, \mathcal{F}_1, \dots, \mathcal{F}_{m_{\mathrm{lay}} - 1}$ in $H$ such that for each $0 \le i \le m_{\mathrm{lay}} - 1$: (i)~$V_0 \subseteq V(\mathcal{F}_i) \subseteq V_0 \cup \bigcup_{r=1}^i R_r$; (ii)~every path of $\mathcal{P}_{\mathrm{all}}^-$ is a contiguous subpath of $\mathcal{F}_i$; (iii)~every endpoint of every component of $\mathcal{F}_i$ lies in $E_0$; and (iv)~$c(\mathcal{F}_i) \le 2^{m_{\mathrm{lay}} - 1 - i}$. For $i = 0$, these hold by definition of $\mathcal{F}_0$ and~(1), since $c(\mathcal{F}_0) \le |V_0| \le 2^{m_{\mathrm{lay}} - 1}$.
 
-Given $\mathcal{F}_{i-1}$ for some $1 \le i \le m_{\mathrm{lay}} - 1$, if $c(\mathcal{F}_{i-1}) = 1$ we set $\mathcal{F}_i := \mathcal{F}_{i-1}$. Otherwise write $c := c(\mathcal{F}_{i-1}) \ge 2$, choose one endpoint $e_C \in E_0$ from each component $C$ of $\mathcal{F}_{i-1}$, and set $A_i := \{M_i(e_C) : C \in \mathcal{C}(\mathcal{F}_{i-1})\} \subseteq R_i$. By injectivity of $M_i$, $|A_i| = c$. By~(2) and Lemma~\ref{lem:gallai-halving}, $H[R_i]$ contains $\lfloor c/2 \rfloor$ pairwise vertex-disjoint $A_i$-paths. Because $R_i$ is disjoint from $V(\mathcal{F}_{i-1})$, lifting each $A_i$-path with endpoints $M_i(e_C), M_i(e_{C'})$ by appending the edges $e_C M_i(e_C)$ and $M_i(e_{C'}) e_{C'}$ merges $\lfloor c/2 \rfloor$ disjoint pairs of components of $\mathcal{F}_{i-1}$ into longer paths. Every merged component of order at least $2$ retains its other endpoint in $E_0$, while a $1$-vertex component $\{e_C\}$ that acquires degree $1$ retains $e_C \in E_0$ as an endpoint. No existing edges of $\mathcal{F}_{i-1}$ are removed, so~(i)--(iii) persist, and
+Given $\mathcal{F}_{i-1}$ for some $1 \le i \le m_{\mathrm{lay}} - 1$, if $c(\mathcal{F}_{i-1}) = 1$ we set $\mathcal{F}_i := \mathcal{F}_{i-1}$. Otherwise write $q := c(\mathcal{F}_{i-1}) \ge 2$, choose one endpoint $e_C \in E_0$ from each component $C$ of $\mathcal{F}_{i-1}$, and set $A_i := \{M_i(e_C) : C \in \mathcal{C}(\mathcal{F}_{i-1})\} \subseteq R_i$. By injectivity of $M_i$, $|A_i| = q$. By~(2) and Lemma~\ref{lem:gallai-halving}, $H[R_i]$ contains $\lfloor q/2 \rfloor$ pairwise vertex-disjoint $A_i$-paths. Because $R_i$ is disjoint from $V(\mathcal{F}_{i-1})$, lifting each $A_i$-path with endpoints $M_i(e_C), M_i(e_{C'})$ by appending the edges $e_C M_i(e_C)$ and $M_i(e_{C'}) e_{C'}$ merges $\lfloor q/2 \rfloor$ disjoint pairs of components of $\mathcal{F}_{i-1}$ into longer paths. Every merged component of order at least $2$ retains its other endpoint in $E_0$, while a $1$-vertex component $\{e_C\}$ that acquires degree $1$ retains $e_C \in E_0$ as an endpoint. No existing edges of $\mathcal{F}_{i-1}$ are removed, so~(i)--(iii) persist, and
 \[
-  c(\mathcal{F}_i) \;=\; c - \lfloor c/2 \rfloor \;=\; \lceil c/2 \rceil \;\le\; 2^{m_{\mathrm{lay}} - 1 - i},
+  c(\mathcal{F}_i) \;=\; q - \lfloor q/2 \rfloor \;=\; \lceil q/2 \rceil \;\le\; 2^{m_{\mathrm{lay}} - 1 - i},
 \]
-as $c \le 2^{m_{\mathrm{lay}} - i}$. At $i = m_{\mathrm{lay}} - 1$, we obtain $c(\mathcal{F}_{m_{\mathrm{lay}} - 1}) = 1$, giving a single simple path $Q$ in $H - R_{m_{\mathrm{lay}}}$ with $V_0 \subseteq V(Q)$. Since $|V(Q)| \ge |V_0| \ge 2$, its endpoints $q_1, q_2 \in E_0$ are distinct.
+as $q \le 2^{m_{\mathrm{lay}} - i}$. At $i = m_{\mathrm{lay}} - 1$, we obtain $c(\mathcal{F}_{m_{\mathrm{lay}} - 1}) = 1$, giving a single simple path $Q$ in $H - R_{m_{\mathrm{lay}}}$ with $V_0 \subseteq V(Q)$. Since $|V(Q)| \ge |V_0| \ge 2$, its endpoints $q_1, q_2 \in E_0$ are distinct.
 \end{claimproof}
 
 \begin{claim}\label{cl:closure-menger}
@@ -158,9 +158,11 @@ We are ready to prove our main result.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 \setcounter{claim}{0}\stepcounter{claimblock}
-Let $n$ be sufficiently large, write $\ell := \ln n$ and $\lambda := \ln\ell$, and set $t := n^{4/11}\ell^2$. Let $G$ be an $n$-vertex graph with $\tau(G) \ge t + 1$, and fix distinct vertices $u, v \in V(G)$. If $G$ is complete, then $G$ has a Hamilton $u$--$v$ path (as $n \ge 3$). Assume $G$ is noncomplete. By Lemma~\ref{lem:tough-basics}(1), $\delta(G) \ge 2(t + 1)$, so both $u$ and $v$ have at least $2t + 1$ neighbors in $H := G - \{u, v\}$. By Lemma~\ref{lem:tough-basics}(2) with $i = 2$, $H$ is an $(n - 2)$-vertex $t$-tough graph. If $H$ is complete, choose distinct vertices $u' \in N_G(u) \cap V(H)$ and $v' \in N_G(v) \cap V(H)$ (possible since $2t + 1 \ge 2$) and extend a spanning $u'$--$v'$ path of $H$ to $u$ and $v$. We may therefore assume that $H$ is noncomplete; by Lemma~\ref{lem:tough-basics}(1), every nonempty independent set $I \subseteq V(H)$ satisfies $|N_H(I)| \ge t|I|$.
+Let $\eta_1 \in (0, 1]$ and $\eta_2 > 0$ be the absolute constants of Theorem~\ref{thm:chs-input}, and set $a_0 := \eta_1 / 4 \in (0, 1/4]$, so that a $(1/2)$-random induced subgraph of any sufficiently large $N$-vertex $t$-tough graph (with $t/4 = \omega(\ln N)$) is $(a_0 t)$-tough with probability at least $1 - 2^{-\eta_2 t/4}$. Let $n \ge n_{\mathrm{main}}$, where the absolute integer threshold $n_{\mathrm{main}} \ge \max\{5,\, n_1(a_0, 1/8)\}$ (with $n_1$ from Theorem~\ref{thm:linear-absorber}) is chosen large enough that all finite asymptotic inequalities below hold simultaneously: $2\rho < 1$, $\rho s_* \le 1/4$, $D \ge 8\ell$, $m_{\mathrm{abs}} \le 215 r_{\mathrm{cas}} s_* \ell$, \eqref{eq:cascade-shrink}, \eqref{eq:tier2-margin}, the degree-survival and transversal-budget bounds in Claim~\ref{cl:tier1-haxell}, Theorem~\ref{thm:chs-input} at $p = 1/2$ and $p = \sqrt{\ell\lambda / t}$, and the Chernoff and union-bound failure probabilities summing to strictly less than $1$ in Claim~\ref{cl:two-stage-sampling}.
 
-Let $\eta_1 \in (0, 1]$ and $\eta_2 > 0$ be the absolute constants of Theorem~\ref{thm:chs-input}, and set $a_0 := \eta_1 / 4 \in (0, 1]$, so that a $(1/2)$-random induced subgraph of any sufficiently large $N$-vertex $t$-tough graph (with $t/4 = \omega(\ln N)$) is $(a_0 t)$-tough with probability at least $1 - 2^{-\eta_2 t/4}$. Define the parameters
+Write $\ell := \ln n$ and $\lambda := \ln\ell$, and set $t := n^{4/11}\ell^2$. Let $G$ be an $n$-vertex graph with $\tau(G) \ge t + 1$, and fix distinct vertices $u, v \in V(G)$. If $G$ is complete, then $G$ has a Hamilton $u$--$v$ path (as $n \ge 3$). Assume $G$ is noncomplete. By Lemma~\ref{lem:tough-basics}(1), $\delta(G) \ge 2(t + 1)$, so both $u$ and $v$ have at least $2t + 1$ neighbors in $H := G - \{u, v\}$. By Lemma~\ref{lem:tough-basics}(2) with $i = 2$, $H$ is an $(n - 2)$-vertex $t$-tough graph. If $H$ is complete, choose distinct vertices $u' \in N_G(u) \cap V(H)$ and $v' \in N_G(v) \cap V(H)$ (possible since $2t + 1 \ge 2$) and extend a spanning $u'$--$v'$ path of $H$ to $u$ and $v$. We may therefore assume that $H$ is noncomplete; by Lemma~\ref{lem:tough-basics}(1), every nonempty independent set $I \subseteq V(H)$ satisfies $|N_H(I)| \ge t|I|$.
+
+Define the parameters
 \begin{align*}
   D_* &\;:=\; \lceil 30\ell\lambda \rceil, &
   s_* &\;:=\; 100(D_* + 2)^2 \;=\; \Theta(\ell^2 \lambda^2), \\
@@ -206,7 +208,7 @@ Sample the partition in two stages. In Stage~1, independently assign each $v \in
 We bound the failure probability of each event. First consider the unconditional events E1--E5:
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
   \item \emph{E1:} Since $(1/2)^2 t = t/4 = \omega(\ln(n - 2))$, Theorem~\ref{thm:chs-input} applied to each half gives $\Pr[\overline{\mathrm{E1}}] \le 2 \cdot 2^{-\eta_2 t/4} = o(1)$. Note that Theorem~\ref{thm:chs-input} allows complete induced subgraphs (whose toughness is $\infty$). Whether $H_{\mathrm{rest}}$ is complete (giving $\alpha(H_{\mathrm{rest}}) \le 1$) or noncomplete (giving $\alpha(H_{\mathrm{rest}}) \le |H_{\mathrm{rest}}| / (a_0 t + 1)$ by Lemma~\ref{lem:tough-basics}(1)), under $(a_0 t)$-toughness we have $\alpha(H_{\mathrm{rest}}) \le n / (a_0 t)$, so Lemma~\ref{lem:cascade}(2) implies $|B_{\mathrm{ex}}| \le 5 r_{\mathrm{cas}} m_{\mathrm{abs}} s_* n / (a_0 t)$.
-  \item \emph{E2:} For any fixed independent set $I \subseteq V(H)$ of size $j \ge 1$, we have $|N_H(I)| \ge tj$, so $|N_H(I) \cap V_{\mathrm{bad}}| \sim \Bin(|N_H(I)|, 1/2)$ has mean $\mu_I \ge tj/2$. By the multiplicative Chernoff bound, $\Pr[|N_H(I) \cap V_{\mathrm{bad}}| < tj/4] \le e^{-\mu_I/8} \le e^{-tj/16}$. Summing over $j \ge 1$ gives $\Pr[\overline{\mathrm{E2}}] \le \sum_{j=1}^{n-2} (n e^{-t/16})^j = o(1)$.
+  \item \emph{E2:} For any fixed independent set $I \subseteq V(H)$ of size $j \ge 1$, we have $|N_H(I)| \ge tj$, so $|N_H(I) \cap V_{\mathrm{bad}}| \sim \Bin(|N_H(I)|, 1/2)$ has mean $\mu_I \ge tj/2$. By the multiplicative Chernoff bound~\cite{JansonLuczakRucinski2000}, $\Pr[|N_H(I) \cap V_{\mathrm{bad}}| < tj/4] \le e^{-\mu_I/8} \le e^{-tj/16}$. Summing over $j \ge 1$ gives $\Pr[\overline{\mathrm{E2}}] \le \sum_{j=1}^{n-2} (n e^{-t/16})^j = o(1)$.
   \item \emph{E3:} Across vertices $v \in V(H)$, the joint Stage~1 and Stage~2 assignments are mutually independent; unconditionally, each $v \in V(H)$ enters $R_i$ with probability $\frac{1}{2}\cdot 2p = p$ and enters $R$ with probability $\frac{1}{2}\cdot 2\rho = \rho$. Since $p^2 t = \ell\lambda = \omega(\ln(n - 2))$, Theorem~\ref{thm:chs-input} shows that each $H[R_i]$ fails to be $(\eta_1\ell\lambda)$-tough (and hence fails to be $1$-tough, since $\eta_1\ell\lambda \ge 1$ for large $n$) with probability at most $2^{-\eta_2 \ell\lambda}$. A union bound over $m_{\mathrm{lay}} = O(\ell)$ layers gives $\Pr[\overline{\mathrm{E3}}] \le m_{\mathrm{lay}} 2^{-\eta_2\ell\lambda} = o(1)$.
   \item \emph{E4:} The empty set is vacuous. For any fixed $i \in [m_{\mathrm{lay}}]$ and independent set $I \subseteq V(H)$ of size $j \ge 1$, $|N_H(I) \cap R_i| \sim \Bin(|N_H(I)|, p)$ has mean $\mu \ge ptj$. Because $pt = \sqrt{t\ell\lambda} = n^{2/11}\ell^{3/2}\lambda^{1/2} \gg \ell$, we have $2j \le \mu/2$ for large $n$, so Chernoff gives failure probability at most $e^{-\mu/8} \le e^{-ptj/8}$. Summing over $i$ and $j$ yields $\Pr[\overline{\mathrm{E4}}] \le m_{\mathrm{lay}} \sum_{j=1}^{n-2} (n e^{-pt/8})^j = o(1)$.
   \item \emph{E5:} Since $|N_G(u) \cap V(H)| \ge 2t + 1$, the variable $|N_G(u) \cap R_{m_{\mathrm{lay}}}|$ has mean at least $(2t + 1)p > 2pt \ge 8$, so Chernoff bounds $\Pr[|N_G(u) \cap R_{m_{\mathrm{lay}}}| < 4] \le e^{-pt/4} = o(1)$, and the same holds for $v$. Likewise $|R| \sim \Bin(n - 2, \rho)$ has mean $\mu_R = \rho(n - 2) \to \infty$ with $2\rho n > 2\mu_R$, so $\Pr[|R| > 2\rho n] \le e^{-\mu_R/3} = o(1)$. When $|R| \le 2\rho n$, we have $2 \le n - 2 - 2\rho n \le |V_0| \le n - 2 < 2^{m_{\mathrm{lay}} - 1}$.
@@ -222,10 +224,10 @@ Next condition on any fixed Stage~1 realization satisfying $\mathrm{E1} \cap \ma
 using $e < 4$ and $10\ln 2 > 6$. We now check E6--E8 conditionally:
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
   \item \emph{E6:} Conditionally on Stage~1, $|R_{\mathrm{bad}}| \sim \Bin(|B_{\mathrm{ex}}|, 2\rho)$, so~\eqref{eq:markov-tail} gives $\Pr[\overline{\mathrm{E6}} \mid \text{Stage~1}] < n^{-6}$.
-  \item \emph{E7:} For each fixed $z \in V_{\mathrm{rest}}$, let $L(z) := \{w \in G_{\mathrm{all}} : z \in \bigcup_{A \in \mathcal{A}_w} A\}$. By Lemma~\ref{lem:cascade}(1), $|L(z)| \le r_{\mathrm{cas}} L_{\max}$. Conditionally on Stage~1, $|L(z) \cap R_{\mathrm{good}}| \sim \Bin(|L(z)|, 2\rho)$, so~\eqref{eq:markov-tail} yields
+  \item \emph{E7:} For each fixed $z \in V_{\mathrm{rest}}$, let $\Lambda(z) := \{w \in G_{\mathrm{all}} : z \in \bigcup_{A \in \mathcal{A}_w} A\}$. By Lemma~\ref{lem:cascade}(1), $|\Lambda(z)| \le r_{\mathrm{cas}} L_{\max}$. Conditionally on Stage~1, $|\Lambda(z) \cap R_{\mathrm{good}}| \sim \Bin(|\Lambda(z)|, 2\rho)$, so~\eqref{eq:markov-tail} yields
   \[
-    \Pr\bigl[|L(z) \cap R_{\mathrm{good}}| > 4\rho r_{\mathrm{cas}} L_{\max} + 10\ell \mid \text{Stage~1}\bigr]
-    \;\le\; \Pr\bigl[|L(z) \cap R_{\mathrm{good}}| > 4\rho |L(z)| + 10\ell \mid \text{Stage~1}\bigr]
+    \Pr\bigl[|\Lambda(z) \cap R_{\mathrm{good}}| > 4\rho r_{\mathrm{cas}} L_{\max} + 10\ell \mid \text{Stage~1}\bigr]
+    \;\le\; \Pr\bigl[|\Lambda(z) \cap R_{\mathrm{good}}| > 4\rho |\Lambda(z)| + 10\ell \mid \text{Stage~1}\bigr]
     \;<\; n^{-6}.
   \]
   A union bound over $z \in V_{\mathrm{rest}}$ gives failure probability at most $n^{-5}$. Moreover, for $r_{\mathrm{cas}} = 7$ and large $n$, using $L_{\max} < 5\ell/\rho + 1$ and $\rho = o(1)$, we obtain
@@ -241,15 +243,15 @@ using $e < 4$ and $10\ln 2 > 6$. We now check E6--E8 conditionally:
 
 Combining the unconditional failure bounds for E1--E5 with the uniform conditional bound $\Pr[\overline{\mathrm{E6}} \cup \overline{\mathrm{E7}} \cup \overline{\mathrm{E8}} \mid \text{Stage~1}] \le n^{-6} + 2n^{-5} = o(1)$ over all Stage~1 realizations in $\mathrm{E1} \cap \mathrm{E2}$ shows that
 \[
-  \Pr\Bigl[\bigcup_{r=1}^8 \overline{\mathrm{E}r}\Bigr]
-  \;\le\; \sum_{r=1}^5 \Pr[\overline{\mathrm{E}r}]
+  \Pr\Bigl[\bigcup_{i=1}^8 \overline{\mathrm{E}i}\Bigr]
+  \;\le\; \sum_{i=1}^5 \Pr[\overline{\mathrm{E}i}]
     + \Pr\bigl[(\overline{\mathrm{E6}} \cup \overline{\mathrm{E7}} \cup \overline{\mathrm{E8}}) \cap (\mathrm{E1} \cap \mathrm{E2})\bigr]
   \;=\; o(1).
 \]
 Thus a realization satisfying E1--E8 simultaneously exists.
 \end{claimproof}
 
-Fix a partition satisfying E1--E8 from Claim~\ref{cl:two-stage-sampling}. We now pack absorber supports for $R_{\mathrm{good}}$ inside $V_{\mathrm{good}}$ and for $R_{\mathrm{bad}}$ inside $V_{\mathrm{bad}}$ separately.
+Fix a partition satisfying E1--E8 from Claim~\ref{cl:two-stage-sampling}. We now pack absorber supports for $R_{\mathrm{good}}$ inside $V_{\mathrm{good}}$ and for $R_{\mathrm{bad}}$ inside $V_{\mathrm{bad}}$ separately using the bounded-rank form of Haxell's hypergraph matching theorem~\cite{Haxell1995}: given disjoint finite sets $(R^*, V^*)$, an integer $r \ge 1$, and a collection $\mathcal{H}$ of edges of the form $\{w\} \cup A$ with $w \in R^*$ and $A \subseteq V^*$ satisfying $1 \le |A| \le r$, define for each $U \subseteq R^*$ the host-side hypergraph $\mathcal{H}_U := \{A \subseteq V^* : \{w\} \cup A \in \mathcal{H} \text{ for some } w \in U\}$. If for every nonempty $U \subseteq R^*$ the transversal number of $\mathcal{H}_U$ exceeds $(2r - 1)(|U| - 1)$, then $\mathcal{H}$ contains a matching saturating $R^*$ (i.e., pairwise disjoint host sets $\{S_w \subseteq V^* : w \in R^*\}$ with $\{w\} \cup S_w \in \mathcal{H}$). Indeed, padding each host set $A$ of size $|A| < r$ with $r - |A|$ private dummy vertices (unique to that pair $(w, A)$) produces an $(r + 1)$-uniform bipartite hypergraph (Haxell coefficient $2(r + 1) - 3 = 2r - 1$) without lowering any transversal number, because any dummy vertex in a transversal can be replaced by a real vertex of its unique support.
 
 \begin{claim}\label{cl:tier2-haxell}
 There exist pairwise vertex-disjoint supports $\{S_w \subseteq V_{\mathrm{good}} : w \in R_{\mathrm{good}}\}$ of simple absorbers in $H$.
@@ -266,9 +268,7 @@ candidate pairs $(w, A)$ with $A \subseteq V_{\mathrm{good}}$. Since the support
 \[
   (26 r_{\mathrm{cas}} \ell)|W| \;\le\; 52 r_{\mathrm{cas}} s_* \ell\,|U| \;<\; 52.5 r_{\mathrm{cas}} s_* \ell\,|U|
 \]
-candidate pairs, leaving some $w \in U$ with a surviving support $A \in \mathcal{A}_w$ satisfying $A \subseteq V_{\mathrm{good}} \setminus W$. Thus the transversal number of the collection of host-side supports of edges of $\mathcal{H}_{\mathrm{good}}$ whose root lies in $U$ is strictly greater than $2 s_* |U| > (2 s_* - 1)(|U| - 1)$.
-
-Padding every host-side set $A$ of size $|A| < s_*$ with $s_* - |A|$ private dummy vertices (unique to that pair $(w, A)$) produces a bipartite hypergraph whose full edges $\{w\} \cup A$ are $(s_* + 1)$-uniform (giving Haxell's coefficient $2(s_* + 1) - 3 = 2 s_* - 1$) without decreasing any transversal number, since any dummy vertex in a transversal can be replaced by a real vertex of its unique support. Haxell's hypergraph matching theorem~\cite{Haxell1995} then supplies pairwise disjoint supports $\{S_w \subseteq V_{\mathrm{good}} : w \in R_{\mathrm{good}}\}$ of simple absorbers in $H_{\mathrm{rest}}$ (and hence in $H$).
+candidate pairs, leaving some $w \in U$ with a surviving support $A \in \mathcal{A}_w$ satisfying $A \subseteq V_{\mathrm{good}} \setminus W$. Thus the transversal number of $(\mathcal{H}_{\mathrm{good}})_U$ is greater than $2 s_* |U| > (2 s_* - 1)(|U| - 1)$ for every nonempty $U \subseteq R_{\mathrm{good}}$, so the bounded-rank form of Haxell's theorem~\cite{Haxell1995} supplies pairwise disjoint supports $\{S_w \subseteq V_{\mathrm{good}} : w \in R_{\mathrm{good}}\}$ of simple absorbers in $H_{\mathrm{rest}}$ (and hence in $H$).
 \end{claimproof}
 
 \begin{claim}\label{cl:tier1-haxell}
@@ -303,7 +303,7 @@ Dividing by $t^2 = n^{8/11}\ell^4$ (and noting $t^{11/2} = n^2 \ell^{11}$ and $s
 
 We now apply Theorem~\ref{thm:linear-absorber} inside the ambient graph $H$ to the host graph $K := H_{\mathrm{bad}}$ (which has $|K| \le n$ and is $(a_0 t)$-tough by E1, including the complete case), the external vertex $w \in I \subseteq V(H) \setminus V_{\mathrm{bad}}$, and the forbidden set $W \subseteq V_{\mathrm{bad}}$, with constants $c_1 := a_0$ and $c_2 := 1/8$. Since $t = n^{4/11}\ell^2 \ge n^{1/3}\ell^2$, $|W| = o(t^2)$ implies $|W| \le \frac{c_1 c_2}{1000}\,t^2$ for sufficiently large $n$, $D = \lceil \frac{1000}{c_1 c_2}\frac{n\ell}{t^2} \rceil \ge 8\ell$, and $s = 2 D s_*$, Theorem~\ref{thm:linear-absorber} yields a multi-path absorber for $w$ in $H$ supported on a set $S \subseteq V_{\mathrm{bad}} \setminus W$ of size $2 \le |S| \le s$.
 
-Thus, for every nonempty $U \subseteq R_{\mathrm{bad}}$, the transversal number of the collection of host-side supports of edges of $\mathcal{H}_{\mathrm{bad}}$ whose root lies in $U$ exceeds $2 s |U| > (2 s - 1)(|U| - 1)$. Padding supports of size less than $s$ with private dummy vertices as in Claim~\ref{cl:tier2-haxell} (giving $(s + 1)$-uniform full edges and Haxell coefficient $2(s + 1) - 3 = 2s - 1$) and invoking Haxell's theorem~\cite{Haxell1995} yields pairwise disjoint multi-path absorber supports $\{S_w \subseteq V_{\mathrm{bad}} : w \in R_{\mathrm{bad}}\}$ in $H$.
+Thus, for every nonempty $U \subseteq R_{\mathrm{bad}}$, the transversal number of $(\mathcal{H}_{\mathrm{bad}})_U$ exceeds $2 s |U| > (2 s - 1)(|U| - 1)$, and the bounded-rank form of Haxell's theorem~\cite{Haxell1995} yields pairwise disjoint multi-path absorber supports $\{S_w \subseteq V_{\mathrm{bad}} : w \in R_{\mathrm{bad}}\}$ in $H$.
 \end{claimproof}
 
 Because $R = R_{\mathrm{good}} \sqcup R_{\mathrm{bad}}$ and $V_{\mathrm{good}} \cap V_{\mathrm{bad}} = \varnothing$, Claims~\ref{cl:tier2-haxell} and~\ref{cl:tier1-haxell} together furnish pairwise vertex-disjoint multi-path absorber supports $\{S_w \subseteq V_0 : w \in R\}$ in $H$. Combined with E3, E4, and E5, all hypotheses of Lemma~\ref{lem:multipath-closure} hold, so $G$ contains a Hamilton $u$--$v$ path.

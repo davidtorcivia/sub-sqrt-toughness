@@ -1,4 +1,4 @@
-\section{Diameter Decompositions, Peeling, and Linear Multi-Path Absorbers}\label{sec:decomp}
+\section{Diameter decompositions, peeling, and linear multi-path absorbers}\label{sec:decomp}
 
 We begin with the definitions of robust diameter and multi-path absorbers, elementary toughness inequalities, and the local absorbing machinery leading to Theorem~\ref{thm:linear-absorber}.
 
@@ -104,25 +104,25 @@ Set $\partial := \varnothing$. Since $J$ is connected, $F$ is nonempty and $J - 
 Hence $\Delta\Phi \ge 0$ and $|\partial| = 0 \le 2\theta\,\Delta\Phi$, establishing~(i) and~(ii).
 
 \smallskip\noindent\emph{Case B ($J - F$ is connected and $\dist_{J - F}(x, y) > D$).}
-Since $2r \le D < \dist_{J - F}(x, y)$, the closed balls $B_r^{J - F}(x)$ and $B_r^{J - F}(y)$ are vertex-disjoint subsets of $V(J - F)$. Choose $z_0 \in \{x, y\}$ so that $|B_r^{J - F}(z_0)| \le |J - F|/2 \le |J|/2$, and let $z_1$ be the other vertex of $\{x, y\}$. For $0 \le j \le r$, put $B_j := B_j^{J - F}(z_0)$, $n_j := |B_j|$, and $x_j := \ln(|J| / n_j)$. Then $1 = n_0 \le n_1 \le \dots \le n_r \le |J|/2$, whence
+Since $2r \le D < \dist_{J - F}(x, y)$, the closed balls $B_r^{J - F}(x)$ and $B_r^{J - F}(y)$ are vertex-disjoint subsets of $V(J - F)$. Choose $z_0 \in \{x, y\}$ so that $|B_r^{J - F}(z_0)| \le |J - F|/2 \le |J|/2$, and let $z_1$ be the other vertex of $\{x, y\}$. For $0 \le j \le r$, put $B_j := B_j^{J - F}(z_0)$, $n_j := |B_j|$, and $\psi_j := \ln(|J| / n_j)$. Then $1 = n_0 \le n_1 \le \dots \le n_r \le |J|/2$, whence
 \[
-  \ln 2 \;\le\; x_r \;\le\; \dots \;\le\; x_0 \;=\; \ln|J| \;\le\; \ell.
+  \ln 2 \;\le\; \psi_r \;\le\; \dots \;\le\; \psi_0 \;=\; \ln|J| \;\le\; \ell.
 \]
 Because $J - F$ is connected and $\dist_{J - F}(z_0, z_1) > D \ge r$, we have $z_1 \notin B_r$ and every layer $B_{j+1} \setminus B_j$ ($0 \le j < r$) is nonempty.
 
-We claim that $x_j - x_{j+1} \le \theta x_j$ for some $j \in \{0, \dots, r - 1\}$. Indeed, if $x_j - x_{j+1} > \theta x_j$ held for all $0 \le j < r$, then $x_{j+1} < (1 - \theta) x_j$ would iterate to
+We claim that $\psi_j - \psi_{j+1} \le \theta \psi_j$ for some $j \in \{0, \dots, r - 1\}$. Indeed, if $\psi_j - \psi_{j+1} > \theta \psi_j$ held for all $0 \le j < r$, then $\psi_{j+1} < (1 - \theta) \psi_j$ would iterate to
 \[
-  \ln 2 \;\le\; x_r \;<\; (1 - \theta)^r x_0 \;\le\; e^{-\theta r}\ell \;=\; e^{-2\lambda}\ell \;=\; \frac{1}{\ell} \;<\; \ln 2,
+  \ln 2 \;\le\; \psi_r \;<\; (1 - \theta)^r \psi_0 \;\le\; e^{-\theta r}\ell \;=\; e^{-2\lambda}\ell \;=\; \frac{1}{\ell} \;<\; \ln 2,
 \]
 where the final inequality holds because $n \ge 5 > e^{1/\ln 2}$, a contradiction. Choose such an index $j \in \{0, \dots, r - 1\}$ and set $\partial := B_{j+1} \setminus B_j$. Then $\partial \neq \varnothing$ and
 \[
-  \ln\!\left(\frac{n_{j+1}}{n_j}\right) \;=\; x_j - x_{j+1} \;\le\; \theta x_j \;\le\; \theta x_0 \;\le\; \theta\ell \;\le\; \frac{1}{6} \;<\; 1.
+  \ln\!\left(\frac{n_{j+1}}{n_j}\right) \;=\; \psi_j - \psi_{j+1} \;\le\; \theta \psi_j \;\le\; \theta \psi_0 \;\le\; \theta\ell \;\le\; \frac{1}{6} \;<\; 1.
 \]
-Using $e^\xi - 1 \le 2\xi$ for $\xi \in [0, 1]$ (by convexity, since $e - 1 < 2$), we obtain
+Using $e^\zeta - 1 \le 2\zeta$ for $\zeta \in [0, 1]$ (by convexity, since $e - 1 < 2$), we obtain
 \[
-  |\partial| \;=\; n_j\bigl(e^{x_j - x_{j+1}} - 1\bigr) \;\le\; 2\theta\, n_j x_j \;=\; 2\theta\, n_j \ln\!\left(\frac{|J|}{n_j}\right).
+  |\partial| \;=\; n_j\bigl(e^{\psi_j - \psi_{j+1}} - 1\bigr) \;\le\; 2\theta\, n_j \psi_j \;=\; 2\theta\, n_j \ln\!\left(\frac{|J|}{n_j}\right).
 \]
-In $J - (F \cup \partial)$, no edge leaves $B_j$ and every vertex of $B_j$ has a shortest path to $z_0$ staying inside $B_j$, so $B_j$ is an exact connected component of $J - (F \cup \partial)$. Moreover, $z_1 \notin B_{j+1} = B_j \cup \partial$ survives in a distinct component, verifying~(i). Let $\mathcal{C}'$ be the collection of components of $J - (F \cup \partial)$ other than $B_j$, and set $b := \sum_{C \in \mathcal{C}'} |C|$. Then $1 \le b \le |J| - n_j$, and since $\xi \mapsto \xi\ln\xi$ is increasing on $[1, \infty)$,
+In $J - (F \cup \partial)$, no edge leaves $B_j$ and every vertex of $B_j$ has a shortest path to $z_0$ staying inside $B_j$, so $B_j$ is a connected component of $J - (F \cup \partial)$. Moreover, $z_1 \notin B_{j+1} = B_j \cup \partial$ survives in a distinct component, verifying~(i). Let $\mathcal{C}'$ be the collection of components of $J - (F \cup \partial)$ other than $B_j$, and set $b := \sum_{C \in \mathcal{C}'} |C|$. Then $1 \le b \le |J| - n_j$, and since $\zeta \mapsto \zeta\ln\zeta$ is increasing on $[1, \infty)$,
 \begin{align*}
   \Delta\Phi
   &\;=\; |J|\ln|J| - n_j\ln n_j - \sum_{C \in \mathcal{C}'} |C|\ln|C| \\
@@ -151,46 +151,42 @@ there exists $j \in \{0, \dots, r - 1\}$ with $|B_{j+1}| / |B_j| \le n^{1/r}$, a
 \[
   |B_{j+1} \setminus B_j| \;\le\; (n^{1/r} - 1)|B_j| \;\le\; \frac{6\ell}{D}\,|B_j|.
 \]
-Add $B_{j+1} \setminus B_j$ to $Z$. In $J - (B_{j+1} \setminus B_j)$, no edge leaves $B_j$ and shortest paths from $x$ inside $B_j$ remain intact, so $B_j$ becomes an exact connected component of $K - Z$ of intrinsic diameter at most $2j \le 2(r - 1) < D$. Meanwhile, $y \notin B_{j+1}$ survives in another nonempty component, so $K - Z$ remains nonempty while $|Z|$ strictly increases. Because the loop processes only components of diameter strictly greater than $D$, the carved component $B_j$ is never selected or split in any later iteration. Therefore the carved balls $B_j$ produced across all iterations are pairwise disjoint subsets of $V(K)$, giving
+Add $B_{j+1} \setminus B_j$ to $Z$. In $J - (B_{j+1} \setminus B_j)$, no edge leaves $B_j$ and shortest paths from $x$ inside $B_j$ remain intact, so $B_j$ becomes a connected component of $K - Z$ of intrinsic diameter at most $2j \le 2(r - 1) < D$. Meanwhile, $y \notin B_{j+1}$ survives in another nonempty component, so $K - Z$ remains nonempty while $|Z|$ increases. Because the loop processes only components of diameter greater than $D$, the carved component $B_j$ is never selected or split in any later iteration. Therefore the carved balls $B_j$ produced across all iterations are pairwise disjoint subsets of $V(K)$, giving
 \[
   |Z| \;\le\; |Z_0| + \frac{6\ell}{D}\sum |B_j| \;\le\; |Z_0| + \frac{6\ell}{D}\,|K|. \qedhere
 \]
 \end{proof}
-
-\begin{remark}\label{rem:halving-variant}
-Replacing the potential $\Phi$ in Lemma~\ref{lem:decomp}(1) by elementary component-size halving (charging each vertex at most $\lfloor \log_2 n \rfloor$ times) yields the layer cost $\frac{6}{\ln 2}\frac{|K|\ell^2}{D}$. Taking $D_* := \lceil 30\ell^2 \rceil$ and $p := \ell/\sqrt{t}$ (in place of $\sqrt{\ell\lambda / t}$) carries through the rest of the paper with dominant transversal budget $O(n^2\ell^{16}/t^{11/2}) = O(\ell^{-1/2}) = o(1)$ at $t = n^{4/11}\ell^3$, yielding $\tau(G) \ge 1 + n^{4/11}(\ln n)^3$ with no $\ln\ln n$ factors.
-\end{remark}
 
 \subsection{Local reflection-switch absorbers}
 
 We next show that inside a graph $J'$ of bounded robust diameter, any vertex $w$ with two distinct neighbors $x, y$ such that $J' - \{w, x, y\}$ is nonbipartite admits a local simple absorber.
 
 \begin{lemma}[Local reflection-switch absorber]\label{lem:local-switch}
-Let $D_* \ge 1$ be an integer and put $s_* := 100(D_* + 2)^2$. Let $J'$ be a graph satisfying $\mathrm{Robust}(D_*, s_*)$. Suppose $w \in V(J')$ has two distinct neighbors $x, y \in V(J')$, and suppose $J' - \{w, x, y\}$ is nonbipartite. Then $J'$ contains a simple absorber $(P^-, P^+)$ for $w$ with support $A \subseteq V(J') \setminus \{w\}$ satisfying $2 \le |A| \le s_*$ and $A \subseteq B_{D_*}^{J'}(w)$.
+Let $D_0 \ge 1$ be an integer and put $s_0 := 100(D_0 + 2)^2$. Let $J'$ be a graph satisfying $\mathrm{Robust}(D_0, s_0)$. Suppose $w \in V(J')$ has two distinct neighbors $x, y \in V(J')$, and suppose $J' - \{w, x, y\}$ is nonbipartite. Then $J'$ contains a simple absorber $(P^-, P^+)$ for $w$ with support $A \subseteq V(J') \setminus \{w\}$ satisfying $2 \le |A| \le s_0$ and $A \subseteq B_{D_0}^{J'}(w)$.
 \end{lemma}
 
 \begin{proof}
 \setcounter{claim}{0}\stepcounter{claimblock}
-If $xy \in E(J')$, then $(xy, xwy)$ is a simple absorber for $w$ on support $A := \{x, y\} \subseteq B_1^{J'}(w) \subseteq B_{D_*}^{J'}(w)$ of size $2 \le s_*$, and we are done. Assume henceforth that $xy \notin E(J')$.
+If $xy \in E(J')$, then $(xy, xwy)$ is a simple absorber for $w$ on support $A := \{x, y\} \subseteq B_1^{J'}(w) \subseteq B_{D_0}^{J'}(w)$ of size $2 \le s_0$, and we are done. Assume henceforth that $xy \notin E(J')$.
 
 \begin{claim}\label{cl:local-odd-cycle}
-There exists a simple odd cycle $w, v_0, v_1, \dots, v_{2k-1}, w$ in $J'$ with $v_0 = x$, $v_{2k-1} = y$, $v_0, \dots, v_{2k-1} \in V(J') \setminus \{w\}$, and $2 \le k \le 2D_*$.
+There exists a simple odd cycle $w, v_0, v_1, \dots, v_{2k-1}, w$ in $J'$ with $v_0 = x$, $v_{2k-1} = y$, $v_0, \dots, v_{2k-1} \in V(J') \setminus \{w\}$, and $2 \le k \le 2D_0$.
 \end{claim}
 
 \begin{claimproof}{cl:local-odd-cycle}
-Because $|\{w, x, y\}| = 3 < s_*$, the property $\mathrm{Robust}(D_*, s_*)$ implies that $J'' := J' - \{w, x, y\}$ is connected of diameter at most $D_*$. Fix a root $u_0 \in V(J'')$ and take a breadth-first search tree $T_{\mathrm{bfs}}$ of $J''$ rooted at $u_0$; every vertex of $J''$ has depth at most $D_*$ in $T_{\mathrm{bfs}}$. Since $J''$ is nonbipartite, $2$-coloring $V(J'')$ by depth parity in $T_{\mathrm{bfs}}$ fails on some edge $z_1 z_2 \in E(J'')$; because edges of $J''$ change BFS depth by at most $1$, the endpoints $z_1$ and $z_2$ must lie at equal depth $d \le D_*$. Letting $z_0$ be the lowest common ancestor of $z_1$ and $z_2$ in $T_{\mathrm{bfs}}$ (at depth $d' < d$), the tree paths from $z_0$ to $z_1$ and $z_2$ together with $z_1 z_2$ form a simple odd cycle $C$ in $J''$ of length $2(d - d') + 1 \in [3, 2D_* + 1]$.
+Because $|\{w, x, y\}| = 3 < s_0$, the property $\mathrm{Robust}(D_0, s_0)$ implies that $J'' := J' - \{w, x, y\}$ is connected of diameter at most $D_0$. Fix a root $u_0 \in V(J'')$ and take a breadth-first search tree $T_{\mathrm{bfs}}$ of $J''$ rooted at $u_0$; every vertex of $J''$ has depth at most $D_0$ in $T_{\mathrm{bfs}}$. Since $J''$ is nonbipartite, $2$-coloring $V(J'')$ by depth parity in $T_{\mathrm{bfs}}$ fails on some edge $z_1 z_2 \in E(J'')$; because edges of $J''$ change BFS depth by at most $1$, the endpoints $z_1$ and $z_2$ must lie at equal depth $d \le D_0$. Letting $z_0$ be the lowest common ancestor of $z_1$ and $z_2$ in $T_{\mathrm{bfs}}$ (at depth $d' < d$), the tree paths from $z_0$ to $z_1$ and $z_2$ together with $z_1 z_2$ form a simple odd cycle $C$ in $J''$ of length $2(d - d') + 1 \in [3, 2D_0 + 1]$.
 
-Fix two distinct vertices $c_a, c_b \in V(C)$. Delete $F_1 := (V(C) \setminus \{c_a\}) \cup \{w, y\}$ from $J'$. Since $w, y \notin V(C)$, we have $|F_1| = |C| + 1 \le 2D_* + 2 < s_*$ and $x, c_a \in V(J') \setminus F_1$. By $\mathrm{Robust}(D_*, s_*)$, there is a simple path $P_a$ in $J' - F_1$ from $x$ to $c_a$ of length $1 \le |E(P_a)| \le D_*$ (so $|P_a| \le D_* + 1$, meeting $C$ only at $c_a$ and avoiding $w, y$). Next delete $F_2 := (V(C) \setminus \{c_b\}) \cup \{w\} \cup V(P_a)$ from $J'$. Because $c_a$ lies in both $V(C) \setminus \{c_b\}$ and $V(P_a)$, we have
+Fix two distinct vertices $c_a, c_b \in V(C)$. Delete $F_1 := (V(C) \setminus \{c_a\}) \cup \{w, y\}$ from $J'$. Since $w, y \notin V(C)$, we have $|F_1| = |C| + 1 \le 2D_0 + 2 < s_0$ and $x, c_a \in V(J') \setminus F_1$. By $\mathrm{Robust}(D_0, s_0)$, there is a simple path $P_a$ in $J' - F_1$ from $x$ to $c_a$ of length $1 \le |E(P_a)| \le D_0$ (so $|P_a| \le D_0 + 1$, meeting $C$ only at $c_a$ and avoiding $w, y$). Next delete $F_2 := (V(C) \setminus \{c_b\}) \cup \{w\} \cup V(P_a)$ from $J'$. Because $c_a$ lies in both $V(C) \setminus \{c_b\}$ and $V(P_a)$, we have
 \[
-  |F_2| \;\le\; (|C| - 1) + 1 + (|P_a| - 1) \;=\; |C| + |P_a| - 1 \;\le\; 3D_* + 1 \;<\; s_*,
+  |F_2| \;\le\; (|C| - 1) + 1 + (|P_a| - 1) \;=\; |C| + |P_a| - 1 \;\le\; 3D_0 + 1 \;<\; s_0,
 \]
-while $y, c_b \in V(J') \setminus F_2$. By $\mathrm{Robust}(D_*, s_*)$, there is a simple path $P_b$ in $J' - F_2$ from $y$ to $c_b$ of length $1 \le |E(P_b)| \le D_*$, disjoint from $P_a$ and $w$ and meeting $C$ only at $c_b$.
+while $y, c_b \in V(J') \setminus F_2$. By $\mathrm{Robust}(D_0, s_0)$, there is a simple path $P_b$ in $J' - F_2$ from $y$ to $c_b$ of length $1 \le |E(P_b)| \le D_0$, disjoint from $P_a$ and $w$ and meeting $C$ only at $c_b$.
 
-The two $c_a$--$c_b$ arcs of $C$ have positive lengths summing to $|C|$ (which is odd), so they have opposite parity and each has length at most $|C| - 1 \le 2D_*$. Concatenating $w$, $P_a$, one arc $\Gamma_C$ of $C$ from $c_a$ to $c_b$, the reverse of $P_b$, and $w$ yields a simple cycle through $w$ of length $2 + |E(P_a)| + |E(\Gamma_C)| + |E(P_b)|$. Choose $\Gamma_C$ so that this length is odd, and denote it by $2k + 1$. Since $|E(P_a)|, |E(\Gamma_C)|, |E(P_b)| \ge 1$, we have $2k + 1 \ge 5$, and since $2 + D_* + 2D_* + D_* = 4D_* + 2$ is even, parity gives $2k + 1 \le 4D_* + 1$. Thus $2 \le k \le 2D_*$, and labeling the cycle in cyclic order from $v_0 = x$ to $v_{2k-1} = y$ completes the claim.
+The two $c_a$--$c_b$ arcs of $C$ have positive lengths summing to $|C|$ (which is odd), so they have opposite parity and each has length at most $|C| - 1 \le 2D_0$. Concatenating $w$, $P_a$, one arc $\Gamma_C$ of $C$ from $c_a$ to $c_b$, the reverse of $P_b$, and $w$ yields a simple cycle through $w$ of length $2 + |E(P_a)| + |E(\Gamma_C)| + |E(P_b)|$. Choose $\Gamma_C$ so that this length is odd, and denote it by $2k + 1$. Since $|E(P_a)|, |E(\Gamma_C)|, |E(P_b)| \ge 1$, we have $2k + 1 \ge 5$, and since $2 + D_0 + 2D_0 + D_0 = 4D_0 + 2$ is even, parity gives $2k + 1 \le 4D_0 + 1$. Thus $2 \le k \le 2D_0$, and labeling the cycle in cyclic order from $v_0 = x$ to $v_{2k-1} = y$ completes the claim.
 \end{claimproof}
 
 \begin{claim}\label{cl:local-chords}
-There exist pairwise vertex-disjoint simple paths $Q_1, \dots, Q_{k-1}$ in $J' - w$, internally disjoint from $\{v_0, \dots, v_{2k-1}\}$, such that each $Q_i$ joins $v_i$ to $v_{2k-i}$ and has length at most $D_*$.
+There exist pairwise vertex-disjoint simple paths $Q_1, \dots, Q_{k-1}$ in $J' - w$, internally disjoint from $\{v_0, \dots, v_{2k-1}\}$, such that each $Q_i$ joins $v_i$ to $v_{2k-i}$ and has length at most $D_0$.
 \end{claim}
 
 \begin{claimproof}{cl:local-chords}
@@ -198,16 +194,16 @@ We route $Q_1, \dots, Q_{k-1}$ sequentially. For $i \in [k - 1]$, put
 \[
   F^{(i)} \;:=\; \{w\} \cup \bigl(\{v_0, \dots, v_{2k-1}\} \setminus \{v_i, v_{2k-i}\}\bigr) \cup \bigcup_{j=1}^{i-1} V(Q_j).
 \]
-Because the endpoint pairs $\{v_j, v_{2k-j}\}$ ($1 \le j \le k - 1$) are pairwise disjoint subsets of $\{v_1, \dots, v_{2k-1}\} \setminus \{v_k\}$ and each earlier path $Q_j$ avoided $F^{(j)} \supseteq \{v_i, v_{2k-i}\}$, both $v_i$ and $v_{2k-i}$ belong to $V(J') \setminus F^{(i)}$. Each $Q_j$ has at most $D_* - 1$ internal vertices (its endpoints already lie in $\{v_0, \dots, v_{2k-1}\}$), so $k \le 2D_*$ gives
+Because the endpoint pairs $\{v_j, v_{2k-j}\}$ ($1 \le j \le k - 1$) are pairwise disjoint subsets of $\{v_1, \dots, v_{2k-1}\} \setminus \{v_k\}$ and each earlier path $Q_j$ avoided $F^{(j)} \supseteq \{v_i, v_{2k-i}\}$, both $v_i$ and $v_{2k-i}$ belong to $V(J') \setminus F^{(i)}$. Each $Q_j$ has at most $D_0 - 1$ internal vertices (its endpoints already lie in $\{v_0, \dots, v_{2k-1}\}$), so $k \le 2D_0$ gives
 \[
-  |F^{(i)}| \;\le\; 1 + (2k - 2) + (k - 1)(D_* - 1)
-  \;\le\; 4D_* - 1 + (2D_* - 1)(D_* - 1)
-  \;=\; 2D_*^2 + D_* \;<\; s_*.
+  |F^{(i)}| \;\le\; 1 + (2k - 2) + (k - 1)(D_0 - 1)
+  \;\le\; 4D_0 - 1 + (2D_0 - 1)(D_0 - 1)
+  \;=\; 2D_0^2 + D_0 \;<\; s_0.
 \]
-By $\mathrm{Robust}(D_*, s_*)$, there exists a simple path $Q_i$ in $J' - F^{(i)}$ from $v_i$ to $v_{2k-i}$ of length at most $D_*$.
+By $\mathrm{Robust}(D_0, s_0)$, there exists a simple path $Q_i$ in $J' - F^{(i)}$ from $v_i$ to $v_{2k-i}$ of length at most $D_0$.
 \end{claimproof}
 
-Set $A := \{v_0, \dots, v_{2k-1}\} \cup \bigcup_{i=1}^{k-1} V(Q_i) \subseteq V(J') \setminus \{w\}$. Then $2 \le 2k \le |A| \le 2k + (k - 1)(D_* - 1) \le 2D_*^2 + D_* + 1 < s_*$.
+Set $A := \{v_0, \dots, v_{2k-1}\} \cup \bigcup_{i=1}^{k-1} V(Q_i) \subseteq V(J') \setminus \{w\}$. Then $2 \le 2k \le |A| \le 2k + (k - 1)(D_0 - 1) \le 2D_0^2 + D_0 + 1 < s_0$.
 
 \begin{claim}\label{cl:local-switch-alg}
 There exist simple paths $P^-$ and $P^+$ in $J'$ sharing the distinct endpoints $v_0$ and $v_k$ with $V(P^-) = A$ and $V(P^+) = A \cup \{w\}$.
@@ -216,9 +212,9 @@ There exist simple paths $P^-$ and $P^+$ in $J'$ sharing the distinct endpoints 
 \begin{claimproof}{cl:local-switch-alg}
 Identify $\{v_0, \dots, v_{2k-1}\}$ with $\mathbb{Z}/(2k)$ by writing $i$ for $v_i$, so $-i \equiv 2k - i \pmod{2k}$ and $k \equiv -k \pmod{2k}$. Consider the reflection chords $E_{\mathrm{ref}} := \{\{i, -i\} : 1 \le i \le k - 1\}$ together with the two alternating perfect matchings of the $2k$-cycle on $\mathbb{Z}/(2k)$:
 \[
-  \mathcal{M}_0 \;:=\; \bigl\{\{2r,\, 2r + 1\} : 0 \le r \le k - 1\bigr\},
+  \mathcal{M}_0 \;:=\; \bigl\{\{2m,\, 2m + 1\} : 0 \le m \le k - 1\bigr\},
   \qquad
-  \mathcal{M}_1 \;:=\; \bigl\{\{2r - 1,\, 2r\} : 0 \le r \le k - 1\bigr\}.
+  \mathcal{M}_1 \;:=\; \bigl\{\{2m - 1,\, 2m\} : 0 \le m \le k - 1\bigr\}.
 \]
 No chord $\{i, -i\} \in E_{\mathrm{ref}}$ lies in $\mathcal{M}_0 \cup \mathcal{M}_1$, because $2i \pmod{2k}$ is even and hence never $\pm 1 \pmod{2k}$. Define an ordering $\widetilde{P}$ of $\mathbb{Z}/(2k)$ starting at $0$, visiting for $i = 1, 2, \dots, k - 1$ the pair $(i, -i)$ in order $i, -i$ when $i$ is odd and in order $-i, i$ when $i$ is even, and ending at $k$. Since the pairs $\{i, -i\}$ ($1 \le i \le k - 1$) partition $(\mathbb{Z}/(2k)) \setminus \{0, k\}$, the sequence $\widetilde{P}$ visits each element of $\mathbb{Z}/(2k)$ once. Every consecutive step along $\widetilde{P}$ lies in $E_{\mathrm{ref}} \cup \mathcal{M}_0$:
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
@@ -231,7 +227,7 @@ Thus $\widetilde{P}$ is a Hamiltonian path on $\mathbb{Z}/(2k)$ with edge set $E
 Finally, lift $\widetilde{P}$ and $\widetilde{P}'$ to $J'$ by expanding each chord $\{i, -i\}$ along $Q_i$, realizing every edge of $\mathcal{M}_0$ and every edge of $\mathcal{M}_1 \setminus \{\{0, 2k - 1\}\}$ by the corresponding cycle edge, and realizing $\{0, 2k - 1\} \in \mathcal{M}_1$ by the length-$2$ path $v_0 w v_{2k-1} = x w y$. By Claim~\ref{cl:local-chords}, this produces simple paths $P^-$ and $P^+$ in $J'$ with endpoints $v_0$ and $v_k$ satisfying $V(P^-) = A$ and $V(P^+) = A \cup \{w\}$.
 \end{claimproof}
 
-Finally, taking $F = \varnothing$ in $\mathrm{Robust}(D_*, s_*)$ yields $\diam(J') \le D_*$, so every vertex $z \in A \subseteq V(J')$ satisfies $\dist_{J'}(w, z) \le D_*$, that is, $A \subseteq B_{D_*}^{J'}(w)$.
+Finally, taking $F = \varnothing$ in $\mathrm{Robust}(D_0, s_0)$ yields $\diam(J') \le D_0$, so every vertex $z \in A \subseteq V(J')$ satisfies $\dist_{J'}(w, z) \le D_0$, that is, $A \subseteq B_{D_0}^{J'}(w)$.
 \end{proof}
 
 \begin{figure}[ht]
@@ -469,24 +465,24 @@ There exist pairwise vertex-disjoint simple absorbers $(P_{A_j}^-, P_{A_j}^+)$ f
 \end{claim}
 
 \begin{claimproof}{cl:lin-locality}
-We construct $A_1, \dots, A_L$ sequentially, maintaining for every constructed $A_r$ ($1 \le r < j$) that $2 \le |A_r| \le s_*$, $A_r \subseteq B_{D_*}^{K[U_{\mathrm{good}}]}(v_r)$, and $A_r$ is disjoint from $V(P')$ and from all earlier $A_{r'}$.
+We construct $A_1, \dots, A_L$ sequentially, maintaining for every constructed $A_i$ ($1 \le i < j$) that $2 \le |A_i| \le s_*$, $A_i \subseteq B_{D_*}^{K[U_{\mathrm{good}}]}(v_i)$, and $A_i$ is disjoint from $V(P')$ and from all earlier $A_{i'}$.
 
 At step $j \in [L]$, define the globally forbidden set and its local intersection around $v_j$:
 \[
-  F_{\mathrm{all}}^{(j)} \;:=\; \bigl(V(P') \setminus \{v_j\}\bigr) \cup \bigcup_{r=1}^{j-1} A_r,
+  F_{\mathrm{all}}^{(j)} \;:=\; \bigl(V(P') \setminus \{v_j\}\bigr) \cup \bigcup_{i=1}^{j-1} A_i,
   \qquad
   F_j \;:=\; F_{\mathrm{all}}^{(j)} \cap B_{D_*}^{K[U_{\mathrm{good}}]}(v_j).
 \]
-Notice that $v_j \notin F_j$, since each earlier $A_r$ avoids $V(P')$. We bound $|F_j|$ using shortest-path locality in $K[U_{\mathrm{good}}]$:
+Notice that $v_j \notin F_j$, since each earlier $A_i$ avoids $V(P')$. We bound $|F_j|$ using shortest-path locality in $K[U_{\mathrm{good}}]$:
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
-  \item Because $P'$ is a shortest path in $K[U_{\mathrm{good}}]$, every $v_r \in V(P')$ satisfies $\dist_{K[U_{\mathrm{good}}]}(v_r, v_j) = |r - j|$. Hence at most $2 D_*$ other vertices of $P'$ (those with $1 \le |r - j| \le D_*$) lie in $B_{D_*}^{K[U_{\mathrm{good}}]}(v_j)$.
-  \item If an earlier support $A_r$ ($1 \le r < j$) meets $B_{D_*}^{K[U_{\mathrm{good}}]}(v_j)$ at some vertex $z$, then the inductive invariant gives $\dist_{K[U_{\mathrm{good}}]}(v_r, z) \le D_*$, so the triangle inequality in $K[U_{\mathrm{good}}]$ yields
+  \item Because $P'$ is a shortest path in $K[U_{\mathrm{good}}]$, every $v_i \in V(P')$ satisfies $\dist_{K[U_{\mathrm{good}}]}(v_i, v_j) = |i - j|$. Hence at most $2 D_*$ other vertices of $P'$ (those with $1 \le |i - j| \le D_*$) lie in $B_{D_*}^{K[U_{\mathrm{good}}]}(v_j)$.
+  \item If an earlier support $A_i$ ($1 \le i < j$) meets $B_{D_*}^{K[U_{\mathrm{good}}]}(v_j)$ at some vertex $z$, then the inductive invariant gives $\dist_{K[U_{\mathrm{good}}]}(v_i, z) \le D_*$, so the triangle inequality in $K[U_{\mathrm{good}}]$ yields
   \[
-    j - r \;=\; \dist_{K[U_{\mathrm{good}}]}(v_r, v_j)
-    \;\le\; \dist_{K[U_{\mathrm{good}}]}(v_r, z) + \dist_{K[U_{\mathrm{good}}]}(z, v_j)
+    j - i \;=\; \dist_{K[U_{\mathrm{good}}]}(v_i, v_j)
+    \;\le\; \dist_{K[U_{\mathrm{good}}]}(v_i, z) + \dist_{K[U_{\mathrm{good}}]}(z, v_j)
     \;\le\; 2 D_*.
   \]
-  Thus at most $2 D_*$ earlier supports $A_r$ intersect $B_{D_*}^{K[U_{\mathrm{good}}]}(v_j)$, contributing at most $2 D_* s_*$ vertices to $F_j$.
+  Thus at most $2 D_*$ earlier supports $A_i$ intersect $B_{D_*}^{K[U_{\mathrm{good}}]}(v_j)$, contributing at most $2 D_* s_*$ vertices to $F_j$.
 \end{itemize}
 Combining both counts gives
 \[

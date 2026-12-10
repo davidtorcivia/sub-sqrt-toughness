@@ -11,7 +11,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Core Definitions and Toughness Preliminaries for `SubSqrtToughness`
 
-Foundation module for the Lean 4 formalization of the `1 + n^{2/5} (ln n)^5` toughness threshold
+Foundation module for the Lean 4 formalization of the `1 + n^{4/11} (ln n)^2` toughness threshold
 for Hamilton-connectedness in general graphs.
 
 ## Contents
@@ -80,7 +80,7 @@ def IsJHamiltonConnected {V : Type*} (G : SimpleGraph V) (j : ℕ) : Prop :=
 
 end BasicDefs
 
-/-! ## 2. Core Paper 3 Structures -/
+/-! ## 2. Core Structural Definitions -/
 
 section CoreStructures
 

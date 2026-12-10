@@ -1195,7 +1195,7 @@ end RobustEngine
 
 section MainTheorems
 
-/-- **Halving Robust-Diameter Decomposition (Claim 1):**
+/-- **Halving Robust-Diameter Decomposition:**
 For any finite graph `K` on at most `n ≥ 2` vertices, any `Z₀` with `deleteVerts K Z₀` nonempty,
 and `D ≥ 8 ln n`, there exists `Z ⊇ Z₀` whose surviving components are `(D, f)`-robust with
 `|Z| ≤ |Z₀| + f (M - 1) + (6 / ln 2) · |V| · (ln n)² / D`. -/
@@ -1370,7 +1370,7 @@ theorem exists_robust_decomp_halving {V : Type*} [Fintype V] (K : SimpleGraph V)
     mul_le_mul_of_nonneg_left (by linarith) hc_nonneg
   linarith
 
-/-- **Potential Robust-Diameter Decomposition (Lemma 1(1)):**
+/-- **Potential Robust-Diameter Decomposition (Lemma 2.4(1)):**
 For any finite graph `K` on at most `n ≥ 5` vertices, any `Z₀` with `deleteVerts K Z₀` nonempty,
 and `D ≥ 30 ln n ln ln n`, there exists `Z ⊇ Z₀` whose surviving components are `(D, f)`-robust
 with `|Z| ≤ |Z₀| + f (M - 1) + 12 ln n ln ln n / D · |V|`. -/
@@ -1602,7 +1602,7 @@ theorem exists_robust_decomp_potential {V : Type*} [Fintype V] (K : SimpleGraph 
     mul_le_mul_of_nonneg_left (by linarith) hc_nonneg
   linarith
 
-/-- **1-Shot Plain-Diameter Ball-Carving (Lemma 1(2)):**
+/-- **1-Shot Plain-Diameter Ball-Carving (Lemma 2.4(2)):**
 For any finite graph `K` on at most `n ≥ 2` vertices, any `Z₀` with `deleteVerts K Z₀` nonempty,
 and `D ≥ 8 ln n`, there exists `Z ⊇ Z₀` such that `deleteVerts K Z` is nonempty, every connected
 component has diameter at most `D` (`IsRobust _ D 0`), and

@@ -1242,7 +1242,7 @@ lemma exists_odd_path_avoiding_of_nonbipartite {V : Type*} [Fintype V] [Decidabl
       omega
     exact ⟨hD1, P, hP_path, hz_not_P, by omega, by omega, by omega⟩
 
-/-- **Local Reflection-Switch Absorber (Neon Lemma 2):**
+/-- **Local Reflection-Switch Absorber (Lemma 2.5):**
 In a `(D, 100 * (D + 2)^2)`-robust graph `J'` (`D ≥ 1`), if `w` has two distinct neighbors
 `x, y` and `J' - {w, x, y}` is nonbipartite, then `J'` contains an absorber `A` for `w` with
 `2 ≤ |A| ≤ 100 * (D + 2)^2` and every `z ∈ A` at distance at most `D` from `w` in `J'`. -/
@@ -1370,7 +1370,7 @@ end LocalAbsorber
 
 section PortedAbsorber
 
-/-- **Ported Reflection-Switch Absorber (Astra Claim 2 Routing Core):**
+/-- **Ported Reflection-Switch Absorber:**
 Given an ambient graph `G`, a `(D, 100 * (D + 2)^2)`-robust induced piece `J = G[U]`, a root `w`
 and distinct neighbors `x, y` of `w` all outside `U`, and three distinct ports `a₀, b₀, b₁ ∈ U`
 with `G.Adj x a₀`, `G.Adj y b₀`, `G.Adj y b₁` such that `J - {a₀, b₀, b₁}` is nonbipartite,
@@ -1802,7 +1802,7 @@ lemma card_nearBipartite_comps_le {V : Type*} [Fintype V] [DecidableEq V]
         rw [Finset.sum_const, smul_eq_mul, mul_comm, hItot_card]
     _ ≤ k * S_comps.card + 2 * indepNum K := by omega
 
-/-- **Finite Pigeonhole Rooted Selection (Astra §4 exact counting interface):**
+/-- **Finite Pigeonhole Rooted Selection:**
 Given `h` pairwise disjoint mark sets `B x` of size `b'` (`x ∈ X`) and a separator `Z` of `K`
 leaving `M = numComponents (deleteVerts K Z)` components, if
 `h * b' > Z.card + 3 * M + 2 * indepNum K + (h + b') * M`,
@@ -2015,7 +2015,7 @@ theorem exists_disjoint_neighborSets_of_isTough {V : Type*} [Fintype V] [Decidab
     have hp := hf_inj hEq
     exact hxy (congrArg (fun p => p.1.1) hp).symm
 
-/-- **Complete Deterministic Rooted Absorber Theorem (Astra Claim 2):**
+/-- **Complete Deterministic Rooted Absorber Theorem:**
 Let `w` be a root in `G` such that `K := G - w` is `T`-tough, `b' ≤ T`, and `w` has a set `X` of
 `h ≥ 2` neighbors in `K` avoiding `W`. If either `X` contains an edge (giving a 2-vertex absorber)
 or `K` admits a separator `Z ⊇ X ∪ (W \ {w})` whose components are `(D, 100 * (D + 2)^2)`-robust
