@@ -1,0 +1,22 @@
+{
+  "title": "Toughness n^{2/9+o(1)} implies Hamilton-connectedness",
+  "description": "Manuscript and Lean 4 formalization proving that for all sufficiently large n, every n-vertex graph G with toughness at least 1 + n^{2/9} (ln n)^{18} is Hamilton-connected, and for every 0 <= j <= n - 3, adding j/2 yields j-Hamilton-connectedness.",
+  "creators": [
+    {
+      "name": "Torcivia, David"
+    }
+  ],
+  "keywords": [
+    "Hamilton-connected",
+    "toughness",
+    "Chvatal toughness conjecture",
+    "absorbing method",
+    "robust diameter",
+    "graph linkage",
+    "hypergraph matching",
+    "Lean 4"
+  ],
+  "license": "MIT",
+  "upload_type": "publication",
+  "publication_type": "preprint"
+}

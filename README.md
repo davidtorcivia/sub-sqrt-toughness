@@ -1,5 +1,9 @@
 # Toughness $n^{2/9+o(1)}$ Implies Hamilton-Connectedness
 
+[![Lean 4 CI](https://github.com/davidtorcivia/sub-sqrt-toughness/actions/workflows/ci.yml/badge.svg)](https://github.com/davidtorcivia/sub-sqrt-toughness/actions/workflows/ci.yml)
+![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blue)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 Companion repository for the manuscript *Toughness $n^{2/9+o(1)}$ implies Hamilton-connectedness* ([`paper/main.pdf`](paper/main.pdf)) by David Torcivia (developed with AI research and writing assistance from Gemini, Codex, and Claude).
 
 ## Main Results
@@ -16,9 +20,9 @@ Theorem 1.1 uses Theorem 1.2 of the preprint by Christoph, Hunter, and Sudakov (
 
 ## Lean 4 Formalization
 
-Toolchain: `leanprover/lean4:v4.33.1` with Mathlib `v4.33.1` (verified at commit `af57e5e`). All nine modules are imported from [`SubSqrtToughness.lean`](SubSqrtToughness.lean) (**18,085 lines** total), compile cleanly under `lake build SubSqrtToughness` with zero warnings and zero escape hatches (`sorry`, `axiom`, `admit`, `native_decide`, `unsafe`, `partial`, `maxHeartbeats`, `set_option`, `opaque`, `csimp`), and every headline theorem depends solely on `[propext, Classical.choice, Quot.sound]`, with Hall's theorem drawn from Mathlib and `HaxellBoundedRankHyp`, `GallaiAPathHyp`, `MengerTwoDisjointHyp`, `ThomasWollanLinkedHyp`, and `MpxLddHyp` supplied as explicit `Prop`-valued hypotheses:
+Toolchain: `leanprover/lean4:v4.33.1` with Mathlib `v4.33.1` (verified at commit `1373c70`). All eleven modules are imported from [`SubSqrtToughness.lean`](SubSqrtToughness.lean) (**21,468 lines** total), compile cleanly under `lake build SubSqrtToughness` with zero warnings and zero escape hatches, and CI verifies `#print axioms` across 26 headline theorems (including `theorem_1_1_of_probabilistic_sampling`, `corollary_1_2_of_probabilistic_sampling`, and `combPathOfCliques_sharp`) depending solely on `[propext, Classical.choice, Quot.sound]`, with Hall's theorem drawn from Mathlib and `HaxellBoundedRankHyp`, `GallaiAPathHyp`, `MengerTwoDisjointHyp`, `ThomasWollanLinkedHyp`, `MpxLddHyp`, and `ThreeStageSamplingHyp` supplied as explicit `Prop`-valued hypotheses:
 
-| Module | Lines | Formalized Deterministic Components |
+| Module | Lines | Formalized Components |
 |---|---:|---|
 | [`SubSqrtToughness/Defs.lean`](SubSqrtToughness/Defs.lean) | 1,217 | Toughness, robust diameter, simple & multi-path absorbers, order-guarded Hamilton-connectedness, Lemma 2.3 (`cut_card_ge`, `kConnected_of_noncomplete`, `min_degree_ge`, `indep_extNeighbors_ge`, `indepNum_le`, `of_deleteVerts_le`), polylog scales, and explicit `Prop` interfaces |
 | [`SubSqrtToughness/CoreDecomp.lean`](SubSqrtToughness/CoreDecomp.lean) | 2,626 | Lemma 2.4 (`exists_weighted_robust_decomp`) and Lemma 2.5 (`exists_dense_robust_core`, `exists_dense_robust_core_edgeFinset`) |
@@ -28,10 +32,12 @@ Toolchain: `leanprover/lean4:v4.33.1` with Mathlib `v4.33.1` (verified at commit
 | [`SubSqrtToughness/HybridSwitch.lean`](SubSqrtToughness/HybridSwitch.lean) | 2,521 | Lemma 4.2 (`exists_hybrid_multipath_switch`: $4h+2$ ear cycle, $h=1$ direct and $h \ge 2$ reflection-switch lifting, reverse absorption) |
 | [`SubSqrtToughness/HybridPass.lean`](SubSqrtToughness/HybridPass.lean) | 1,969 | Lemma 4.3 (`exists_hybrid_pass`: single-pool persistent-routing greedy hybrid pass modulo `MpxLddHyp`, exact bound (4)) |
 | [`SubSqrtToughness/FixedPoint.lean`](SubSqrtToughness/FixedPoint.lean) | 477 | Proposition 4.4 (`hierarchical_fixed_point_contraction`, `hierarchical_fixed_point_contraction_finset`: contraction to $e M_* n / t^3$) |
-| [`SubSqrtToughness/ClosureAndAssembly.lean`](SubSqrtToughness/ClosureAndAssembly.lean) | 4,245 | Lemma 5.1 (`exact_gallai_halving_of_one_tough`), Lemma 5.2 (`hamiltonPath_of_disjoint_multiPathAbsorbers`), Lemma 5.3 (`exists_linked_multipath_absorbers`), Haxell packings & S6–S9 finite margin checks (`pack_multiPath_by_haxell`, `haxell_margin_good_of_paper_bounds`, `haxell_margin_bad_of_paper_bounds`, `SamplingWitness.ofPaperMargins`), Theorem 1.1 deterministic assembly (`theorem_1_1_of_sampling_oracle` at `twoNinthsThreshold`), and Corollary 1.2 (`jHamiltonConnected_of_tough_threshold`, `corollary_1_2_of_theorem_1_1`) |
-| [`SubSqrtToughness.lean`](SubSqrtToughness.lean) | 9 | Root module (**18,085 lines** total) |
+| [`SubSqrtToughness/ClosureAndAssembly.lean`](SubSqrtToughness/ClosureAndAssembly.lean) | 4,245 | Lemma 5.1 (`exact_gallai_halving_of_one_tough`), Lemma 5.2 (`hamiltonPath_of_disjoint_multiPathAbsorbers`), Lemma 5.3 (`exists_linked_multipath_absorbers`), Haxell packings & S6–S9 margin checks (`SamplingWitness.ofPaperMargins`), `theorem_1_1_of_sampling_oracle`, and `corollary_1_2_of_theorem_1_1` |
+| [`SubSqrtToughness/ParameterSchedule.lean`](SubSqrtToughness/ParameterSchedule.lean) | 1,592 | All 30 Table 1 parameter definitions, $t^{9/2} = n \ell^{81}$ (`psT_rpow_nine_halves`), asymptotic polylog verification (`exists_param_schedule_valid`, `exists_probabilistic_stage_margins`, `exists_n0_for_corollary_1_2`) including eqs. (9)–(10) and S6/S8/middle-host concentration margins |
+| [`SubSqrtToughness/HierarchicalComposition.lean`](SubSqrtToughness/HierarchicalComposition.lean) | 1,789 | End-to-end deterministic composition of Lemma 5.4 Claim 1 (`build_tier0_output`, `pack_simple_by_haxell`, `build_stage2_det_output`, `samplingWitness_of_stage3_event`) and headline theorems `theorem_1_1_of_probabilistic_sampling` and `corollary_1_2_of_probabilistic_sampling` |
+| [`SubSqrtToughness.lean`](SubSqrtToughness.lean) | 11 | Root module (**21,468 lines** total) |
 
-**Scope note:** `Defs` through `FixedPoint` certify the deterministic theorems of Sections 2–4 as standalone modules, while `ClosureAndAssembly` independently certifies Section 5 and the deterministic assembly of Theorem 1.1 and Corollary 1.2 at $1 + n^{2/9}(\ln n)^{18}$ modulo the `SamplingWitness` interface. The probabilistic components—exponential-shift LDD (Lemma 4.1), the three-stage sampling and hierarchical composition inside Lemma 5.4 (invoking Christoph–Hunter–Sudakov Theorem 1.2 and Chernoff/Markov concentration), and the asymptotic parameter specializations to $n \ge n_{\mathrm{main}}$—remain paper-only in [`paper/main.pdf`](paper/main.pdf).
+**Scope note:** `theorem_1_1_of_probabilistic_sampling` and `corollary_1_2_of_probabilistic_sampling` connect every deterministic lemma (Sections 2–5), the complete Table 1 asymptotic schedule and eqs. (9)–(10) polylog bookkeeping (`ParameterSchedule`), and the three-stage deterministic composition of Lemma 5.4 Claim 1 (`HierarchicalComposition`) end-to-end at $\tau(G) \ge 1 + n^{2/9}(\ln n)^{18}$ (and $+j/2$). Only the genuinely external combinatorial theorems (`GallaiAPathHyp`, `MengerTwoDisjointHyp`, `HaxellBoundedRankHyp`, `ThomasWollanLinkedHyp`) and the purely probabilistic components—exponential-shift LDD (`MpxLddHyp`, Lemma 4.1) and the three-stage random sampling realization (`ThreeStageSamplingHyp`, encapsulating Christoph–Hunter–Sudakov Theorem 1.2 and Chernoff/Markov concentration in Lemma 5.4 Claims 2–3)—remain paper-only in [`paper/main.pdf`](paper/main.pdf).
 
 ## Building
 
