@@ -1,0 +1,206 @@
+\section{Strong-diameter clustering and hierarchical hybrid passes}\label{sec:hybrid}
+
+The bootstrap cascade of Section~\ref{sec:cascade} shrinks the exceptional set to $O(n\,\ell^{25}\lambda^{28}/t^2)$, which is sharp up to polylogarithmic factors for local absorbers by Proposition~\ref{prop:comb-sharp}. To push the exceptional set to $\widetilde{O}(n/t^3)$, we build hybrid multi-path absorbers routing through a separate middle host while switching parity across the current exceptional set. This section establishes the four deterministic tools of the hierarchy: strong-diameter vertex-cut clustering (Lemma~\ref{lem:mpx-ldd}), the hybrid reflection switch with reverse absorption (Lemma~\ref{lem:hybrid-switch}), a single-pool deterministic hybrid pass (Lemma~\ref{lem:hybrid-pass}), and the fixed-point contraction recurrence (Proposition~\ref{prop:fixed-point}).
+
+\subsection{Strong-diameter clustering and the hybrid reflection switch}
+
+We first prove a vertex-cut version of the exponential-shift low-diameter decomposition of Miller, Peng, and Xu~\cite{MillerPengXu2013}, controlling the cut simultaneously on the whole graph and on a designated subset $N'$.
+
+\begin{lemma}[Vertex-cut strong-diameter LDD]\label{lem:mpx-ldd}
+Let $n \ge 5$ be an integer, write $\ell := \ln n$, and let $D_1 \ge 40\ell$ be an integer. Let $K$ be a graph with $1 \le |K| \le n$, and let $N' \subseteq V(K)$ be nonempty. Then there exists a subset $Z_1 \subseteq V(K)$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item every connected component $J$ of $K - Z_1$ has intrinsic diameter $\diam(J) \le D_1$;
+  \item $|Z_1| \le \frac{60\ell}{D_1}|K|$ and $|Z_1 \cap N'| \le \frac{60\ell}{D_1}|N'|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Following Miller, Peng, and Xu~\cite{MillerPengXu2013}, put $\beta := 10\ell / D_1 \in (0, 1/4]$ and sample independent random variables $\delta_u \sim \operatorname{Exp}(\beta)$ (density $\beta e^{-\beta x}$ on $[0, \infty)$) for all $u \in V(K)$. For $u, v \in V(K)$, set $Y_u(v) := \delta_u - \dist_K(u, v)$, taking $\dist_K(u, v) = \infty$ and $Y_u(v) = -\infty$ when $u$ and $v$ lie in distinct components of $K$. By continuity and independence, with probability $1$ no $v \in V(K)$ satisfies $Y_u(v) = Y_{u'}(v)$ for distinct centers $u, u'$ in the connected component $C_v$ of $K$ containing $v$; we work on this probability-$1$ event.
+
+For each $v \in V(K)$, since $Y_v(v) = \delta_v \ge 0$ and $Y_u(v) = -\infty$ for $u \notin V(C_v)$, the unique maximizer $u^*(v) := \arg\max_{u \in V(K)} Y_u(v)$ lies in $V(C_v)$. Define the winning margin $\gamma(v)$ by setting $\gamma(v) := \infty$ if $|C_v| = 1$ (singleton-component convention), and otherwise
+\[
+  \gamma(v) \;:=\; Y_{u^*(v)}(v) - \max_{a \in V(C_v) \setminus \{u^*(v)\}} Y_a(v) \;>\; 0.
+\]
+Put $Z_1 := \{v \in V(K) : \gamma(v) \le 2\}$, so no singleton component meets $Z_1$.
+
+\begin{claim}\label{cl:ldd-diam}
+Every connected component $J$ of $K - Z_1$ has intrinsic diameter at most $2 \max_{w \in V(K)} \delta_w$.
+\end{claim}
+
+\begin{claimproof}{cl:ldd-diam}
+Let $vw \in E(K)$ with $v, w \in V(K) \setminus Z_1$. Then $C_v = C_w$ has order at least $2$, and every $a \in V(C_v)$ satisfies $|Y_a(v) - Y_a(w)| \le 1$. If $u_1 := u^*(v)$ and $u_2 := u^*(w)$ were distinct, then $Y_{u_1}(v) - Y_{u_2}(v) \ge \gamma(v) > 2$ and $Y_{u_2}(w) - Y_{u_1}(w) \ge \gamma(w) > 2$; adding gives $4 < (Y_{u_1}(v) - Y_{u_1}(w)) + (Y_{u_2}(w) - Y_{u_2}(v)) \le 2$, a contradiction. Thus $u^*(v) = u^*(w)$ across every edge of $K - Z_1$.
+
+Next let $v \in V(K) \setminus Z_1$ and put $u := u^*(v) \in V(C_v)$. If $|C_v| = 1$, then $v = u$ is a singleton component of diameter $0$. Otherwise $|C_v| \ge 2$; take any shortest $u$--$v$ path $P = (x_0, \dots, x_d)$ in $K$ ($x_0 = u$, $x_d = v$, $d = \dist_K(u, v)$). For every $0 \le j \le d$ and every $a \in V(C_v) \setminus \{u\}$, we have $\dist_K(u, x_j) = \dist_K(u, v) - \dist_K(x_j, v)$ whereas $\dist_K(a, x_j) \ge \dist_K(a, v) - \dist_K(x_j, v)$ by the triangle inequality, so $Y_u(x_j) - Y_a(x_j) \ge Y_u(v) - Y_a(v) \ge \gamma(v) > 2$. Hence every $x_j \in V(P)$ satisfies $u^*(x_j) = u$ and $\gamma(x_j) > 2$, giving $V(P) \subseteq V(K) \setminus Z_1$ (and $u \notin Z_1$). Moreover, $Y_u(v) \ge Y_v(v) = \delta_v \ge 0$ implies $d \le \delta_u$. Thus the components of $K - Z_1$ are precisely the nonempty classes $J(u) := \{v \in V(K) \setminus Z_1 : u^*(v) = u\}$, and every $v \in J(u)$ lies at distance at most $\delta_u$ from $u$ in $J(u)$, yielding $\diam(J(u)) \le 2\delta_u \le 2\max_{w \in V(K)} \delta_w$.
+\end{claimproof}
+
+\begin{claim}\label{cl:ldd-prob}
+Every vertex $v \in V(K)$ satisfies $\Pr[v \in Z_1] \le 2\beta = 20\ell / D_1$.
+\end{claim}
+
+\begin{claimproof}{cl:ldd-prob}
+Put $C := C_v$. If $|C| = 1$, then $\Pr[v \in Z_1] = 0 \le 2\beta$. Assume $|C| \ge 2$ and fix a deterministic $u_0 \in V(C)$. Set $T := \max_{a \in V(C) \setminus \{u_0\}} (\delta_a - \dist_K(a, v)) + \dist_K(u_0, v)$, which is finite and depends only on $\delta_{-u_0} := \{\delta_a : a \in V(C) \setminus \{u_0\}\}$, hence is independent of $\delta_{u_0}$. Up to the null tie event, $\{u^*(v) = u_0\} = \{\delta_{u_0} > T\}$ and $\{u^*(v) = u_0 \text{ and } v \in Z_1\} = \{T < \delta_{u_0} \le T + 2\}$. Conditioning on $\delta_{-u_0}$ and putting $T_+ := \max(0, T) \ge 0$, we have $\{\delta_{u_0} > T\} = \{\delta_{u_0} > T_+\}$ and $\{T < \delta_{u_0} \le T + 2\} \subseteq \{T_+ < \delta_{u_0} \le T_+ + 2\}$ almost surely (checking $T \ge 0$ and $T < 0$ separately, since $T + 2 < 2 = T_+ + 2$ when $T < 0$). By the memoryless property of $\operatorname{Exp}(\beta)$, conditional on $\delta_{-u_0}$ and $\{\delta_{u_0} > T_+\}$, the overshoot $\delta_{u_0} - T_+$ is $\operatorname{Exp}(\beta)$, so
+\[
+  \Pr\bigl[T < \delta_{u_0} \le T + 2 \mid \delta_{-u_0}\bigr]
+  \;\le\; (1 - e^{-2\beta})\,\Pr\bigl[\delta_{u_0} > T_+ \mid \delta_{-u_0}\bigr]
+  \;=\; (1 - e^{-2\beta})\,\Pr\bigl[\delta_{u_0} > T \mid \delta_{-u_0}\bigr].
+\]
+Taking expectations over $\delta_{-u_0}$ and summing over all $u_0 \in V(C)$ gives $\Pr[v \in Z_1] \le 1 - e^{-2\beta} \le 2\beta = 20\ell / D_1$.
+\end{claimproof}
+
+By Claim~\ref{cl:ldd-prob}, $\mathbb{E}[|Z_1|] \le \frac{20\ell}{D_1}|K|$ and $\mathbb{E}[|Z_1 \cap N'|] \le \frac{20\ell}{D_1}|N'|$. Since $|K|, |N'| \ge 1$, Markov's inequality bounds the failure probability of each bound in~(2) by $1/3$. Meanwhile, $\Pr[\max_{u \in V(K)} \delta_u > D_1 / 2] \le |K| e^{-\beta D_1 / 2} \le n e^{-5\ell} = n^{-4} < 1/6$ for $n \ge 5$. By Claim~\ref{cl:ldd-diam}, the total failure probability of~(1) and~(2) is strictly less than $1/6 + 1/3 + 1/3 = 5/6 < 1$, so the desired cut $Z_1$ exists.
+\end{proof}
+
+We next construct a hybrid multi-path absorber from a dense robust-diameter core in a bipartite auxiliary graph between roots and bounded-diameter routing clusters whose vertices already own disjoint private simple absorbers. Because every routing cluster is traversed at most once, with routing vertices on the cycle clusters swapped via reverse absorption while vertices on the lifted chords stay fixed, no robustness inside the clusters is required.
+
+\begin{lemma}[Hybrid multi-path reflection switch]\label{lem:hybrid-switch}
+Let $n \ge 5$ be an integer, write $\ell := \ln n$, $\lambda := \ln\ell$, and $d := D_{\mathrm{aux}} := \lceil 100\ell\lambda \rceil$, and set $s_{\mathrm{hyb}} := 4 d^2$, $s_{\mathrm{rest}} := d^2$, and $s_{\mathrm{route}}(D_1) := d^2(D_1 + 1)$. Let $H$ be a graph, let $D_1 \ge 1$ be an integer, and let $I^*, U_{\mathrm{route}}, W_{\mathrm{abs}} \subseteq V(H)$ be pairwise disjoint vertex sets. Suppose:
+\begin{enumerate}[label=(\arabic*)]
+  \item $J_1, \dots, J_M$ are pairwise vertex-disjoint connected subgraphs of $H[U_{\mathrm{route}}]$ with $\diam(J_q) \le D_1$;
+  \item every $v \in \bigcup_{q=1}^M V(J_q)$ owns a simple absorber $(P_{A_v}^-, P_{A_v}^+)$ for $v$ in $H$ on a support $A_v \subseteq W_{\mathrm{abs}}$, and the supports $\{A_v : v \in \bigcup_{q=1}^M V(J_q)\}$ are pairwise vertex-disjoint;
+  \item $J'_{\mathrm{aux}}$ is a simple bipartite graph with bipartition $(I^*, \mathcal{J}^*)$ ($\mathcal{J}^* \subseteq \{J_1, \dots, J_M\}$) satisfying $\mathrm{Robust}(d, s_{\mathrm{hyb}})$ and $\delta(J'_{\mathrm{aux}}) > s_{\mathrm{hyb}}$;
+  \item every edge $e = x J_q \in E(J'_{\mathrm{aux}})$ ($x \in I^*$, $J_q \in \mathcal{J}^*$) has a portal $\pi(e) \in N_H(x) \cap V(J_q)$, and all portals $\{\pi(e) : e \in E(J'_{\mathrm{aux}})\}$ are pairwise distinct.
+\end{enumerate}
+Then for every $w \in I^*$, $H$ contains a multi-path absorber $(\mathcal{P}_w^-, \mathcal{P}_w^+)$ for $w$ on a support $S_w \subseteq (I^* \setminus \{w\}) \cup U_{\mathrm{route}} \cup W_{\mathrm{abs}}$ such that $|S_w \cap I^*| \le s_{\mathrm{rest}}$, $S_w \cap U_{\mathrm{route}} \subseteq \bigcup_{J_q \in \mathcal{J}^*} V(J_q)$ has size at most $s_{\mathrm{route}}(D_1)$, and $S_w \cap W_{\mathrm{abs}} = \bigsqcup_{v \in U_{\mathrm{swap}}} A_v$ for some $U_{\mathrm{swap}} \subseteq S_w \cap U_{\mathrm{route}}$.
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Fix $w \in I^*$; note that $n \ge 5$ implies $d \ge 77$.
+
+\begin{claim}\label{cl:hyb-cycle}
+There exists a simple cycle $C_{\mathrm{aux}}$ in $J'_{\mathrm{aux}}$ through $w$ of length $4h + 2$ for an integer $1 \le h \le \lfloor d/2 \rfloor$.
+\end{claim}
+
+\begin{claimproof}{cl:hyb-cycle}
+Pick distinct neighbors $u_1, u_2 \in N_{J'_{\mathrm{aux}}}(w) \subseteq \mathcal{J}^*$. By $\mathrm{Robust}(d, s_{\mathrm{hyb}})$ in $J'_{\mathrm{aux}} - w$, a simple $u_1$--$u_2$ path of even length in $[2, d]$ closes with $u_1 w, w u_2$ to a simple even cycle $C_0$ through $w$ of length $4 \le |C_0| \le d + 2$. If $|C_0| \equiv 2 \pmod 4$, take $C_{\mathrm{aux}} := C_0$ (length in $[6, d + 2]$). Otherwise $|C_0| \equiv 0 \pmod 4$: pick a cycle neighbor $u \in \mathcal{J}^*$ of $w$ and, since $\deg_{J'_{\mathrm{aux}}}(w) > 4 d^2 > |C_0|$, a fresh neighbor $x \in N_{J'_{\mathrm{aux}}}(w) \setminus V(C_0)$. Deleting $F_{\mathrm{ear}} := V(C_0) \setminus \{u\}$ ($|F_{\mathrm{ear}}| \le d + 1 < s_{\mathrm{hyb}}$) leaves $x, u \in \mathcal{J}^*$ distinct, so $\mathrm{Robust}(d, s_{\mathrm{hyb}})$ gives a simple $x$--$u$ path of even length in $[2, d]$ avoiding $F_{\mathrm{ear}}$. Prepending $wx$ yields an odd $w$--$u$ ear $Q_{\mathrm{ear}}$ of length $L \in [3, d + 1]$ meeting $C_0$ only at $w, u$. Combine $Q_{\mathrm{ear}}$ with the edge $wu$ if $L \equiv 1 \pmod 4$ (so $L \ge 5$, giving length $L + 1 \in [6, d + 2]$), or with the complementary arc $C_0 - wu$ (of length $|C_0| - 1 \equiv 3 \pmod 4$, at most $d + 1$) if $L \equiv 3 \pmod 4$ (giving length $L + |C_0| - 1 \in [6, 2d + 2]$). In all cases, $|C_{\mathrm{aux}}| = 4h + 2 \in [6, 2d + 2]$ with $1 \le h \le \lfloor d/2 \rfloor$.
+\end{claimproof}
+
+Write $C_{\mathrm{aux}} = (w,\, J_{\mathrm{left}},\, w_0,\, J^{(0)},\, w_1,\, J^{(1)},\, \dots,\, w_{2h-2},\, J^{(2h-2)},\, w_{2h-1},\, J_{\mathrm{right}},\, w)$ with distinct roots $w, w_0, \dots, w_{2h-1} \in I^*$ and distinct components $J_{\mathrm{left}}, J^{(0)}, \dots, J^{(2h-2)}, J_{\mathrm{right}} \in \mathcal{J}^*$. When $h \ge 2$, sequentially route pairwise vertex-disjoint chords $R_1, \dots, R_{h-1}$ in $J'_{\mathrm{aux}}$, internally disjoint from $V(C_{\mathrm{aux}})$, with $R_i$ joining $w_i$ to $w_{2h - i}$ ($1 \le i \le h - 1$): before step $i$, forbid $F^{(i)} := (V(C_{\mathrm{aux}}) \setminus \{w_i, w_{2h-i}\}) \cup \bigcup_{j=1}^{i-1} V(R_j)$. The pairs $\{w_j, w_{2h-j}\}$ are pairwise disjoint subsets of $\{w_1, \dots, w_{2h-1}\} \setminus \{w_h\}$, so $w_i, w_{2h-i} \notin F^{(i)}$, and each earlier $R_j$ has at most $d - 1$ internal vertices, giving $|F^{(i)}| \le 4h + (i - 1)(d - 1) \le 2d + (d/2 - 2)(d - 1) < 4 d^2 = s_{\mathrm{hyb}}$. By $\mathrm{Robust}(d, s_{\mathrm{hyb}})$, $R_i$ exists of even length at most $2\lfloor d/2 \rfloor$ (at most $\lfloor d/2 \rfloor - 1$ internal vertices in $I^*$ and $\lfloor d/2 \rfloor$ in $\mathcal{J}^*$). When $h = 1$, no chords are routed.
+
+Every component node $J_q \in \mathcal{J}^*$ occurring on $C_{\mathrm{aux}} \cup \bigcup_{i=1}^{h-1} R_i$ appears once and meets two edges $e_1, e_2$ with distinct portals by~(4); fix a shortest path $\Gamma(J_q)$ in $J_q$ between $\pi(e_1)$ and $\pi(e_2)$ ($2 \le |V(\Gamma(J_q))| \le D_1 + 1$ by~(1)). For the cycle components, orient $\Gamma_{\mathrm{left}}$ in $J_{\mathrm{left}}$ from $\pi(w J_{\mathrm{left}})$ to $\pi(w_0 J_{\mathrm{left}})$, let $\Gamma_j$ ($0 \le j \le 2h - 2$) join $\pi(w_j J^{(j)})$ to $\pi(w_{j+1} J^{(j)})$ in $J^{(j)}$, and orient $\Gamma_{\mathrm{right}}$ in $J_{\mathrm{right}}$ from $\pi(w_{2h-1} J_{\mathrm{right}})$ to $\pi(w J_{\mathrm{right}})$. Expanding each internal component node of $R_i$ along $\Gamma(J_q)$ lifts $R_i$ to a simple $w_i$--$w_{2h-i}$ path $Q_i$ in $H - w$ ($1 \le i \le h - 1$). Put (with empty unions when $h = 1$)
+\[
+  V_{\mathrm{fixed}} \;:=\; \{w_0, \dots, w_{2h-1}\} \cup \bigcup_{i=1}^{h-1} V(Q_i),
+  \quad
+  U_0 \;:=\; \bigsqcup_{j=0}^{h-1} V(\Gamma_{2j}),
+  \quad
+  U_1 \;:=\; V(\Gamma_{\mathrm{left}}) \sqcup V(\Gamma_{\mathrm{right}}) \sqcup \bigsqcup_{j=1}^{h-1} V(\Gamma_{2j-1}).
+\]
+Thus $V_{\mathrm{fixed}}$ contains the $2h$ cycle roots and all vertices of all lifted chords, while $U_0$ and $U_1$ contain only the portal-to-portal paths of the cycle components, so $\{w\}, V_{\mathrm{fixed}}, U_0, U_1$ are pairwise disjoint and $U_{\mathrm{swap}} := U_0 \sqcup U_1 \subseteq U_{\mathrm{route}}$.
+
+We construct simple $w_0$--$w_h$ paths $P_{\mathrm{main}}^-, P_{\mathrm{main}}^+$ in $H$ with
+\begin{equation}\label{eq:hyb-main-paths}
+  V(P_{\mathrm{main}}^-) \;=\; V_{\mathrm{fixed}} \sqcup U_0
+  \qquad\text{and}\qquad
+  V(P_{\mathrm{main}}^+) \;=\; V_{\mathrm{fixed}} \sqcup U_1 \sqcup \{w\}.
+\end{equation}
+If $h = 1$, set $P_{\mathrm{main}}^- := (w_0, \Gamma_0, w_1)$ and $P_{\mathrm{main}}^+ := (w_0, \Gamma_{\mathrm{left}}^{\mathrm{rev}}, w, \Gamma_{\mathrm{right}}^{\mathrm{rev}}, w_1)$, where $\Gamma_{\mathrm{left}}^{\mathrm{rev}}$ and $\Gamma_{\mathrm{right}}^{\mathrm{rev}}$ denote the reversals of $\Gamma_{\mathrm{left}}$ and $\Gamma_{\mathrm{right}}$; then~\eqref{eq:hyb-main-paths} holds directly. If $h \ge 2$, apply Claim~\ref{cl:local-switch-alg} (with $h$ in place of $k$) to $\{w_0, \dots, w_{2h-1}\}$, obtaining Hamiltonian paths $\widetilde{P}$ and $\widetilde{P}'$ on $\mathbb{Z}/(2h)$ with endpoints $0, h$ and edge sets $E_{\mathrm{ref}} \cup \mathcal{M}_0$ and $E_{\mathrm{ref}} \cup \mathcal{M}_1$. Lift $\widetilde{P}$ to $P_{\mathrm{main}}^-$ by expanding each $\{i, 2h - i\} \in E_{\mathrm{ref}}$ along $Q_i$ and each $\{2j, 2j + 1\} \in \mathcal{M}_0$ along $(w_{2j}, \Gamma_{2j}, w_{2j+1})$. Lift $\widetilde{P}'$ to $P_{\mathrm{main}}^+$ by expanding $E_{\mathrm{ref}}$ along $Q_i$, each $\{2j - 1, 2j\} \in \mathcal{M}_1$ ($1 \le j \le h - 1$) along $(w_{2j-1}, \Gamma_{2j-1}, w_{2j})$, and $\{0, 2h - 1\} \in \mathcal{M}_1$ along $(w_0, \Gamma_{\mathrm{left}}^{\mathrm{rev}}, w, \Gamma_{\mathrm{right}}^{\mathrm{rev}}, w_{2h-1})$ (or its reverse $(w_{2h-1}, \Gamma_{\mathrm{right}}, w, \Gamma_{\mathrm{left}}, w_0)$). Disjointness of all lifted paths yields simple paths satisfying~\eqref{eq:hyb-main-paths}.
+
+Now define (see Figure~\ref{fig:reflection-switch}(b))
+\begin{align*}
+  \mathcal{P}_w^- &\;:=\; \{P_{\mathrm{main}}^-\} \cup \{P_{A_v}^- : v \in U_0\} \cup \{P_{A_v}^+ : v \in U_1\}, \\
+  \mathcal{P}_w^+ &\;:=\; \{P_{\mathrm{main}}^+\} \cup \{P_{A_v}^+ : v \in U_0\} \cup \{P_{A_v}^- : v \in U_1\},
+\end{align*}
+and $S_w := V_{\mathrm{fixed}} \sqcup U_0 \sqcup U_1 \sqcup \bigsqcup_{v \in U_0 \sqcup U_1} A_v$. By~(2), the supports $\{A_v : v \in U_0 \sqcup U_1\}$ are pairwise disjoint in $W_{\mathrm{abs}}$ and avoid $I^* \cup U_{\mathrm{route}}$. Thus $\mathcal{P}_w^-$ consists of pairwise disjoint simple paths partitioning $V_{\mathrm{fixed}} \sqcup U_0 \sqcup \bigsqcup_{U_0} A_v \sqcup \bigsqcup_{U_1} (A_v \sqcup \{v\}) = S_w$, and $\mathcal{P}_w^+$ consists of pairwise disjoint simple paths partitioning $V_{\mathrm{fixed}} \sqcup U_1 \sqcup \{w\} \sqcup \bigsqcup_{U_0} (A_v \sqcup \{v\}) \sqcup \bigsqcup_{U_1} A_v = S_w \sqcup \{w\}$. Pairing $P_{\mathrm{main}}^-$ with $P_{\mathrm{main}}^+$ (endpoints $w_0, w_h$), $P_{A_v}^-$ with $P_{A_v}^+$ on $U_0$, and $P_{A_v}^+$ with $P_{A_v}^-$ on $U_1$ (reverse absorption) preserves every endpoint pair and verifies Definition~\ref{def:absorber}(2). Chord vertices in $U_{\mathrm{route}}$ stay in $V_{\mathrm{fixed}}$ on both sides, so their private absorbers go unused.
+
+Finally, $1 \le h \le \lfloor d/2 \rfloor$ and $d \ge 77$ give $|S_w \cap I^*| \le 2h + (h - 1)(\lfloor d/2 \rfloor - 1) \le d^2/4 + 1 \le d^2 = s_{\mathrm{rest}}$, while the number of traversed components is at most $(2h + 1) + (h - 1)\lfloor d/2 \rfloor \le d^2/4 + d/2 + 1 \le d^2$, contributing at most $d^2(D_1 + 1) = s_{\mathrm{route}}(D_1)$ vertices to $S_w \cap U_{\mathrm{route}}$.
+\end{proof}
+
+\subsection{Single-pool deterministic hybrid pass and fixed-point contraction}
+
+We now package one hierarchical pass using a single middle host $W = W_{\mathrm{route}} \sqcup W_{\mathrm{abs}}$. Active roots receive candidates one at a time up to multiplicity $m$, partial families are carried forward across rounds, and every accepted routing vertex (including from roots that later fail) is permanently reserved in one persistent set $F_{\mathrm{route}}$.
+
+\begin{lemma}[Deterministic hybrid pass]\label{lem:hybrid-pass}
+Let $n \ge 5$ be an integer, write $\ell := \ln n$, $\lambda := \ln\ell$, $d := D_{\mathrm{aux}} = \lceil 100\ell\lambda \rceil$, $s_{\mathrm{hyb}} := 4 d^2$, $s_{\mathrm{rest}} := d^2$, $s_{\mathrm{route}}(D) := d^2(D + 1)$, and $r := \lceil 2\log_2 n \rceil$. Let $H$ be a graph with $|H| \le n$, let $B \subseteq V(H)$ and $W \subseteq V(H) \setminus B$ be disjoint, and suppose $W = W_{\mathrm{route}} \sqcup W_{\mathrm{abs}}$ and $W_{\mathrm{route}} = U_{\mathrm{good}} \sqcup Z_{\mathrm{mid}}$, where every $v \in U_{\mathrm{good}}$ owns a simple absorber $(P_{A_v}^-, P_{A_v}^+)$ for $v$ in $H$ on a support $A_v \subseteq W_{\mathrm{abs}}$ such that $\{A_v : v \in U_{\mathrm{good}}\}$ are pairwise vertex-disjoint. Let $D \ge 120\ell$ and $m \ge 1$ be integers, let $K, P, T, t > 0$, and put $f_{\mathrm{hyb}} := m s_{\mathrm{rest}} + s_{\mathrm{hyb}}$. Assume:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $Y \subseteq B$ satisfies $\alpha(H[Y]) \ge |Y| / K$;
+  \item $H[W_{\mathrm{route}}]$ is $T$-tough, and every independent set $I \subseteq B$ satisfies $|N_H(I) \cap W_{\mathrm{route}}| \ge \frac{1}{2} P t |I|$;
+  \item $P t \ge 160 f_{\mathrm{hyb}}$ and $T \ge 80 f_{\mathrm{hyb}}$.
+\end{enumerate}
+Then there exist a partition $B = G_{\mathrm{out}} \sqcup B_{\mathrm{out}}$ and, for every $w \in G_{\mathrm{out}}$, a family $\mathcal{S}_w$ of $m$ multi-path absorbers for $w$ in $H$ on supports $S \subseteq (B \setminus \{w\}) \cup W$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item for every $w \in G_{\mathrm{out}}$, the $B$-projections $\{S \cap B : S \in \mathcal{S}_w\}$ are pairwise disjoint subsets of $B \setminus \{w\}$ of size at most $s_{\mathrm{rest}}$ (possibly empty);
+  \item every $z \in B$ belongs to $\bigcup_{S \in \mathcal{S}_w} (S \cap B)$ for at most $4 r m s_{\mathrm{rest}}$ roots $w \in G_{\mathrm{out}}$;
+  \item the middle parts $\{S \cap W : w \in G_{\mathrm{out}},\, S \in \mathcal{S}_w\}$ are globally pairwise vertex-disjoint;
+  \item the residual exceptional set $B_{\mathrm{out}}$ satisfies
+  \begin{equation}\label{eq:hybrid-pass-bound}
+    |B_{\mathrm{out}}|
+    \;\le\; \frac{r K}{P t}\left(8 m |B| s_{\mathrm{rest}}(D + 1) + 8 |Z_{\mathrm{mid}}| + 160 f_{\mathrm{hyb}} + \frac{9600 f_{\mathrm{hyb}} \ell |W_{\mathrm{route}}|}{D T}\right).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Initialize $X_0 := B$, a persistent routing set $F_{\mathrm{route}} := \varnothing \subseteq U_{\mathrm{good}}$, and for each $w \in B$ an empty family $\mathcal{S}_w := \varnothing$ and private blocker $F_w := \varnothing \subseteq B \setminus \{w\}$. For $i = 1, \dots, r$ sequentially, execute Round~$i$ on $X_{i-1}$ as follows. Reset $\operatorname{load}_i(z) := 0$ for all $z \in B$ and set $F_{\mathrm{sat}}^{(i)} := \varnothing$, $G_i := \varnothing$, and $B_i^{\mathrm{raw}} := \varnothing$, while retaining $F_{\mathrm{route}}$ and all partial families $\mathcal{S}_w$ and blockers $F_w$. Process $w \in X_{i-1}$ in a fixed order: while $|\mathcal{S}_w| < m$, test whether $H$ contains a multi-path absorber for $w$ on a support $S \subseteq (B \setminus \{w\}) \cup W$ satisfying (i)~$S \cap B \subseteq B \setminus (F_{\mathrm{sat}}^{(i)} \cup F_w \cup \{w\})$ with $|S \cap B| \le s_{\mathrm{rest}}$, (ii)~$S \cap W_{\mathrm{route}} \subseteq U_{\mathrm{good}} \setminus F_{\mathrm{route}}$ with $|S \cap W_{\mathrm{route}}| \le s_{\mathrm{route}}(D)$, and (iii)~$S \cap W_{\mathrm{abs}} = \bigsqcup_{v \in U_{\mathrm{swap}}} A_v$ for some $U_{\mathrm{swap}} \subseteq S \cap W_{\mathrm{route}}$. Whenever one exists, add it to $\mathcal{S}_w$, add $S \cap B$ to $F_w$, permanently add $S \cap W_{\mathrm{route}}$ to $F_{\mathrm{route}}$, increment $\operatorname{load}_i(z)$ by $1$ for every $z \in S \cap B$, and add to $F_{\mathrm{sat}}^{(i)}$ every $z \in B$ whose round load reaches $4 m s_{\mathrm{rest}}$. Stop processing $w$ once $|\mathcal{S}_w| = m$ (add $w$ to $G_i$) or no further admissible absorber exists (add $w$ to $B_i^{\mathrm{raw}}$). At the end of Round~$i$, denote the final saturated and persistent routing sets by $F_{\mathrm{sat}}^{(i),\mathrm{end}}$ and $F_{\mathrm{route}}^{(i)}$, and put $Y_i := B_i^{\mathrm{raw}} \setminus F_{\mathrm{sat}}^{(i),\mathrm{end}}$ and $X_i := B_i^{\mathrm{raw}} \cap F_{\mathrm{sat}}^{(i),\mathrm{end}}$.
+
+\begin{claim}\label{cl:pass-exhaust}
+We have $X_r = \varnothing$, setting $G_{\mathrm{out}} := \bigsqcup_{i=1}^r G_i$ and $B_{\mathrm{out}} := \bigsqcup_{i=1}^r Y_i$ gives a partition $B = G_{\mathrm{out}} \sqcup B_{\mathrm{out}}$ satisfying~(a)--(c), and $|F_{\mathrm{route}}^{(i)}| \le m |B| s_{\mathrm{rest}}(D + 1)$ for every $i \in [r]$.
+\end{claim}
+
+\begin{claimproof}{cl:pass-exhaust}
+Each accepted candidate for $w$ avoids $F_w$ and is added to $F_w$, giving~(a). Hence each $z \in B$ has $\operatorname{load}_i(z)$ incremented at most once per $w \in X_{i-1}$ and never beyond $4 m s_{\mathrm{rest}}$, and every accepted $S \in \mathcal{S}_w$ charges $\operatorname{load}_i(z)$ in the unique round $i$ in which $S$ is accepted; summing over $i \in [r]$ yields~(b). During Round~$i$, each $w \in X_{i-1}$ adds at most $m$ candidates, spending at most $m s_{\mathrm{rest}}$ load, so double counting gives
+\[
+  |X_i| \;\le\; |F_{\mathrm{sat}}^{(i),\mathrm{end}}|
+  \;\le\; \frac{1}{4 m s_{\mathrm{rest}}}\sum_{z \in B} \operatorname{load}_i(z)
+  \;\le\; \frac{|X_{i-1}|}{4}.
+\]
+Thus $|X_r| \le 4^{-r}|B| \le 4^{-r} n \le n^{-3} < 1$, whence $X_r = \varnothing$ and $B = G_{\mathrm{out}} \sqcup B_{\mathrm{out}}$. Every $w \in B$ (including unfinished roots) acquires at most $m$ candidates across all $r$ rounds combined, each adding at most $s_{\mathrm{route}}(D) = s_{\mathrm{rest}}(D + 1)$ vertices to $F_{\mathrm{route}}$, so $|F_{\mathrm{route}}^{(i)}| \le m |B| s_{\mathrm{rest}}(D + 1)$. Finally, because $S \cap W_{\mathrm{route}}$ enters $F_{\mathrm{route}}$ permanently upon acceptance, the routing sets $S \cap W_{\mathrm{route}}$ are pairwise disjoint across all accepted pairs $(w, S)$; by~(iii) and disjointness of $\{A_v : v \in U_{\mathrm{good}}\}$ in $W_{\mathrm{abs}}$, the middle parts $S \cap W$ are globally pairwise disjoint, giving~(c).
+\end{claimproof}
+
+\begin{claim}\label{cl:pass-round}
+For every $i \in [r]$, putting $E_i := |F_{\mathrm{route}}^{(i)}| + |Z_{\mathrm{mid}}|$, we have
+\begin{equation}\label{eq:pass-one-round}
+  |Y_i| \;\le\; \frac{K}{P t}\left(8 E_i + 160 f_{\mathrm{hyb}} + \frac{9600 f_{\mathrm{hyb}} \ell |W_{\mathrm{route}}|}{D T}\right).
+\end{equation}
+\end{claim}
+
+\begin{claimproof}{cl:pass-round}
+If $Y_i = \varnothing$,~\eqref{eq:pass-one-round} is trivial. Assume $Y_i \neq \varnothing$, and pick an independent set $I \subseteq Y_i$ in $H$ with $|Y_i| \le K |I|$ by~(1). Put $K' := H[U_{\mathrm{good}} \setminus F_{\mathrm{route}}^{(i)}]$ and $N' := N_H(I) \cap V(K')$; by~(2), $|N'| \ge \frac{1}{2} P t |I| - E_i$. If $N' = \varnothing$, then $|I| \le 2 E_i / (P t)$ and~\eqref{eq:pass-one-round} follows immediately.
+
+Assume $N' \neq \varnothing$, so $1 \le |K'| \le n$. Apply Lemma~\ref{lem:mpx-ldd} to $K'$ and $N'$ at diameter $D \ge 120\ell \ge 40\ell$, obtaining $Z_1 \subseteq V(K')$ such that every component $J_1, \dots, J_M$ of $K' - Z_1$ has $\diam(J_q) \le D$, $|Z_1| \le \frac{60\ell}{D}|W_{\mathrm{route}}|$, and $|Z_1 \cap N'| \le \frac{60\ell}{D}|N'| \le \frac{1}{2}|N'|$. Thus $N'' := N' \setminus Z_1$ satisfies $|N''| \ge \frac{1}{2}|N'| > 0$ and $M := c(K' - Z_1) \ge 1$. Since $K' - Z_1 = H[W_{\mathrm{route}}] - (F_{\mathrm{route}}^{(i)} \cup Z_{\mathrm{mid}} \cup Z_1)$,
+\begin{equation}\label{eq:pass-M}
+  M \;\le\; 1 + \frac{E_i + (60\ell / D)|W_{\mathrm{route}}|}{T},
+\end{equation}
+trivially if $M = 1$ and by $T$-toughness of $H[W_{\mathrm{route}}]$ if $M \ge 2$.
+
+No $w \in I$ can have two distinct neighbors $x, y \in N_H(w) \cap V(J_q)$ in one component $J_q$: taking a shortest $x$--$y$ path $Q = (v_1, \dots, v_L)$ in $J_q$ ($v_1 = x$, $v_L = y$, $2 \le L \le D + 1$), the collections $\mathcal{P}^- := \{Q\} \cup \{P_{A_{v_j}}^- : 2 \le j \le L - 1\}$ and $\mathcal{P}^+ := \{x w y\} \cup \{P_{A_{v_j}}^+ : 2 \le j \le L - 1\}$ on $S := V(Q) \sqcup \bigsqcup_{j=2}^{L-1} A_{v_j}$ form a multi-path absorber for $w$ with $S \cap B = \varnothing$, $S \cap W_{\mathrm{route}} = V(Q) \subseteq U_{\mathrm{good}} \setminus F_{\mathrm{route}}^{(i)}$ of size $L \le D + 1 \le s_{\mathrm{route}}(D)$, and $U_{\mathrm{swap}} = \{v_2, \dots, v_{L-1}\}$, contradicting that $w \in B_i^{\mathrm{raw}}$ failed in Round~$i$.
+
+Hence each $w \in I$ has at most one neighbor in each $J_q$. Choosing one neighbor $w(v) \in I$ for each $v \in N''$ and letting $J(v)$ be the component containing $v$ produces a simple bipartite auxiliary graph $G_{\mathrm{aux}}$ on $(I, \{J_1, \dots, J_M\})$ with $e(G_{\mathrm{aux}}) = |N''| \ge \frac{1}{2}|N'|$ edges, pairwise distinct portals $\pi(w(v) J(v)) := v$, and $|G_{\mathrm{aux}}| = |I| + M \le n$ (as $I \subseteq B$ and the $J_q$ are disjoint nonempty subsets of $W_{\mathrm{route}} \subseteq V(H) \setminus B$).
+
+If $e(G_{\mathrm{aux}}) > 20 f_{\mathrm{hyb}}(|I| + M)$, Lemma~\ref{lem:dense-core} with $f := f_{\mathrm{hyb}}$ yields an induced subgraph $J_{\mathrm{aux}} \subseteq G_{\mathrm{aux}}$ with $\delta(J_{\mathrm{aux}}) > f_{\mathrm{hyb}}$ and $\mathrm{Robust}(d, f_{\mathrm{hyb}})$. Pick any $w \in I_{\mathrm{core}} := V(J_{\mathrm{aux}}) \cap I \neq \varnothing$. When $w \in B_i^{\mathrm{raw}}$ stopped in Round~$i$, its private blocker $F_w \subseteq B \setminus \{w\}$ had size $|F_w| \le (m - 1) s_{\mathrm{rest}} < m s_{\mathrm{rest}}$. Deleting $F_w \cap I_{\mathrm{core}}$ from $J_{\mathrm{aux}}$ leaves a bipartite graph $J'_{\mathrm{aux}}$ containing $w$ with bipartition $(I^*, \mathcal{J}^*)$ ($I^* := I_{\mathrm{core}} \setminus F_w$), $\delta(J'_{\mathrm{aux}}) > s_{\mathrm{hyb}}$, $\mathrm{Robust}(d, s_{\mathrm{hyb}})$, and intact pairwise distinct portals. Lemma~\ref{lem:hybrid-switch} with $U_{\mathrm{route}} := U_{\mathrm{good}} \setminus F_{\mathrm{route}}^{(i)}$ yields a multi-path absorber for $w$ on a support $S$ whose $B$-projection lies in $I^* \setminus \{w\} \subseteq Y_i \setminus (F_w \cup \{w\})$ (avoiding $F_{\mathrm{sat}}^{(i),\mathrm{end}}$ and $F_w \cup \{w\}$) of size at most $s_{\mathrm{rest}}$, whose routing part lies in $U_{\mathrm{good}} \setminus F_{\mathrm{route}}^{(i)}$ of size at most $s_{\mathrm{route}}(D)$, and whose $W_{\mathrm{abs}}$-part satisfies~(iii). Thus $S$ was available when $w$ failed in Round~$i$, contradiction.
+
+Therefore $\frac{1}{2}|N'| \le e(G_{\mathrm{aux}}) \le 20 f_{\mathrm{hyb}}(|I| + M)$, so $|N'| \le 40 f_{\mathrm{hyb}}(|I| + M)$. Combining with $|N'| \ge \frac{1}{2} P t |I| - E_i$ and~\eqref{eq:pass-M} gives
+\[
+  \frac{1}{2} P t |I|
+  \;\le\; E_i + 40 f_{\mathrm{hyb}}|I| + 40 f_{\mathrm{hyb}}
+         + \frac{40 f_{\mathrm{hyb}}}{T}\left(E_i + \frac{60\ell}{D}|W_{\mathrm{route}}|\right).
+\]
+By~(3), $40 f_{\mathrm{hyb}} \le \frac{1}{4} P t$ and $40 f_{\mathrm{hyb}} / T \le \frac{1}{2}$ (so $(1 + 40 f_{\mathrm{hyb}}/T)E_i \le 2 E_i$). Subtracting $40 f_{\mathrm{hyb}}|I|$ and multiplying by $4 K / (P t)$ yields~\eqref{eq:pass-one-round}.
+\end{claimproof}
+
+Summing Claim~\ref{cl:pass-round} over $i \in [r]$ and substituting $E_i \le m |B| s_{\mathrm{rest}}(D + 1) + |Z_{\mathrm{mid}}|$ from Claim~\ref{cl:pass-exhaust} proves~\eqref{eq:hybrid-pass-bound}.
+\end{proof}
+
+Finally, we isolate the algebraic fixed-point contraction of iterating~\eqref{eq:hybrid-pass-bound}.
+
+\begin{proposition}[Hierarchical fixed-point contraction]\label{prop:fixed-point}
+Let $n \ge 5$ be an integer, write $\ell := \ln n$, let $t > 0$, let $k_0 \ge 1$ be an integer, and let $M_0, C_1, C_2, C_3 > 0$. Define $M_* := \max\{M_0,\, 20 C_1 C_2 + 4 C_3\}$ and $\alpha_j := 3 - 2^{-j}$ ($j \ge 0$), set $D_1 := \lceil \sqrt{t} \rceil$, and for $2 \le j \le k_0$ set $x_j := \sqrt{C_2 / (C_1 M_*)}\,t^{(\alpha_{j-1} - 1)/2}$ and $D_j := \lceil x_j \rceil$. Assume $t \ge (120\ell)^2$, $2 C_1 M_0 + C_2 + C_3 \le M_*$, and (if $k_0 \ge 2$) $x_2 \ge 120\ell$. Suppose $B^{(0)} \supseteq B^{(1)} \supseteq \dots \supseteq B^{(k_0)}$ satisfy $|B^{(0)}| \le M_0 n / t^2$ and
+\begin{equation}\label{eq:fp-rec}
+  |B^{(j)}| \;\le\; C_1 \frac{|B^{(j-1)}| D_j}{t} + C_2 \frac{n}{t^2 D_j} + C_3 \frac{n}{t^3}
+  \qquad (1 \le j \le k_0).
+\end{equation}
+Then: (1)~$D_j \ge 120\ell$ for every $1 \le j \le k_0$; (2)~$|B^{(1)}| \le (2 C_1 M_0 + C_2 + C_3)\, n / t^{5/2} \le M_*\, n / t^{5/2}$; (3)~$|B^{(j)}| \le M_*\, n / t^{\alpha_j}$ for every $1 \le j \le k_0$; and (4)~if $k_0 = k := \lceil \log_2 \ell \rceil$ and $t \le n$, then $|B^{(k)}| \le e M_*\, n / t^3$.
+\end{proposition}
+
+\begin{proof}
+Since $t \ge (120\ell)^2 > 1$, we have $\sqrt{t} \ge 120\ell \ge 1$ and $\sqrt{t} \le D_1 \le 2\sqrt{t}$. For $2 \le j \le k_0$, the exponent $(\alpha_{j-1} - 1)/2 = 1 - 2^{-j}$ increases with $j$, so $x_j \ge x_2 \ge 120\ell \ge 1$ and $x_j \le D_j \le 2 x_j$, proving~(1). Substituting $|B^{(0)}| \le M_0 n / t^2$, $\sqrt{t} \le D_1 \le 2\sqrt{t}$, and $t^{-3} < t^{-5/2}$ into~\eqref{eq:fp-rec} at $j = 1$ gives $|B^{(1)}| \le (2 C_1 M_0 + C_2 + C_3) n / t^{5/2} \le M_* n / t^{5/2}$, proving~(2).
+
+We prove~(3) by induction on $j \in [k_0]$, with base case $j = 1$ ($\alpha_1 = 5/2$) from~(2). For $2 \le j \le k_0$, assuming $|B^{(j-1)}| \le M_* n / t^{\alpha_{j-1}}$ and using $\alpha_j = (\alpha_{j-1} + 3)/2 < 3$, $x_j \le D_j \le 2 x_j$, and $t > 1$,~\eqref{eq:fp-rec} yields
+\[
+  |B^{(j)}|
+  \;\le\; C_1 \frac{M_* n}{t^{\alpha_{j-1}+1}}\cdot 2 x_j + C_2 \frac{n}{t^2 x_j} + C_3 \frac{n}{t^3}
+  \;\le\; \bigl(3\sqrt{C_1 C_2 M_*} + C_3\bigr)\frac{n}{t^{\alpha_j}}.
+\]
+Since $C_1 C_2 \le M_* / 20$, $C_3 \le M_* / 4$, and $\sqrt{20} > 4$, we have $3\sqrt{C_1 C_2 M_*} + C_3 \le (3/\sqrt{20} + 1/4) M_* < M_*$, completing~(3). Finally, when $k_0 = k = \lceil \log_2 \ell \rceil$ and $t \le n$, we have $2^{-k} \le 1/\ln n$ and $t^{2^{-k}} \le n^{1/\ln n} = e$, so~(3) at $j = k$ gives $|B^{(k)}| \le e M_* n / t^3$.
+\end{proof}

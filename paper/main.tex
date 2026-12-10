@@ -16,7 +16,7 @@
 \usepackage{color}
 \definecolor{darkblue}{rgb}{0.0,0.0,0.55}
 \usepackage[colorlinks=true,citecolor=darkblue,linkcolor=darkblue,urlcolor=darkblue]{hyperref}
-\hypersetup{pdftitle={A sub-square-root toughness threshold for Hamilton-connectedness},pdfauthor={David Torcivia}}
+\hypersetup{pdftitle={Toughness n\string^{2/9+o(1)} implies Hamilton-connectedness},pdfauthor={David Torcivia}}
 
 \allowdisplaybreaks
 \raggedbottom
@@ -53,7 +53,7 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\diam}{\operatorname{diam}}
 
-\title{A sub-square-root toughness threshold for Hamilton-connectedness}
+\title{Toughness $n^{2/9+o(1)}$ implies Hamilton-connectedness}
 \author{David Torcivia}
 \date{December 10, 2026}
 
@@ -61,16 +61,16 @@
 \maketitle
 
 \begin{abstract}
-Chv\'atal's toughness conjecture asserts that some constant toughness threshold suffices for Hamiltonicity, yet for unrestricted $n$-vertex graphs the 1972 connectivity--independence theorem of Chv\'atal and Erd\H{o}s yields Hamiltonicity and Hamilton-connectedness only at toughness roughly $\sqrt{n/2}$. We prove that for all sufficiently large $n$, every $n$-vertex graph $G$ satisfying $\tau(G) \ge 1 + n^{4/11}(\ln n)^2$ is Hamilton-connected, and for all sufficiently large $n$ and every $0 \le j \le n - 3$, adding $j/2$ to this threshold ensures $j$-Hamilton-connectedness. At the local level, for fixed constants $c_1, c_2 > 0$, sufficiently large $n$, and every $t \ge n^{1/3}(\ln n)^2$, any $c_1 t$-tough graph $K$ on at most $n$ vertices with forbidden set $W \subseteq V(K)$ of size at most a small constant multiple of $t^2$ and an external vertex $w$ retaining at least $c_2 t$ neighbors in $V(K) \setminus W$ admits a multi-path absorber for $w$ supported in $V(K) \setminus W$ of size $O(1 + (n/t^2)(\ln n)^3(\ln\ln n)^2)$. This matches up to polylogarithmic factors an exact-toughness path-of-cliques family with $\tau(G) = u$ and $\kappa(G) = 2u < \alpha(G)$ whose minimum simple and multi-path absorber support size is $\Theta(n/u^2)$. Our main theorem uses Theorem~1.2 of the preprint by Christoph, Hunter, and Sudakov (2026) on independent vertex sampling in tough graphs as its sole modern external input, together with four classical combinatorial results of Hall, Gallai, Menger, and Haxell; the deterministic components of the proof and the single-path absorber bounds for the path-of-cliques family are formalized in Lean~4 with the classical theorems of Gallai, Menger, and Haxell taken as explicit hypotheses.
+Chv\'atal's toughness conjecture asserts that some constant toughness threshold suffices for Hamiltonicity, yet for unrestricted $n$-vertex graphs the connectivity--independence theorem of Chv\'atal and Erd\H{o}s yields Hamiltonicity and Hamilton-connectedness only at toughness roughly $\sqrt{n/2}$. We prove that for all sufficiently large $n$, every $n$-vertex graph $G$ satisfying $\tau(G) \ge 1 + n^{2/9}(\ln n)^{18}$ is Hamilton-connected, and for every $0 \le j \le n - 3$, adding $j/2$ to this threshold ensures $j$-Hamilton-connectedness. Writing $t := n^{2/9}(\ln n)^{18}$, a lifted-core bootstrap cascade first bounds the set of vertices lacking polylogarithmic simple absorbers by $O((n/t^2)\operatorname{polylog}(n))$ (which is sharp up to polylogarithmic factors by an exact-toughness comb path-of-cliques construction), and $O(\log\log n)$ rounds of strong-diameter clustering and reverse-absorption hybrid switches then contract this exceptional set to $O((n/t^3)\operatorname{polylog}(n))$. The surviving $O((n/t^{7/2})\operatorname{polylog}(n))$ sampled exceptional roots are routed simultaneously inside a pre-absorbed reservoir via a linear-connectivity cut decomposition and Thomas and Wollan's linkage theorem, after which Gallai $A$-path halving and set-to-set Menger closure complete a Hamilton path between arbitrary prescribed endpoints. Our proof uses Theorem~1.2 of the preprint by Christoph, Hunter, and Sudakov (2026) on independent vertex sampling in tough graphs and Corollary~1.3 of Thomas and Wollan (2005) on graph linkages as its main external inputs, together with classical theorems of Hall, Gallai, Menger, and Haxell; a companion Lean~4 formalization certifies the deterministic components of the proof modulo explicit \texttt{Prop}-valued statements of these external theorems and the strong-diameter clustering lemma.
 \end{abstract}
 
 \medskip
-\noindent\textbf{Keywords.} Hamilton-connected; toughness; absorbing method; robust diameter; hypergraph matching
+\noindent\textbf{Keywords.} Hamilton-connected; toughness; absorbing method; robust diameter; graph linkage; hypergraph matching
 
 \input{sec_intro}
-\input{sec_decomp_absorber}
-\input{sec_cascade_assembly}
-\input{sec_example_lean}
+\input{sec_core_cascade}
+\input{sec_hybrid_passes}
+\input{sec_assembly_remarks}
 
 \section*{Acknowledgments}
 
