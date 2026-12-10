@@ -7,3 +7,5 @@ import SubSqrtToughness.HybridSwitch
 import SubSqrtToughness.HybridPass
 import SubSqrtToughness.FixedPoint
 import SubSqrtToughness.ClosureAndAssembly
+import SubSqrtToughness.ParameterSchedule
+import SubSqrtToughness.HierarchicalComposition

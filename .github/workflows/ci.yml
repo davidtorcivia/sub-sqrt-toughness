@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
@@ -15,9 +18,100 @@ jobs:
           auto-config: true
       - name: Escape-hatch scan
         run: |
-          if grep -rnE '\b(sorry|axiom|admit|native_decide|unsafe|partial|maxHeartbeats|set_option|opaque|csimp)\b' SubSqrtToughness/ SubSqrtToughness.lean; then
+          set -euo pipefail
+          set +e
+          grep -rnE '\b(sorry|sorryAx|axiom|admit|native_decide|unsafe|partial|maxHeartbeats|set_option|opaque|csimp|implemented_by|extern|skipKernelTC|moreLeanArgs)\b' \
+            SubSqrtToughness/ SubSqrtToughness.lean lakefile.toml
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
             echo "Forbidden escape hatch found!"
             exit 1
+          elif [ "$status" -ne 1 ]; then
+            echo "Escape-hatch scan failed with grep exit code $status"
+            exit "$status"
           fi
       - name: Build SubSqrtToughness
         run: lake build SubSqrtToughness
+      - name: Axiom audit (#print axioms)
+        run: |
+          set -euo pipefail
+          cat <<'EOF' | lake env lean --stdin 2>&1 | tee axioms.out
+          import SubSqrtToughness
+          #print axioms SubSqrtToughness.IsTough.min_degree_ge
+          #print axioms SubSqrtToughness.IsTough.kConnected_of_noncomplete
+          #print axioms SubSqrtToughness.IsTough.of_deleteVerts_le
+          #print axioms SubSqrtToughness.exists_weighted_robust_decomp
+          #print axioms SubSqrtToughness.exists_dense_robust_core
+          #print axioms SubSqrtToughness.exists_local_absorber_external
+          #print axioms SubSqrtToughness.s0_Dlift_lt_sDoubleStar
+          #print axioms SubSqrtToughness.exists_lifted_core_absorber
+          #print axioms SubSqrtToughness.card_le_six_mul_alpha_of_no_small_absorber
+          #print axioms SubSqrtToughness.exists_bootstrap_cascade
+          #print axioms SubSqrtToughness.combPathOfCliques_sharp
+          #print axioms SubSqrtToughness.exists_hybrid_multipath_switch
+          #print axioms SubSqrtToughness.exists_hybrid_pass
+          #print axioms SubSqrtToughness.hierarchical_fixed_point_contraction_finset
+          #print axioms SubSqrtToughness.exact_gallai_halving_of_one_tough
+          #print axioms SubSqrtToughness.hamiltonPath_of_disjoint_multiPathAbsorbers
+          #print axioms SubSqrtToughness.exists_linked_multipath_absorbers
+          #print axioms SubSqrtToughness.exists_param_schedule_valid
+          #print axioms SubSqrtToughness.exists_probabilistic_stage_margins
+          #print axioms SubSqrtToughness.exists_n0_for_corollary_1_2
+          #print axioms SubSqrtToughness.build_tier0_output
+          #print axioms SubSqrtToughness.build_stage2_det_output
+          #print axioms SubSqrtToughness.samplingWitness_of_stage3_event
+          #print axioms SubSqrtToughness.theorem_1_1_of_sampling_oracle
+          #print axioms SubSqrtToughness.theorem_1_1_of_probabilistic_sampling
+          #print axioms SubSqrtToughness.corollary_1_2_of_probabilistic_sampling
+          EOF
+          python3 - <<'PY'
+          import re, sys
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          expected = {
+              "SubSqrtToughness.IsTough.min_degree_ge",
+              "SubSqrtToughness.IsTough.kConnected_of_noncomplete",
+              "SubSqrtToughness.IsTough.of_deleteVerts_le",
+              "SubSqrtToughness.exists_weighted_robust_decomp",
+              "SubSqrtToughness.exists_dense_robust_core",
+              "SubSqrtToughness.exists_local_absorber_external",
+              "SubSqrtToughness.s0_Dlift_lt_sDoubleStar",
+              "SubSqrtToughness.exists_lifted_core_absorber",
+              "SubSqrtToughness.card_le_six_mul_alpha_of_no_small_absorber",
+              "SubSqrtToughness.exists_bootstrap_cascade",
+              "SubSqrtToughness.combPathOfCliques_sharp",
+              "SubSqrtToughness.exists_hybrid_multipath_switch",
+              "SubSqrtToughness.exists_hybrid_pass",
+              "SubSqrtToughness.hierarchical_fixed_point_contraction_finset",
+              "SubSqrtToughness.exact_gallai_halving_of_one_tough",
+              "SubSqrtToughness.hamiltonPath_of_disjoint_multiPathAbsorbers",
+              "SubSqrtToughness.exists_linked_multipath_absorbers",
+              "SubSqrtToughness.exists_param_schedule_valid",
+              "SubSqrtToughness.exists_probabilistic_stage_margins",
+              "SubSqrtToughness.exists_n0_for_corollary_1_2",
+              "SubSqrtToughness.build_tier0_output",
+              "SubSqrtToughness.build_stage2_det_output",
+              "SubSqrtToughness.samplingWitness_of_stage3_event",
+              "SubSqrtToughness.theorem_1_1_of_sampling_oracle",
+              "SubSqrtToughness.theorem_1_1_of_probabilistic_sampling",
+              "SubSqrtToughness.corollary_1_2_of_probabilistic_sampling",
+          }
+          text = open("axioms.out").read()
+          pat = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", re.S)
+          matches = list(pat.finditer(text))
+          leftover = pat.sub("", text).strip()
+          if leftover:
+              sys.exit(f"Unexpected output in axioms.out:\n{leftover}")
+          seen = set()
+          for m in matches:
+              name, body = m.group(1), m.group(2) or ""
+              seen.add(name)
+              axs = {a.strip() for a in body.split(",") if a.strip()}
+              bad = axs - allowed
+              if bad:
+                  sys.exit(f"Forbidden axioms on {name}: {sorted(bad)}")
+          if seen != expected or len(matches) != len(expected):
+              sys.exit(f"Declaration mismatch: missing={sorted(expected - seen)}, extra={sorted(seen - expected)}, count={len(matches)}")
+          print(f"Axiom audit PASSED on all {len(expected)} expected headline theorems.")
+          PY
+          rm -f axioms.out
