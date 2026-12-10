@@ -1,5 +1,6 @@
 # Toughness $n^{2/9+o(1)}$ Implies Hamilton-Connectedness
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25072245.svg)](https://doi.org/10.5281/zenodo.25072245)
 [![Lean 4 CI](https://github.com/davidtorcivia/sub-sqrt-toughness/actions/workflows/ci.yml/badge.svg)](https://github.com/davidtorcivia/sub-sqrt-toughness/actions/workflows/ci.yml)
 ![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)

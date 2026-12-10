@@ -5,6 +5,7 @@ authors:
   - family-names: "Torcivia"
     given-names: "David"
 date-released: 2026-12-10
+doi: 10.5281/zenodo.25072245
 license: MIT
 repository-code: "https://github.com/davidtorcivia/sub-sqrt-toughness"
 keywords:
