@@ -1,0 +1,473 @@
+\section{Pre-sampling fan packing}\label{sec:fans}
+
+In this section we reserve collections of short, pairwise disjoint absorber supports deterministically before sampling. Throughout this section and the next, fix an ambient order $n \ge 2$, write $\ell := \ln n$, and set
+\begin{equation}\label{eq:fan-params}
+  D_* := \lceil 100\ell^2 \rceil, \qquad
+  s_* := 100(D_* + 2)^2, \qquad
+  r_* := 10(s_* + 1), \qquad
+  f_* := (r_* + 2)(s_* + 10), \qquad
+  K_* := 1 + r_* s_*.
+\end{equation}
+Thus $D_* = \Theta(\ell^2)$, $s_* = \Theta(\ell^4)$, $r_* = \Theta(\ell^4)$, and $f_*, K_* = \Theta(\ell^8)$.
+
+\begin{definition}\label{def:fan}
+Given a graph $F$ and a vertex $w \in V(F)$, a \emph{fan} centered at $w$ in $F$ (with parameters $r_*, s_*$) is a family of $r_*$ absorbers for $w$ in $F$ whose supports $S_1, \dots, S_{r_*} \subseteq V(F) \setminus \{w\}$ are pairwise disjoint and satisfy $|S_i| \le s_*$ for every $i \in \{1, \dots, r_*\}$. The \emph{vertex set} of the fan is $\{w\} \cup \bigcup_{i=1}^{r_*} S_i$, which has order at most $1 + r_* s_* = K_*$. A graph $F$ is \emph{fan-free} if it contains no fan centered at any vertex of $F$.
+\end{definition}
+
+Note that fan-freeness is hereditary: every subgraph (and in particular every induced subgraph) of a fan-free graph is fan-free, because any fan in a subgraph is also a fan in the ambient graph.
+
+\begin{lemma}[Fan-free independence bound]\label{lem:fan-free}
+Let $n \ge 2$, let $\ell := \ln n$, and define $D_*, s_*, r_*, f_*, K_*$ by~\eqref{eq:fan-params}. Every fan-free graph $F$ on at most $n$ vertices satisfies
+\[
+  |V(F)| \;\le\; 4 f_* \alpha(F).
+\]
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+If $V(F) = \varnothing$, both sides vanish. Assume therefore that $1 \le |V(F)| \le n$. Since $n \ge 2$, we have $\ell = \ln n \ge \ln 2 > 0.69$, so $D_* = \lceil 100\ell^2 \rceil \ge 100\ell^2 > 8\ell$. Apply Lemma~\ref{lem:decomp} to $F$ with $Z_0 := \varnothing$, robust-diameter parameter $D_*$, and deletion budget $f_*$. Since $F$ is nonempty and $Z_0 = \varnothing$, this produces a deletion set $Z \subseteq V(F)$ such that $F - Z$ is nonempty, every connected component $J$ of $F - Z$ lies in $\mathrm{Robust}(D_*, f_*)$, and, letting $M \ge 1$ denote the number of connected components of $F - Z$, inequality~\eqref{eq:decomp-bound} yields
+\begin{equation}\label{eq:fan-free-Z}
+  |Z|
+  \;\le\; f_*(M - 1) + \frac{6}{\ln 2}\frac{|V(F)|\ell^2}{D_*}
+  \;\le\; f_*(M - 1) + \frac{6}{100\ln 2}|V(F)|
+  \;<\; f_*(M - 1) + \frac{|V(F)|}{4},
+\end{equation}
+where the last inequality uses $100\ln 2 > 69 > 24$. Selecting one vertex from each component of $F - Z$ yields an independent set in $F$, so $M \le \alpha(F)$.
+
+\begin{claim}\label{cl:fan-free-bip}
+If every component $J$ of $F - Z$ can be made bipartite by deleting at most $f_*$ vertices, then $|V(F)| \le 4 f_* \alpha(F)$.
+\end{claim}
+
+\begin{claimproof}{cl:fan-free-bip}
+For each component $J$ of $F - Z$, choose a set $X_J \subseteq V(J)$ with $|X_J| \le f_*$ such that $J - X_J$ is bipartite, and let $I_J$ be a larger color class of $J - X_J$, so $|I_J| \ge \frac{1}{2}|V(J) \setminus X_J|$. Because the components of $F - Z$ are pairwise anticomplete in $F$, the union $\bigcup_J I_J$ is an independent set of $F$, giving
+\[
+  \sum_J |V(J) \setminus X_J| \;\le\; 2 \sum_J |I_J| \;\le\; 2\alpha(F).
+\]
+Combining this with~\eqref{eq:fan-free-Z} and $M \le \alpha(F)$ yields
+\[
+  |V(F)|
+  \;=\; |Z| + \sum_J \bigl(|X_J| + |V(J) \setminus X_J|\bigr)
+  \;\le\; \frac{|V(F)|}{4} + 2 f_* M + 2\alpha(F)
+  \;\le\; \frac{|V(F)|}{4} + (2 f_* + 2)\alpha(F).
+\]
+Since $f_* = (r_* + 2)(s_* + 10) \ge 2$, we have $2 f_* + 2 \le 3 f_*$, and rearranging gives $\frac{3}{4}|V(F)| \le 3 f_* \alpha(F)$, hence $|V(F)| \le 4 f_* \alpha(F)$.
+\end{claimproof}
+
+\begin{claim}\label{cl:fan-free-nonbip}
+No component $J$ of $F - Z$ remains nonbipartite after every deletion of at most $f_*$ vertices.
+\end{claim}
+
+\begin{claimproof}{cl:fan-free-nonbip}
+Suppose for contradiction that some component $J$ of $F - Z$ stays nonbipartite after removing any set of at most $f_*$ vertices. First, $|V(J)| \ge f_* + 3$: otherwise deleting $\min(|V(J)|, f_*)$ vertices would leave at most $2$ vertices, which induce a bipartite graph. Second, $\delta(J) \ge f_* + 1$: a universal vertex of $J$ has degree $|V(J)| - 1 \ge f_* + 2$, while if a nonuniversal vertex $v \in V(J)$ had $\deg_J(v) \le f_*$, then deleting $N_J(v)$ would disconnect $v$ from any nonneighbor in $J$, contradicting $J \in \mathrm{Robust}(D_*, f_*)$.
+
+Fix an arbitrary vertex $w \in V(J)$. We construct $r_*$ pairwise disjoint absorber supports $S_1, \dots, S_{r_*} \subseteq V(J) \setminus \{w\}$ for $w$ in $J$, each of size at most $s_*$. Suppose that $q < r_*$ such supports $S_1, \dots, S_q$ have been constructed, and set $S^{(q)} := \bigcup_{i=1}^q S_i \subseteq V(J) \setminus \{w\}$, so $|S^{(q)}| \le (r_* - 1)s_*$. Note the deletion budget bound
+\begin{equation}\label{eq:fan-free-budget}
+  |S^{(q)}| + 3 + s_* + 3
+  \;\le\; r_* s_* + 6
+  \;<\; r_* s_* + 10 r_* + 2 s_* + 20
+  \;=\; f_*.
+\end{equation}
+Since $\deg_J(w) \ge f_* + 1$ and $f_* + 1 - |S^{(q)}| \ge 3 s_* + 10 r_* + 21 \ge 2$, we may choose two distinct neighbors $x, y \in N_J(w) \setminus S^{(q)}$. If $xy \in E(J)$, then $S_{q+1} := \{x, y\}$ is an absorber support for $w$ in $J$ of size $2 \le s_*$ disjoint from $S^{(q)} \cup \{w\}$, via the paths $(x, y)$ and $(x, w, y)$.
+
+Assume now that $xy \notin E(J)$. Because $\delta(J) \ge f_* + 1$ and $|S^{(q)} \cup \{w, x, y\}| \le (r_* - 1)s_* + 3$, we have
+\[
+  |N_J(x) \setminus (S^{(q)} \cup \{w, x, y\})| \;\ge\; 3 s_* + 10 r_* + 18 \;\ge\; 1
+\]
+and, after choosing $a_0 \in N_J(x) \setminus (S^{(q)} \cup \{w, x, y\})$,
+\[
+  |N_J(y) \setminus (S^{(q)} \cup \{w, x, y, a_0\})| \;\ge\; 3 s_* + 10 r_* + 17 \;\ge\; 2,
+\]
+so we may select distinct vertices $b_0, b_1 \in N_J(y) \setminus (S^{(q)} \cup \{w, x, y, a_0\})$, and set $J' := J - (S^{(q)} \cup \{w, x, y\})$. We now verify the hypotheses of Claim~\ref{cl:routing-switch} in the proof of Lemma~\ref{lem:rooted-absorber} for the subgraph $J'$ of $J$, with parameter $D_*$ and budget $f_0 := s_* = 100(D_* + 2)^2$. For every set $F_0 \subseteq V(J')$ with $|F_0| \le s_*$, deleting $F_0$ from $J'$ deletes $|S^{(q)}| + 3 + |F_0| \le |S^{(q)}| + 3 + s_* < |S^{(q)}| + 3 + s_* + 3 < f_*$ vertices from $J$ by~\eqref{eq:fan-free-budget}; since $J \in \mathrm{Robust}(D_*, f_*)$, every pair of vertices in $J' - F_0$ is joined by a simple path in $J' - F_0$ of length at most $D_*$. Thus $J'$ satisfies $\mathrm{Robust}(D_*, s_*)$. Likewise, $J' - \{a_0, b_0, b_1\}$ is obtained from $J$ by deleting $|S^{(q)}| + 6 < |S^{(q)}| + 3 + s_* + 3 < f_*$ vertices, so it is nonbipartite by our assumption on $J$.
+
+Applying Claim~\ref{cl:routing-switch} in the proof of Lemma~\ref{lem:rooted-absorber} to $J'$ with root $w$, neighbors $x, y$, ports $a_0, b_0, b_1$, and $D = D_*$, $f_0 = s_*$ therefore produces a fixed-endpoint absorber for $w$ in $J$ whose support $S_{q+1} \subseteq \{x, y\} \cup V(J') \subseteq V(J) \setminus (S^{(q)} \cup \{w\})$ satisfies $2 \le |S_{q+1}| \le s_*$.
+
+Repeating this step $r_*$ times produces a fan centered at $w$ in $J \subseteq F$, contradicting that $F$ is fan-free.
+\end{claimproof}
+
+Claims~\ref{cl:fan-free-bip} and~\ref{cl:fan-free-nonbip} together establish $|V(F)| \le 4 f_* \alpha(F)$.
+\end{proof}
+
+We now iterate maximal vertex-disjoint fan packings to assign a fan to every vertex of $H$ outside a small exceptional set $B$ whose subsets all retain large independent sets.
+
+\begin{lemma}[Iterative pre-sampling fan packing]\label{lem:fan-packing}
+Let $n \ge 2$, let $\ell := \ln n$, and define $D_*, s_*, r_*, f_*, K_*$ by~\eqref{eq:fan-params}. Let $H$ be a graph with $1 \le |V(H)| \le n$. Then there exist a positive integer $T \le \lfloor K_* \ell \rfloor + 1 = O(\ell^9)$, a subset $B \subseteq V(H)$, and a family $\{L_z : z \in V(H)\}$ of subsets of $V(H)$ such that, writing $P := 4 f_* T = O(\ell^{17})$:
+\begin{enumerate}[label=(\roman*)]
+  \item $z \in L_z$ and $|L_z| \le K_* = O(\ell^8)$ for every $z \in V(H)$;
+  \item $L_z = \{z\}$ for every $z \in B$, while for every $z \in V(H) \setminus B$, $L_z$ is the vertex set of a fan centered at $z$ in $H$;
+  \item $\max_{y \in V(H)} |\{z \in V(H) : y \in L_z\}| \le T = O(\ell^9)$;
+  \item $|U| \le P \alpha(H[U])$ for every subset $U \subseteq B$.
+\end{enumerate}
+In particular, if $H$ is noncomplete and $t$-tough with $t > 0$, then
+\begin{equation}\label{eq:B-size}
+  |B| \;\le\; \frac{P n}{t + 1} \;=\; O\left(\frac{n \ell^{17}}{t}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Define nested active vertex sets $A_0 \supseteq A_1 \supseteq \dots$ starting from $A_0 := V(H)$. For each round $i = 1, 2, \dots$ while $A_{i-1} \neq \varnothing$:
+\begin{enumerate}[label=(\arabic*)]
+  \item Let $\mathcal{F}_i$ be an inclusion-maximal family of pairwise vertex-disjoint fans in the induced subgraph $H[A_{i-1}]$.
+  \item Write $V(\mathcal{F}_i) := \bigcup_{F \in \mathcal{F}_i} V(F)$, let $C_i \subseteq V(\mathcal{F}_i)$ be the set of centers of the fans in $\mathcal{F}_i$, and set $B_i := A_{i-1} \setminus V(\mathcal{F}_i)$.
+  \item Retire every vertex $z \in B_i$ permanently with $L_z := \{z\}$, and retire every center $z \in C_i$ permanently with $L_z := V(F)$, where $F \in \mathcal{F}_i$ is the unique fan in $\mathcal{F}_i$ centered at $z$.
+  \item Set $A_i := V(\mathcal{F}_i) \setminus C_i = A_{i-1} \setminus (B_i \cup C_i)$.
+\end{enumerate}
+
+\begin{claim}\label{cl:pack-term}
+The process terminates in $T \le \lfloor K_* \ell \rfloor + 1$ rounds with $A_T = \varnothing$, and every vertex of $H$ is retired in a unique round.
+\end{claim}
+
+\begin{claimproof}{cl:pack-term}
+In each round $i$ with $A_{i-1} \neq \varnothing$, every fan $F \in \mathcal{F}_i$ satisfies $1 \le |V(F)| \le K_*$ and the fans in $\mathcal{F}_i$ are pairwise vertex-disjoint, so $|V(\mathcal{F}_i)| \le K_* |\mathcal{F}_i| = K_* |C_i|$. Hence
+\[
+  |A_i|
+  \;=\; |V(\mathcal{F}_i)| - |C_i|
+  \;\le\; \left(1 - \frac{1}{K_*}\right)|V(\mathcal{F}_i)|
+  \;\le\; \left(1 - \frac{1}{K_*}\right)|A_{i-1}|.
+\]
+(This inequality also holds when $\mathcal{F}_i = \varnothing$, since then $V(\mathcal{F}_i) = A_i = \varnothing$.) In particular $|A_i| < |A_{i-1}|$ whenever $A_{i-1} \neq \varnothing$, so the procedure terminates after finitely many rounds $T \ge 1$ with $A_T = \varnothing$. Let $m := \lfloor K_* \ell \rfloor + 1 > K_* \ell$. If the process had not terminated by round $m$, then
+\[
+  |A_m| \;\le\; \left(1 - \frac{1}{K_*}\right)^m |A_0| \;\le\; e^{-m / K_*} n \;<\; e^{-\ell} n \;=\; 1,
+\]
+forcing $A_m = \varnothing$, a contradiction. Thus $T \le \lfloor K_* \ell \rfloor + 1 = O(\ell^9)$.
+
+In each round $i \in \{1, \dots, T\}$, the sets $B_i$, $C_i$, and $A_i$ partition $A_{i-1}$. Since $A_0 = V(H)$ and $A_T = \varnothing$, the sets $B_1, \dots, B_T, C_1, \dots, C_T$ form a partition of $V(H)$. Therefore every vertex $z \in V(H)$ is retired exactly once.
+\end{claimproof}
+
+Set $B := \bigsqcup_{i=1}^T B_i$, so $V(H) \setminus B = \bigsqcup_{i=1}^T C_i$. Properties~(i) and~(ii) follow directly from the construction and Definition~\ref{def:fan}, since every fan in $H[A_{i-1}]$ is also a fan in $H$.
+
+\begin{claim}\label{cl:pack-overlap-indep}
+The family $\{L_z : z \in V(H)\}$ and set $B$ satisfy~(iii),~(iv), and~\eqref{eq:B-size}.
+\end{claim}
+
+\begin{claimproof}{cl:pack-overlap-indep}
+For~(iii), fix any round $i \in \{1, \dots, T\}$. The sets $\{L_z : z \in B_i \cup C_i\} = \{\{z\} : z \in B_i\} \cup \{V(F) : F \in \mathcal{F}_i\}$ are pairwise disjoint, as they partition $A_{i-1}$. Thus each vertex $y \in V(H)$ belongs to at most one set $L_z$ with $z \in B_i \cup C_i$. Summing over $i = 1, \dots, T$ yields $|\{z \in V(H) : y \in L_z\}| \le T$.
+
+For~(iv), observe that by the maximality of $\mathcal{F}_i$ in $H[A_{i-1}]$, the induced subgraph $H[B_i]$ contains no fan. Because fan-freeness is hereditary, for any subset $U \subseteq B$ and every $i \in \{1, \dots, T\}$, the induced subgraph $H[U \cap B_i]$ is fan-free and has order at most $n$. Lemma~\ref{lem:fan-free} therefore gives
+\[
+  |U \cap B_i| \;\le\; 4 f_* \alpha(H[U \cap B_i]) \;\le\; 4 f_* \alpha(H[U]).
+\]
+Summing over $i = 1, \dots, T$ yields $|U| = \sum_{i=1}^T |U \cap B_i| \le 4 f_* T \alpha(H[U]) = P \alpha(H[U])$.
+
+Finally, if $H$ is noncomplete and $t$-tough, then Lemma~\ref{lem:tough-basics}(1) gives $\alpha(H) \le |V(H)|/(t + 1) \le n/(t + 1)$, so taking $U = B$ in~(iv) yields $|B| \le P \alpha(H) \le P n / (t + 1) = O(n \ell^{17} / t)$.
+\end{claimproof}
+
+This completes the proof of Lemma~\ref{lem:fan-packing}.
+\end{proof}
+
+
+\section{Sampling, disjoint absorbers, and Hamilton-connectedness}\label{sec:assembly}
+
+In this section we sample the disjoint reservoir layers, assign short supports to ordinary sampled vertices via a conflict-component bound, obtain long supports for the exceptional sampled vertices via Haxell's theorem, and assemble a Hamilton path between prescribed endpoints via exact Gallai halving and Menger's theorem.
+
+\begin{lemma}[Categorical sampling and short supports]\label{lem:sampling}
+Let $n$ be sufficiently large, let $\ell := \ln n$, and set
+\[
+  t := n^{2/5} \ell^5, \qquad
+  m_{\mathrm{lay}} := \lceil \log_2 n \rceil + 2, \qquad
+  p := \frac{\ell}{\sqrt{t}}, \qquad
+  \rho := m_{\mathrm{lay}} p.
+\]
+Let $G$ be an $n$-vertex graph with $\tau(G) \ge 1 + t$, and let $u, v \in V(G)$ be distinct vertices such that $H := G - \{u, v\}$ is noncomplete. Let $T, B, \{L_z : z \in V(H)\}, P$ be given by Lemma~\ref{lem:fan-packing} applied to $H$, and define the conflict graph $\Gamma$ on $V(\Gamma) := V(H)$ by joining distinct $z, z' \in V(H)$ whenever $L_z \cap L_{z'} \neq \varnothing$ (recall $L_z = \{z\}$ for $z \in B$).
+
+Form a random partition $V(H) = V_0 \sqcup R_1 \sqcup \dots \sqcup R_{m_{\mathrm{lay}}}$ by assigning each vertex of $H$ independently to $R_i$ with probability $p$ for each $i \in \{1, \dots, m_{\mathrm{lay}}\}$ and to $V_0$ with probability $1 - \rho$, and set
+\[
+  R := \bigsqcup_{i=1}^{m_{\mathrm{lay}}} R_i, \qquad
+  Y := \bigcup_{z \in R} L_z, \qquad
+  R_B := R \cap B.
+\]
+Then with probability $1 - o(1)$ as $n \to \infty$ (and in particular for some deterministic partition $V(H) = V_0 \sqcup R_1 \sqcup \dots \sqcup R_{m_{\mathrm{lay}}}$), all of the following hold simultaneously:
+\begin{enumerate}[label=(\roman*)]
+  \item $H[R_i]$ is $1$-tough for every $i \in \{1, \dots, m_{\mathrm{lay}}\}$;
+  \item $|N_H(I) \cap R_i| \ge 2|I|$ for every nonempty independent set $I \subseteq V(H)$ and every $i \in \{1, \dots, m_{\mathrm{lay}}\}$;
+  \item $|N_G(u) \cap R_{m_{\mathrm{lay}}}| \ge 4$ and $|N_G(v) \cap R_{m_{\mathrm{lay}}}| \ge 4$;
+  \item $|R| \le 2\rho n$ (whence $|V_0| \ge 2$) and $|R_B| \le 2\rho |B| + 10\ell$;
+  \item every connected component of $\Gamma[R]$ has order at most $5$, and consequently there exists a family $\{S_z : z \in R \setminus B\}$ of pairwise disjoint absorber supports for the roots $z \in R \setminus B$ in $H$ such that $S_z \subseteq (L_z \setminus \{z\}) \cap (Y \setminus R) \subseteq V_0$ and $|S_z| \le s_*$ for every $z \in R \setminus B$;
+  \item $|N_H(I) \setminus Y| \ge \frac{1}{2}|N_H(I)| \ge \frac{t}{2}|I|$ simultaneously for every nonempty independent set $I \subseteq V(H)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+First observe that $\tau(H) \ge t$ by Lemma~\ref{lem:tough-basics}(2) applied to $G$ with $i = 2$. Since $H$ is noncomplete, $G$ is noncomplete as well. By Lemma~\ref{lem:tough-basics}(1), $\delta(G) \ge 2(1 + t)$ (so each of $u, v$ has at least $2t + 1$ neighbors in $H$) and every nonempty independent set $I \subseteq V(H)$ satisfies $|N_H(I)| \ge t|I|$.
+
+For the sampling parameters, note that $m_{\mathrm{lay}} = \Theta(\ell)$ and
+\[
+  p \;=\; n^{-1/5} \ell^{-3/2}, \qquad
+  \rho \;=\; m_{\mathrm{lay}} p \;=\; \Theta(n^{-1/5} \ell^{-1/2}) \;=\; o(1), \qquad
+  p^2 t \;=\; \ell^2, \qquad
+  p t \;=\; n^{1/5} \ell^{7/2}.
+\]
+In particular, $\rho < 1/4$ for large $n$, so the categorical distribution is valid. We verify events~(i)--(vi) in four claims; a union bound completes the proof.
+
+\begin{claim}\label{cl:samp-layers}
+Events~(i),~(ii), and~(iii) hold simultaneously with probability $1 - o(1)$.
+\end{claim}
+
+\begin{claimproof}{cl:samp-layers}
+For each fixed $i \in \{1, \dots, m_{\mathrm{lay}}\}$, each vertex of $H$ belongs to $R_i$ independently with probability $p$. Since $|V(H)| = n - 2$, $\tau(H) \ge t$, and $p^2 t = \ell^2 = \omega(\ln(n - 2))$, Theorem~\ref{thm:chs-input} yields constants $\eta_1 \in (0, 1]$ and $\eta_2 > 0$ such that for sufficiently large $n$ (when $\eta_1 \ell^2 \ge 1$),
+\[
+  \Pr\bigl[\tau(H[R_i]) < 1\bigr]
+  \;\le\; \Pr\bigl[\tau(H[R_i]) < \eta_1 p^2 t\bigr]
+  \;\le\; 2^{-\eta_2 \ell^2}.
+\]
+By a union bound over the $m_{\mathrm{lay}} = O(\ell)$ layers, (i) fails with probability at most $m_{\mathrm{lay}} 2^{-\eta_2 \ell^2} = o(1)$.
+
+For~(ii), fix $i \in \{1, \dots, m_{\mathrm{lay}}\}$ and a nonempty independent set $I \subseteq V(H)$ of size $j := |I| \ge 1$. Then $|N_H(I) \cap R_i| \sim \operatorname{Bin}(|N_H(I)|, p)$ has mean $\mu := p |N_H(I)| \ge p t j$. For large $n$, $p t = n^{1/5} \ell^{7/2} \ge 16\ell$, so $\mu / 2 \ge 2 j$. By the multiplicative lower-tail Chernoff bound ($\Pr[\operatorname{Bin}(N, q_0) < N q_0 / 2] \le e^{-N q_0 / 8}$),
+\[
+  \Pr\bigl[|N_H(I) \cap R_i| < 2 j\bigr]
+  \;\le\; \Pr\bigl[|N_H(I) \cap R_i| < \mu / 2\bigr]
+  \;\le\; \exp\left(-\frac{p t j}{8}\right)
+  \;\le\; n^{-2j}.
+\]
+Summing over $i \in \{1, \dots, m_{\mathrm{lay}}\}$, $j \ge 1$, and at most $n^j$ subsets $I$ of size $j$ bounds the failure probability of~(ii) by $m_{\mathrm{lay}} \sum_{j=1}^{\infty} n^{-j} = O(\ell/n) = o(1)$.
+
+For~(iii), each of $u$ and $v$ has at least $2t + 1 > 2t$ neighbors in $H$, so $|N_G(u) \cap R_{m_{\mathrm{lay}}}|$ and $|N_G(v) \cap R_{m_{\mathrm{lay}}}|$ are binomial random variables with means at least $2 p t \ge 8$ for large $n$. By the same lower-tail Chernoff bound, each is smaller than $4$ with probability at most $\exp(-p t / 4) = o(1)$.
+\end{claimproof}
+
+\begin{claim}\label{cl:samp-sizes}
+Event~(iv) holds with probability $1 - o(1)$.
+\end{claim}
+
+\begin{claimproof}{cl:samp-sizes}
+Each vertex of $H$ enters $R$ independently with probability $\rho$. For any deterministic subset $S \subseteq V(H)$, the random variable $X := |S \cap R| \sim \operatorname{Bin}(|S|, \rho)$ satisfies
+\[
+  \mathbb{E}\bigl[2^X\bigr] \;=\; (1 + \rho)^{|S|} \;\le\; e^{\rho |S|}.
+\]
+Applying Markov's inequality with $S = V(H)$ (so $|S| = n - 2$) gives
+\[
+  \Pr\bigl[|R| > 2\rho n\bigr]
+  \;\le\; \Pr\bigl[|R| > 2\rho(n - 2)\bigr]
+  \;\le\; \frac{e^{\rho(n - 2)}}{2^{2\rho(n - 2)}}
+  \;=\; \left(\frac{e}{4}\right)^{\rho(n - 2)} \;=\; o(1),
+\]
+since $e/4 < 1$ and $\rho(n - 2) = \Theta(n^{4/5} \ell^{-1/2}) \to \infty$. Whenever $|R| \le 2\rho n$, we have $|V_0| = n - 2 - |R| \ge (1 - 2\rho)n - 2 \ge 2$ for large $n$.
+
+Similarly, since $B$ is deterministic before sampling, applying Markov's inequality with $S = B$ yields
+\[
+  \Pr\bigl[|R_B| > 2\rho |B| + 10\ell\bigr]
+  \;\le\; \frac{e^{\rho |B|}}{2^{2\rho |B| + 10\ell}}
+  \;=\; \left(\frac{e}{4}\right)^{\rho |B|} 2^{-10\ell}
+  \;\le\; n^{-10\ln 2} \;=\; o(1),
+\]
+which holds regardless of $|B|$ (including $|B| = 0$).
+\end{claimproof}
+
+\begin{claim}\label{cl:samp-conflict}
+Event~(v) holds with probability $1 - o(1)$.
+\end{claim}
+
+\begin{claimproof}{cl:samp-conflict}
+Recall that $V(\Gamma) = V(H)$, with $L_z = \{z\}$ for $z \in B$. For each $z \in V(H)$, Lemma~\ref{lem:fan-packing}(i) and~(iii) give $|L_z| \le K_*$ and at most $T$ sets $L_{z'}$ containing any given vertex $y \in L_z$, so $\Delta(\Gamma) \le K_* T = O(\ell^{17})$. Every connected $6$-vertex subgraph of $\Gamma$ contains a $5$-edge spanning tree; doubling its edges gives a closed walk of length $10$ visiting all $6$ vertices. Specifying the starting vertex (at most $n$ choices) and the $10$ steps (at most $\max(1, \Delta(\Gamma))$ choices per step) shows that $\Gamma$ has at most $n \max(1, \Delta(\Gamma))^{10}$ connected $6$-vertex subsets. Each fixed $6$-vertex subset lies in $R$ with probability $\rho^6$, because vertices enter $R$ independently with probability $\rho$. Any component of $\Gamma[R]$ of order at least $6$ contains a connected $6$-vertex subset inside $R$, so by a union bound,
+\begin{align*}
+  \Pr\bigl[\Gamma[R] \text{ has a component of order at least } 6\bigr]
+  &\;\le\; n \max(1, \Delta(\Gamma))^{10} \rho^6 \\
+  &\;=\; O\bigl(n \cdot \ell^{170} \cdot (n^{-1/5}\ell^{-1/2})^6\bigr)
+   \;=\; O(n^{-1/5}\ell^{167})
+   \;=\; o(1).
+\end{align*}
+
+Suppose now that every connected component of $\Gamma[R]$ has order at most $5$. Process each connected component $C$ of $\Gamma[R]$ independently, listing $C \setminus B$ arbitrarily as $z_1, \dots, z_m$ ($m \le |C| \le 5$). At step $j \in \{1, \dots, m\}$, set $X_j := (C \setminus \{z_j\}) \cup \bigcup_{i=1}^{j-1} S_{z_i}$. Note that $C \setminus \{z_j\}$ includes every other vertex of $C$, including any vertex of $C \cap R_B$. Because $|C \setminus \{z_j\}| \le 4$ and each earlier support $S_{z_i}$ ($1 \le i \le j - 1 \le 4$) satisfies $|S_{z_i}| \le s_*$, we have $|X_j| \le 4 + 4 s_* < 10(s_* + 1) = r_*$. By Lemma~\ref{lem:fan-packing}(ii), $L_{z_j} \setminus \{z_j\}$ contains $r_*$ pairwise disjoint absorber supports for $z_j$ in $H$, each of size at most $s_*$. Since $|X_j| < r_*$, at least one of these supports is disjoint from $X_j$; select it as $S_{z_j}$.
+
+We verify that the resulting supports $\{S_z : z \in R \setminus B\}$ are pairwise disjoint and lie inside $Y \setminus R$. Clearly $S_z \subseteq L_z \setminus \{z\} \subseteq Y$ for every $z \in R \setminus B$. Fix $z \in R \setminus B$ in a component $C$ of $\Gamma[R]$, and let $x \in R$:
+\begin{itemize}
+  \item if $x = z$, then $x \notin S_z$ since $S_z \subseteq L_z \setminus \{z\}$;
+  \item if $x \in C \setminus \{z\}$ (whether $x \in R_B$ or $x \in R \setminus B$), then $x$ was explicitly excluded in $X_j$, so $x \notin S_z$;
+  \item if $x \in R \setminus C$, then $xz \notin E(\Gamma)$, so $L_x \cap L_z = \varnothing$; since $x \in L_x$ (including when $x \in R_B$, where $L_x = \{x\}$) and $S_z \subseteq L_z$, we have $x \notin S_z$.
+\end{itemize}
+Thus $S_z \subseteq Y \setminus R \subseteq V_0$. Finally, for distinct $z, z' \in R \setminus B$, if they lie in the same component of $\Gamma[R]$ then the later support avoided the earlier one, while if they lie in distinct components then $zz' \notin E(\Gamma)$ implies $L_z \cap L_{z'} = \varnothing$ and hence $S_z \cap S_{z'} = \varnothing$.
+\end{claimproof}
+
+\begin{claim}\label{cl:samp-mgf}
+Event~(vi) holds with probability $1 - o(1)$.
+\end{claim}
+
+\begin{claimproof}{cl:samp-mgf}
+Fix a nonempty independent set $I \subseteq V(H)$ of size $j := |I| \ge 1$, and write $A := N_H(I)$, so $|A| \ge t j$. For each $z \in V(H)$, set $b_z := |A \cap L_z|$, and define $X_I := \sum_{z \in V(H)} b_z \mathbf{1}_{z \in R}$. Then $|A \cap Y| \le X_I$ (since every vertex of $A \cap Y$ lies in $L_z$ for at least one $z \in R$), $0 \le b_z \le |L_z| \le K_*$ by Lemma~\ref{lem:fan-packing}(i), and $\sum_{z \in V(H)} b_z = \sum_{y \in A} |\{z \in V(H) : y \in L_z\}| \le T |A|$ by Lemma~\ref{lem:fan-packing}(iii). Using the mutual independence of $\{\mathbf{1}_{z \in R}\}_{z \in V(H)}$, the convexity bound $e^x - 1 \le (e - 1)x$ for $x \in [0, 1]$ (applied to $x = b_z / K_*$), and $1 + \theta \le e^\theta$, we obtain
+\[
+  \mathbb{E}\bigl[e^{X_I / K_*}\bigr]
+  \;=\; \prod_{z \in V(H)} \bigl(1 + \rho(e^{b_z / K_*} - 1)\bigr)
+  \;\le\; \exp\left(\frac{(e - 1)\rho}{K_*} \sum_{z \in V(H)} b_z\right)
+  \;\le\; \exp\left(\frac{(e - 1)\rho T |A|}{K_*}\right).
+\]
+Since $\rho T = O(n^{-1/5}\ell^{-1/2} \cdot \ell^9) = O(n^{-1/5}\ell^{17/2}) = o(1)$, for sufficiently large $n$ we have $(e - 1)\rho T \le 1/4$. By Markov's inequality,
+\[
+  \Pr\bigl[|A \cap Y| > |A|/2\bigr]
+  \;\le\; \Pr\bigl[X_I > |A|/2\bigr]
+  \;\le\; \exp\left(-\frac{|A|}{2 K_*} + \frac{|A|}{4 K_*}\right)
+  \;=\; \exp\left(-\frac{|A|}{4 K_*}\right)
+  \;\le\; \exp\left(-\frac{t j}{4 K_*}\right).
+\]
+Because $t / (4 K_*) = \Omega(n^{2/5}\ell^5 / \ell^8) = \Omega(n^{2/5}\ell^{-3}) \ge 2\ell$ for large $n$, a union bound over all $j \ge 1$ and all at most $n^j$ subsets $I \subseteq V(H)$ of size $j$ gives failure probability at most $\sum_{j=1}^{\infty} n^j e^{-2 j \ell} = O(1/n) = o(1)$. Whenever $|A \cap Y| \le |A|/2$, we have $|N_H(I) \setminus Y| \ge \frac{1}{2}|N_H(I)| \ge \frac{t}{2}|I|$.
+\end{claimproof}
+
+Notice that Claim~\ref{cl:samp-mgf} does not condition on the choice of supports in Claim~\ref{cl:samp-conflict}. A union bound over Claims~\ref{cl:samp-layers}--\ref{cl:samp-mgf} completes the proof.
+\end{proof}
+
+Next we supply pairwise disjoint long absorber supports inside $V(H) \setminus Y$ for the sampled exceptional roots $R_B = R \cap B$.
+
+\begin{lemma}[Disjoint absorbers for exceptional roots]\label{lem:haxell-exceptional}
+In the setting of Lemma~\ref{lem:sampling} (for sufficiently large $n$), suppose $V(H) = V_0 \sqcup R_1 \sqcup \dots \sqcup R_{m_{\mathrm{lay}}}$ is a deterministic partition satisfying properties~(iv) and~(vi) of Lemma~\ref{lem:sampling}. Set
+\[
+  D := \left\lceil \frac{n \ell^3}{t^2} \right\rceil, \qquad
+  s := 100(D + 2)^2.
+\]
+Then there exists a family $\{S_w : w \in R_B\}$ of pairwise disjoint absorber supports for the roots $w \in R_B$ in $H$ such that $S_w \subseteq V(H) \setminus Y$ and $2 \le |S_w| \le s$ for every $w \in R_B$. In particular, if the partition also satisfies~(v) of Lemma~\ref{lem:sampling}, then $\{S_z : z \in R \setminus B\} \cup \{S_w : w \in R_B\}$ is a family of pairwise disjoint absorber supports in $V_0 = V(H) \setminus R$ covering all of $R$.
+\end{lemma}
+
+\begin{proof}
+If $R_B = \varnothing$, the assertion holds vacuously. Assume $R_B \neq \varnothing$. First check the asymptotic budgets at $t = n^{2/5}\ell^5$: we have $D = \Theta(n^{1/5}\ell^{-7}) \ge 8\ell$ for large $n$, $n / t^3 = n^{-1/5}\ell^{-15} = o(1)$, $n\ell^2 / D \le t^2 / \ell = o(t^2)$, and $s = O(D^2) = O(n^2 \ell^6 / t^4)$. Using $P = O(\ell^{17})$, $K_* = O(\ell^8)$, $\rho = O(\ell^2 / \sqrt{t})$,~\eqref{eq:B-size}, and Lemma~\ref{lem:sampling}(iv) (which gives $|Y| \le K_* |R| \le 2 K_* \rho n$ and $|R_B| \le 2\rho |B| + 10\ell$), we verify the three key ratios:
+\begin{equation}\label{eq:haxell-budgets}
+\begin{aligned}
+  \frac{s P}{t}
+    &= O\left(\frac{n^2 \ell^{23}}{t^5}\right) = O(\ell^{-2}) = o(1), \\
+  \frac{|Y|}{t^2}
+    &= O\left(\frac{n \ell^{10}}{t^{5/2}}\right) = O(\ell^{-5/2}) = o(1), \\
+  \frac{s |R_B|}{t^2}
+    &= O\left(\frac{n^3 \ell^{25}}{t^{15/2}}\right) + O\left(\frac{s \ell}{t^2}\right)
+     = O(\ell^{-25/2}) + O(n^{-2/5}\ell^{-23}) = o(1).
+\end{aligned}
+\end{equation}
+In particular, $s = o(t)$, $2 s P \le t/4$ for large $n$, and $|Y| + 2 s |R_B| = o(t^2)$.
+
+For each $w \in R_B$, let $\mathcal{E}_w$ be the family of all absorber supports $S \subseteq V(H) \setminus Y$ for $w$ in $H$ with $2 \le |S| \le s$. We check that for every nonempty subset $U \subseteq R_B$, the transversal number of the hypergraph $\mathcal{H}_U := \bigcup_{w \in U} \mathcal{E}_w$ on host vertex set $V(H) \setminus Y$ exceeds $2 s |U|$.
+
+Fix a nonempty subset $U \subseteq R_B$ and any set $W \subseteq V(H) \setminus Y$ with $|W| \le 2 s |U|$. Because $U \subseteq B$, Lemma~\ref{lem:fan-packing}(iv) gives a nonempty independent set $I \subseteq U$ satisfying $|U| \le P |I|$. By Lemma~\ref{lem:sampling}(vi) and~\eqref{eq:haxell-budgets},
+\[
+  |N_H(I) \setminus (Y \cup W)|
+  \;\ge\; |N_H(I) \setminus Y| - |W|
+  \;\ge\; \frac{t}{2}|I| - 2 s P |I|
+  \;\ge\; \frac{t}{4}|I|.
+\]
+By averaging over $I$, some vertex $w \in I \subseteq U$ has at least $t/4$ neighbors in $H$ outside $Y \cup W$.
+
+Set $K := H - w$ and $W' := (Y \cup W) \setminus \{w\}$. By Lemma~\ref{lem:tough-basics}(2), deleting the single vertex $w$ from the $t$-tough graph $H$ leaves $\tau(K) \ge t - 1/2 \ge t/2$. Moreover, $w \in R_B \subseteq R \subseteq Y$ and $W \subseteq V(H) \setminus Y$, so $V(K) \setminus W' = V(H) \setminus (Y \cup W)$, and hence $w$ has at least $t/4$ neighbors in $K - W'$. By~\eqref{eq:haxell-budgets} and the parameter bounds above, for sufficiently large $n$ we have $t \ge t_0(1/2, 1/4)$, $D \ge 8\ell$, and all four ratios $s / t$, $|W'| / t^2 \le (|Y| + 2 s |R_B|) / t^2$, $|K|\ell^2 / (D t^2) \le 1/\ell$, and $|K| / t^3 \le n / t^3$ are at most $\varepsilon_0(1/2, 1/4)$ uniformly over all $U$, $W$, and $w$. Applying Lemma~\ref{lem:rooted-absorber} to $H$ with root $w$, host $K = H - w$, forbidden set $W'$, constants $c_1 = 1/2$ and $c_2 = 1/4$, and parameters $D, s$ yields an absorber for $w$ in $H$ whose support $S \subseteq V(K) \setminus W' = V(H) \setminus (Y \cup W)$ satisfies $2 \le |S| \le s$. Thus $S \in \mathcal{E}_w$ misses $W$, proving that the transversal number of $\mathcal{H}_U$ is strictly greater than $2 s |U| > (2s - 1)(|U| - 1)$.
+
+To apply Haxell's theorem~\cite{Haxell1995} (stated for $s$-uniform hypergraphs) to edges of varying sizes $2 \le |S| \le s$, pad each pair $(w, S)$ with $w \in R_B$ and $S \in \mathcal{E}_w$ to an $s$-element hyperedge $\widetilde{S} := S \cup D_{w, S}$ by adjoining $s - |S|$ private dummy vertices $D_{w, S}$ disjoint from $V(H) \setminus Y$ and pairwise disjoint across all pairs $(w, S)$. Any transversal of the padded family $\bigcup_{w \in U} \widetilde{\mathcal{E}}_w$ can be converted into a transversal of $\bigcup_{w \in U} \mathcal{E}_w$ of no larger size by replacing each dummy vertex in $D_{w, S}$ with any real vertex of its unique support $S$ (which is nonempty because $|S| \ge 2$). Hence the padded $s$-uniform family also has transversal number strictly exceeding $(2s - 1)(|U| - 1)$ for every nonempty $U \subseteq R_B$. Haxell's theorem therefore produces pairwise disjoint padded edges $\{\widetilde{S}_w : w \in R_B\}$, and their real restrictions $S_w := \widetilde{S}_w \cap (V(H) \setminus Y) \in \mathcal{E}_w$ are pairwise disjoint absorber supports for $w \in R_B$ inside $V(H) \setminus Y$.
+
+Finally, since $R \subseteq Y$ (as $z \in L_z$ for all $z \in V(H)$) and every short support $S_z$ ($z \in R \setminus B$) from Lemma~\ref{lem:sampling}(v) lies in $Y \setminus R$, the supports $\{S_w : w \in R_B\} \subseteq V(H) \setminus Y$ are disjoint both from $R$ and from $\bigcup_{z \in R \setminus B} S_z$, so $\{S_z : z \in R \setminus B\} \cup \{S_w : w \in R_B\}$ is a pairwise disjoint family of absorber supports in $V_0$.
+\end{proof}
+
+\begin{remark}[Logarithmic optimization]\label{rem:log-opt}
+The same proof establishes Hamilton-connectedness for every sufficiently large $n$-vertex graph $G$ with $\tau(G) \ge 1 + n^{2/5} \ell^{21/5} g(n)$, for any function $g(n) \to \infty$. Indeed, replacing $g$ by $h(n) := \min\{g(n), \ln\ln n\}$ (which still satisfies $h(n) \to \infty$ and only weakens the toughness hypothesis), set
+\[
+  t := n^{2/5} \ell^{21/5} h(n), \qquad
+  D := \left\lceil \frac{h(n) n \ell^2}{t^2} \right\rceil, \qquad
+  s := 100(D + 2)^2,
+\]
+while keeping $m_{\mathrm{lay}} := \lceil \log_2 n \rceil + 2$ and $p := \ell / \sqrt{t}$ unchanged (so $\rho = m_{\mathrm{lay}} p$ and $p^2 t = \ell^2$ remain as in Lemma~\ref{lem:sampling}). All polynomial margins in Lemma~\ref{lem:sampling} persist because $h(n) \le \ln\ln n$, while in Lemma~\ref{lem:haxell-exceptional} we obtain $n\ell^2 / D \le t^2 / h(n) = o(t^2)$ and
+\[
+  \frac{s P}{t} = O(h^{-3}), \qquad
+  \frac{|Y|}{t^2} = O(\ell^{-1/2} h^{-5/2}), \qquad
+  \frac{s |R_B|}{t^2} = O(\ell^{-17/2} h^{-11/2}) + O(n^{-2/5}\ell^{-101/5} h^{-4}),
+\]
+all tending to $0$ as $n \to \infty$.
+\end{remark}
+
+We next record the exact halving bound for disjoint paths in a $1$-tough graph.
+
+\begin{lemma}[Exact Gallai halving]\label{lem:gallai-halving}
+Let $F$ be a $1$-tough graph and let $A \subseteq V(F)$ be a subset of size $m := |A| \ge 2$. Then $F$ contains $\lfloor m/2 \rfloor$ pairwise vertex-disjoint paths whose endpoints are distinct vertices of $A$.
+\end{lemma}
+
+\begin{proof}
+An \emph{$A$-path} in $F$ is a path of positive length whose endpoints are distinct vertices of $A$ and whose internal vertices lie outside $A$. (Allowing internal vertices in $A$ does not change the maximum size of a vertex-disjoint packing: truncating any such path between two consecutive vertices of $A$ yields an $A$-path inside it.) By Gallai's theorem~\cite{Gallai1961}, the maximum number of pairwise vertex-disjoint $A$-paths in $F$ equals
+\[
+  \min_{Z \subseteq V(F)} \Phi(Z), \qquad
+  \Phi(Z) := |Z| + \sum_{C} \left\lfloor \frac{|A \cap V(C)|}{2} \right\rfloor,
+\]
+where the sum ranges over all connected components $C$ of $F - Z$.
+
+For $Z = \varnothing$, $1$-toughness forces $F$ to be connected, so $\Phi(\varnothing) = \lfloor m/2 \rfloor$. For any nonempty $Z \subseteq V(F)$, let $o$ be the number of components $C$ of $F - Z$ for which $|A \cap V(C)|$ is odd. If $F - Z$ has at least two components, then $1$-toughness yields $o \le c(F - Z) \le |Z|$; if $F - Z$ has at most one component, then $o \le 1 \le |Z|$. In both cases $o \le |Z|$. Using $\sum_C |A \cap V(C)| = m - |Z \cap A|$ and $|Z \cap A| \le |Z|$, we obtain
+\[
+  2\Phi(Z)
+  \;=\; 2|Z| + \sum_{C} |A \cap V(C)| - o
+  \;=\; 2|Z| + m - |Z \cap A| - o
+  \;\ge\; m.
+\]
+Since $\Phi(Z)$ is an integer, $\Phi(Z) \ge \lceil m/2 \rceil \ge \lfloor m/2 \rfloor$. Hence $\min_{Z \subseteq V(F)} \Phi(Z) = \lfloor m/2 \rfloor$, which yields $\lfloor m/2 \rfloor$ pairwise vertex-disjoint $A$-paths in $F$.
+\end{proof}
+
+We now have all ingredients to prove Theorem~\ref{thm:main} and Corollary~\ref{cor:j-hc}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\setcounter{claim}{0}\stepcounter{claimblock}
+Let $G$ be an $n$-vertex graph with $\tau(G) \ge 1 + t$, where $t := n^{2/5} \ell^5$, $\ell := \ln n$, and $n$ is sufficiently large. Fix two distinct vertices $u, v \in V(G)$; we construct a Hamilton path of $G$ between $u$ and $v$.
+
+If $G$ is complete, any ordering of $V(G)$ from $u$ to $v$ gives a Hamilton path. Assume therefore that $G$ is noncomplete, so Lemma~\ref{lem:tough-basics}(1) gives $\delta(G) \ge 2(1 + t) \ge 4$, and each of $u, v$ has at least $2t + 1 \ge 3$ neighbors in $H := G - \{u, v\}$. If $H$ is complete, pick distinct neighbors $u' \in N_G(u) \cap V(H)$ and $v' \in N_G(v) \cap V(H)$, and traverse $u$, $u'$, the vertices of $V(H) \setminus \{u', v'\}$ in arbitrary order, $v'$, and $v$ to obtain a Hamilton path between $u$ and $v$.
+
+Assume now that $H$ is noncomplete. Apply Lemmas~\ref{lem:fan-packing},~\ref{lem:sampling}, and~\ref{lem:haxell-exceptional} to obtain a deterministic partition $V(H) = V_0 \sqcup R_1 \sqcup \dots \sqcup R_{m_{\mathrm{lay}}}$ satisfying properties~(i)--(vi) of Lemma~\ref{lem:sampling} (with $R = \bigsqcup_{i=1}^{m_{\mathrm{lay}}} R_i$) together with a family of fixed-endpoint absorbers $\{(S_w, P_w^-, P_w^+) : w \in R\}$ in $H$ whose supports $S_w = V(P_w^-) \subseteq V_0$ are pairwise disjoint.
+
+\begin{claim}\label{cl:main-forest}
+Let $\mathcal{P}_0$ be a spanning linear forest of $H[V_0]$ containing every base path $P_w^-$ ($w \in R$) as a subgraph, chosen to minimize its number $m_0$ of connected components, and let $E_0 \subseteq V_0$ be the set of vertices of degree at most $1$ in $\mathcal{P}_0$. Then:
+\begin{enumerate}[label=(\alph*)]
+  \item every base path $P_w^-$ ($w \in R$) is a contiguous subpath of a component of $\mathcal{P}_0$;
+  \item for every $i \in \{1, \dots, m_{\mathrm{lay}}\}$, there exists an injection $\phi_i : E_0 \to R_i$ such that $x \phi_i(x) \in E(H)$ for all $x \in E_0$.
+\end{enumerate}
+\end{claim}
+
+\begin{claimproof}{cl:main-forest}
+The disjoint union of all base paths $\{P_w^- : w \in R\}$ together with the remaining vertices of $V_0$ as isolated vertices is a spanning linear forest of $H[V_0]$, so $\mathcal{P}_0$ exists. For~(a), every internal vertex of $P_w^-$ already has degree $2$ in $P_w^-$ and thus cannot receive additional edges in the linear forest $\mathcal{P}_0$; hence $P_w^-$ appears as a contiguous subpath of its component.
+
+For~(b), no two vertices of $E_0$ in different components of $\mathcal{P}_0$ are adjacent in $H[V_0]$, because adding an edge between them would merge two path components into one while preserving all edges of every $P_w^-$, contradicting the minimality of $m_0$. Consequently, for any subset $U_0 \subseteq E_0$, choosing one vertex of $U_0$ from each component of $\mathcal{P}_0$ intersecting $U_0$ yields an independent set $I_0 \subseteq U_0$ of size $|I_0| \ge |U_0|/2$ (as each component contains at most two vertices of $E_0$, counting a singleton component once). By Lemma~\ref{lem:sampling}(ii), every nonempty $U_0 \subseteq E_0$ satisfies
+\[
+  |N_H(U_0) \cap R_i| \;\ge\; |N_H(I_0) \cap R_i| \;\ge\; 2|I_0| \;\ge\; |U_0|
+\]
+for each $i \in \{1, \dots, m_{\mathrm{lay}}\}$. Hall's marriage theorem~\cite{Hall1935} therefore yields the injection $\phi_i : E_0 \to R_i$.
+\end{claimproof}
+
+\begin{claim}\label{cl:main-halving}
+There exists a path $Q$ in $H - R_{m_{\mathrm{lay}}}$ such that $V_0 \subseteq V(Q)$, every base path $P_w^-$ ($w \in R$) is a contiguous subpath of $Q$, and $Q$ has two distinct endpoints, both belonging to $E_0$.
+\end{claim}
+
+\begin{claimproof}{cl:main-halving}
+We construct linear forests $\mathcal{P}_0, \mathcal{P}_1, \dots, \mathcal{P}_{m_{\mathrm{lay}} - 1}$ iteratively such that for every $0 \le r \le m_{\mathrm{lay}} - 1$:
+\begin{itemize}
+  \item $\mathcal{P}_r$ is a linear forest in $H[V_0 \cup R_1 \cup \dots \cup R_r]$ with $V_0 \subseteq V(\mathcal{P}_r)$;
+  \item every base path $P_w^-$ ($w \in R$) is a contiguous subpath of a component of $\mathcal{P}_r$;
+  \item every vertex of degree at most $1$ in $\mathcal{P}_r$ lies in $E_0$;
+  \item letting $m_r$ denote the number of components of $\mathcal{P}_r$, we have $m_r = \lceil m_{r-1}/2 \rceil$ for $r \ge 1$.
+\end{itemize}
+The base case $r = 0$ is Claim~\ref{cl:main-forest}. Given $\mathcal{P}_{r-1}$ for $1 \le r \le m_{\mathrm{lay}} - 1$, if $m_{r-1} = 1$ we set $\mathcal{P}_r := \mathcal{P}_{r-1}$ (noting $\lceil 1/2 \rceil = 1$). Otherwise $m_{r-1} \ge 2$. Pick one vertex of degree at most $1$ from each component of $\mathcal{P}_{r-1}$ to form a subset $X_{r-1} \subseteq E_0$ of size $m_{r-1}$, and set $A_r := \phi_r(X_{r-1}) \subseteq R_r$. Since $\phi_r$ is injective, $|A_r| = m_{r-1} \ge 2$. Because $H[R_r]$ is $1$-tough by Lemma~\ref{lem:sampling}(i), Lemma~\ref{lem:gallai-halving} supplies $\lfloor m_{r-1}/2 \rfloor$ pairwise vertex-disjoint paths in $H[R_r]$ whose endpoints are distinct vertices of $A_r$.
+
+For each such path with endpoints $\phi_r(x)$ and $\phi_r(y)$ ($x, y \in X_{r-1}$ distinct), add the path together with the edges $x \phi_r(x)$ and $y \phi_r(y)$ to $\mathcal{P}_{r-1}$, merging the two components containing $x$ and $y$. Because the added paths are pairwise vertex-disjoint inside the fresh layer $R_r$ and each component of $\mathcal{P}_{r-1}$ meets $X_{r-1}$ at most once, the resulting graph $\mathcal{P}_r$ is a linear forest with $m_r = m_{r-1} - \lfloor m_{r-1}/2 \rfloor = \lceil m_{r-1}/2 \rceil$ components and $V_0 \subseteq V(\mathcal{P}_r)$. No edge is added at any internal vertex of $\mathcal{P}_{r-1}$, so every base path $P_w^-$ stays a contiguous subpath. Every vertex newly included from $R_r$ has degree $2$ in $\mathcal{P}_r$, while any vertex $x \in X_{r-1}$ used in a merge increases its degree by $1$: if it was a degree-$1$ endpoint of a multi-vertex component, it becomes internal of degree $2$; if it was a singleton component, it acquires degree $1$ and remains in $E_0$. Unused vertices keep their degrees, so all vertices of degree at most $1$ in $\mathcal{P}_r$ still belong to $E_0$.
+
+By induction on $r$, iterating $m \mapsto \lceil m/2 \rceil$ gives $m_r = \lceil m_0 / 2^r \rceil$. Since $m_0 \le |V_0| \le n - 2 < 2^{m_{\mathrm{lay}} - 1}$ (as $m_{\mathrm{lay}} - 1 = \lceil \log_2 n \rceil + 1$), we obtain $m_{m_{\mathrm{lay}} - 1} = 1$. Thus $Q := \mathcal{P}_{m_{\mathrm{lay}} - 1}$ is a single path in $H - R_{m_{\mathrm{lay}}}$ with $V_0 \subseteq V(Q)$. Since $|V(Q)| \ge |V_0| \ge 2$ by Lemma~\ref{lem:sampling}(iv), $Q$ has two distinct endpoints, both in $E_0$.
+\end{claimproof}
+
+\begin{claim}\label{cl:main-close}
+There exists a path $P_{\mathrm{asm}}$ in $G$ between $u$ and $v$ such that $V_0 \subseteq V(P_{\mathrm{asm}})$ and every base path $P_w^-$ ($w \in R$) is a contiguous subpath of $P_{\mathrm{asm}}$.
+\end{claim}
+
+\begin{claimproof}{cl:main-close}
+Let $q_1, q_2 \in E_0$ be the two distinct endpoints of $Q$, and set $a_1 := \phi_{m_{\mathrm{lay}}}(q_1)$ and $a_2 := \phi_{m_{\mathrm{lay}}}(q_2)$. Since $\phi_{m_{\mathrm{lay}}}$ is injective, $a_1$ and $a_2$ are distinct vertices of $R_{m_{\mathrm{lay}}}$. By Lemma~\ref{lem:sampling}(iii), $|N_G(u) \cap R_{m_{\mathrm{lay}}}| \ge 4$ and $|N_G(v) \cap R_{m_{\mathrm{lay}}}| \ge 4$, so we may choose $b_u \in (N_G(u) \cap R_{m_{\mathrm{lay}}}) \setminus \{a_1, a_2\}$ and then $b_v \in (N_G(v) \cap R_{m_{\mathrm{lay}}}) \setminus \{a_1, a_2, b_u\}$. In particular, $\{a_1, a_2\}$ and $\{b_u, b_v\}$ are disjoint $2$-element subsets of $R_{m_{\mathrm{lay}}}$, and $|R_{m_{\mathrm{lay}}}| \ge 4$.
+
+Write $F_{\mathrm{cl}} := H[R_{m_{\mathrm{lay}}}]$, which is $1$-tough by Lemma~\ref{lem:sampling}(i). Deleting any single vertex $x \in R_{m_{\mathrm{lay}}}$ leaves $F_{\mathrm{cl}} - x$ connected (otherwise $c(F_{\mathrm{cl}} - x) \ge 2 > |\{x\}|$, contradicting $1$-toughness) and leaves at least one vertex in both $\{a_1, a_2\} \setminus \{x\}$ and $\{b_u, b_v\} \setminus \{x\}$. Hence no set of size at most $1$ separates $\{a_1, a_2\}$ from $\{b_u, b_v\}$ in $F_{\mathrm{cl}}$ (even allowing separators to include terminals). By the set-to-set version of Menger's theorem~\cite{Menger1927}, $F_{\mathrm{cl}}$ contains two vertex-disjoint paths $M_u$ and $M_v$ joining $\{b_u, b_v\}$ to $\{a_1, a_2\}$. Relabeling $q_1, q_2$ (and $a_1, a_2$) if necessary, $M_u$ joins $b_u$ to $a_1$ and $M_v$ joins $b_v$ to $a_2$. Concatenating the edge $u b_u$, the path $M_u$, the edge $a_1 q_1$, the path $Q$ from $q_1$ to $q_2$, the edge $q_2 a_2$, the reverse of $M_v$ from $a_2$ to $b_v$, and the edge $b_v v$ yields a simple path $P_{\mathrm{asm}}$ in $G$ between $u$ and $v$. Since $V(M_u) \cup V(M_v) \subseteq R_{m_{\mathrm{lay}}}$ is disjoint from $V(Q) \cup \{u, v\}$, $P_{\mathrm{asm}}$ contains $V_0$ and retains every base path $P_w^-$ ($w \in R$) as a contiguous subpath.
+\end{claimproof}
+
+\begin{claim}\label{cl:main-absorb}
+Simultaneously replacing $P_w^-$ by $P_w^+$ along $P_{\mathrm{asm}}$ for all $w \in V(G) \setminus V(P_{\mathrm{asm}})$ yields a Hamilton path of $G$ between $u$ and $v$.
+\end{claim}
+
+\begin{claimproof}{cl:main-absorb}
+Let $R_{\mathrm{om}} := V(G) \setminus V(P_{\mathrm{asm}})$. Because $\{u, v\} \cup V_0 \subseteq V(P_{\mathrm{asm}})$, we have $R_{\mathrm{om}} \subseteq R$. For every $w \in R_{\mathrm{om}}$, the base path $P_w^-$ is a contiguous subpath of $P_{\mathrm{asm}}$ with vertex set $S_w \subseteq V_0$, the sets $\{S_w : w \in R_{\mathrm{om}}\}$ are pairwise disjoint, and $u, v \notin S_w$. Each absorbing path $P_w^+$ has the same pair of endpoints as $P_w^-$ and vertex set $S_w \cup \{w\}$. Because the vertices $w \in R_{\mathrm{om}}$ are pairwise distinct and absent from $V(P_{\mathrm{asm}})$, replacing each contiguous subpath $P_w^-$ on $P_{\mathrm{asm}}$ by $P_w^+$ (oriented to match the endpoints of $P_w^-$ along $P_{\mathrm{asm}}$) inserts every vertex of $R_{\mathrm{om}}$ once without creating repeated vertices or changing the endpoints $u, v$. The resulting path is a Hamilton path of $G$ between $u$ and $v$.
+\end{claimproof}
+
+Claim~\ref{cl:main-absorb} completes the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:j-hc}]
+Set $\tau_0(m) := 1 + m^{2/5} (\ln m)^5$, which is strictly increasing for $m \ge 3$ and satisfies $\tau_0(m) \to \infty$ as $m \to \infty$. Let $N_0 \ge 3$ be the threshold order given by Theorem~\ref{thm:main}, so every graph $G'$ of order $m \ge N_0$ with $\tau(G') \ge \tau_0(m)$ is Hamilton-connected. Choose $N_1 \ge N_0$ large enough that $2\tau_0(n) + 2 \ge N_0$ for all $n \ge N_1$.
+
+Let $n \ge N_1$, let $j \ge 0$ be an integer with $n \ge j + 3$, and let $G$ be an $n$-vertex graph with $\tau(G) \ge \tau_0(n) + j/2$. Fix any subset $U \subseteq V(G)$ with $|U| \le j$ and set $G' := G - U$ and $m := |V(G')| = n - |U| \ge n - j \ge 3$.
+
+If $G$ is complete, then $G'$ is a complete graph on $m \ge 3$ vertices and is therefore Hamilton-connected. Assume now that $G$ is noncomplete. Deleting the complement of two nonadjacent vertices yields a vertex cut of size $n - 2$ leaving $2$ components, so $\tau(G) \le (n - 2)/2$. Combined with $\tau(G) \ge \tau_0(n) + j/2$, this forces
+\[
+  n - j \;\ge\; 2\tau_0(n) + 2 \;\ge\; N_0,
+\]
+and hence $m = n - |U| \ge n - j \ge N_0$. Moreover, Lemma~\ref{lem:tough-basics}(2) and the monotonicity of $\tau_0$ on $[3, \infty)$ yield
+\[
+  \tau(G') \;\ge\; \tau(G) - \frac{|U|}{2} \;\ge\; \tau_0(n) + \frac{j - |U|}{2} \;\ge\; \tau_0(n) \;\ge\; \tau_0(m).
+\]
+By Theorem~\ref{thm:main}, $G' = G - U$ is Hamilton-connected. Since $U$ was arbitrary of size at most $j$, $G$ is $j$-Hamilton-connected.
+\end{proof}

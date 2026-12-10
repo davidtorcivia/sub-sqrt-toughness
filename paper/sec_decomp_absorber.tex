@@ -1,0 +1,311 @@
+\section{Robust-Diameter Decomposition and Rooted Absorbers}\label{sec:decomp}
+
+In this section we introduce robust diameter and fixed-endpoint absorbers, establish a quantitative deletion-tree decomposition into pieces of bounded robust diameter, record elementary properties of tough graphs, and prove our deterministic rooted absorber lemma via an odd-cycle reflection switch.
+
+\begin{definition}\label{def:robust}
+Let $D \ge 1$ and $f \ge 0$ be integers. A graph $J$ satisfies $\mathrm{Robust}(D, f)$ if for every subset $F \subseteq V(J)$ with $|F| \le f$ and every pair of vertices $x, y \in V(J) \setminus F$, there exists a simple path between $x$ and $y$ in $J - F$ of length at most $D$.
+\end{definition}
+
+\begin{definition}\label{def:absorber}
+Let $H'$ be a graph and let $w \in V(H')$. A \emph{fixed-endpoint absorber} (or simply an \emph{absorber}) for $w$ in $H'$ is a triple $(S, P, P_w)$ consisting of a subset $S \subseteq V(H') \setminus \{w\}$ with $|S| \ge 2$ (called its \emph{support}) and two simple paths $P$ and $P_w$ in $H'$ that share the same pair of distinct endpoints and satisfy $V(P) = S$ and $V(P_w) = S \cup \{w\}$. We call $P$ the \emph{base path} and $P_w$ the \emph{absorbing path}.
+\end{definition}
+
+Note that if $w$ has two distinct adjacent neighbors $x, y$, then $(\{x, y\}, xy, xwy)$ is immediately an absorber for $w$ of support size $2$.
+
+\subsection{Robust-diameter decomposition and basic toughness bounds}
+
+Our first lemma decomposes any nonempty induced subgraph $K - Z_0$ into components satisfying $\mathrm{Robust}(D, f)$ while controlling both the number of components and the total number of deleted vertices. Keeping the numerator $|K|$ explicit allows us to apply the same bound both to a large tough host and to small induced subgraphs in Section~\ref{sec:fans}.
+
+\begin{lemma}[Robust-diameter decomposition]\label{lem:decomp}
+Let $n \ge 2$ be an integer, write $\ell := \ln n$, and let $D, f$ be integers with $D \ge 8\ell$ and $f \ge 0$. Let $K$ be a graph with $1 \le |K| \le n$, and let $Z_0 \subseteq V(K)$ be a subset such that $K - Z_0$ is nonempty. Then there exists a vertex set $Z$ with $Z_0 \subseteq Z \subseteq V(K)$ such that $K - Z$ is nonempty, every connected component of $K - Z$ satisfies $\mathrm{Robust}(D, f)$, and writing $M := c(K - Z)$ and $M_0 := c(K - Z_0)$, we have $M \ge M_0 \ge 1$ and
+\begin{equation}\label{eq:decomp-bound}
+  |Z| \;\le\; |Z_0| + f(M - 1) + \frac{6}{\ln 2}\frac{|K|\,\ell^2}{D}.
+\end{equation}
+Moreover, if $K$ is $T$-tough for some real number $T > f$, then
+\[
+  M \;\le\; \max\!\left\{1,\; \frac{1}{T - f}\left(|Z_0| + \frac{6}{\ln 2}\frac{|K|\,\ell^2}{D}\right)\right\}
+  \qquad\text{and}\qquad
+  |Z| \;\le\; \frac{T}{T - f}\left(|Z_0| + \frac{6}{\ln 2}\frac{|K|\,\ell^2}{D}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Set $d_0 := \lfloor D/2 \rfloor$. Since $n \ge 2$ and $D \ge 8\ell \ge 8\ln 2 > 5$, we have $D \ge 6$ and thus $d_0 \ge D/3$. Setting $\theta := \ell / d_0$, we have $0 < \theta \le 3\ell / D \le 3/8 < 1$. Because $e^\theta - 1 \le 2\theta$ on $[0, 1]$ (by convexity, as $e - 1 < 2$), it follows that $n^{1/d_0} - 1 = e^\theta - 1 \le 2\ell / d_0 \le 6\ell / D$.
+
+We initialize $Z := Z_0$ and iteratively refine $K - Z$ while some connected component $C$ of $K - Z$ fails $\mathrm{Robust}(D, f)$.
+
+\begin{claim}\label{cl:decomp-step}
+If a connected component $C$ of $K - Z$ fails $\mathrm{Robust}(D, f)$, then there exist a witness set $F \subseteq V(C)$ with $|F| \le f$ and a (possibly empty) boundary set $\partial \subseteq V(C) \setminus F$ such that:
+\begin{enumerate}[label=(\roman*)]
+  \item $F \cup \partial \neq \varnothing$ and $C - (F \cup \partial)$ has at least two nonempty connected components;
+  \item if $\partial \neq \varnothing$, then $C - (F \cup \partial)$ has a connected component $B_0$ satisfying $|B_0| \le |C|/2$ and $|\partial| \le (6\ell / D)|B_0|$.
+\end{enumerate}
+\end{claim}
+
+\begin{claimproof}{cl:decomp-step}
+Because $C$ fails $\mathrm{Robust}(D, f)$, there exist a set $F \subseteq V(C)$ with $|F| \le f$ and two vertices $x, y \in V(C) \setminus F$ not joined in $C - F$ by any path of length at most $D$.
+
+If $x$ and $y$ lie in different connected components of $C - F$, take $\partial := \varnothing$. Since $C$ is connected, $F$ must be nonempty, and $C - F$ has at least two nonempty components (those containing $x$ and $y$), satisfying~(i) and~(ii).
+
+Otherwise, $x$ and $y$ lie in the same connected component $C'$ of $C - F$, and $\dist_{C'}(x, y) > D$. For each integer $j \ge 0$, define the balls
+\[
+  \mathrm{Ball}_j(x) \;:=\; \{v \in V(C') : \dist_{C'}(x, v) \le j\},
+  \qquad
+  \mathrm{Ball}_j(y) \;:=\; \{v \in V(C') : \dist_{C'}(y, v) \le j\}.
+\]
+Since $2d_0 \le D < \dist_{C'}(x, y)$, the balls $\mathrm{Ball}_{d_0}(x)$ and $\mathrm{Ball}_{d_0}(y)$ are vertex-disjoint subsets of $V(C') \subseteq V(C)$. Choose $z_0 \in \{x, y\}$ so that $|\mathrm{Ball}_{d_0}(z_0)| \le |C'|/2 \le |C|/2$, let $z_1$ be the other vertex of $\{x, y\}$, and write $\mathrm{Ball}_j := \mathrm{Ball}_j(z_0)$. Because $z_1 \in V(C')$ has distance strictly greater than $D \ge d_0$ from $z_0$, each boundary layer $\partial_j := \mathrm{Ball}_{j+1} \setminus \mathrm{Ball}_j$ ($0 \le j < d_0$) is nonempty. Since $|\mathrm{Ball}_0| = 1$ and
+\[
+  \prod_{j=0}^{d_0 - 1} \frac{|\mathrm{Ball}_{j+1}|}{|\mathrm{Ball}_j|}
+  \;=\; |\mathrm{Ball}_{d_0}| \;\le\; \frac{|C|}{2} \;\le\; \frac{|K|}{2} \;<\; n,
+\]
+there exists an index $j \in \{0, \dots, d_0 - 1\}$ with $|\mathrm{Ball}_{j+1}| / |\mathrm{Ball}_j| \le n^{1/d_0}$. Set $\partial := \partial_j$ and $B_0 := \mathrm{Ball}_j$. Then $\partial \neq \varnothing$, $|B_0| \le |\mathrm{Ball}_{d_0}| \le |C|/2$, and
+\[
+  |\partial| \;=\; |\mathrm{Ball}_{j+1}| - |\mathrm{Ball}_j|
+  \;\le\; (n^{1/d_0} - 1)|B_0| \;\le\; \frac{6\ell}{D}\,|B_0|.
+\]
+In $C' - \partial$, no edge leaves $B_0$, so $B_0$ is a nonempty connected component containing $z_0$. Moreover, $z_1 \notin \mathrm{Ball}_{j+1} = B_0 \cup \partial$, so $z_1$ survives in a distinct connected component of $C - (F \cup \partial)$. This proves~(i) and~(ii).
+\end{claimproof}
+
+At each step, replace $Z$ by $Z \cup F \cup \partial$ using Claim~\ref{cl:decomp-step}, and whenever $\partial \neq \varnothing$, charge $6\ell / D$ units to each vertex of the component $B_0$.
+
+\begin{claim}\label{cl:decomp-charge}
+The procedure terminates with $K - Z$ nonempty, every component of $K - Z$ satisfying $\mathrm{Robust}(D, f)$, and $M := c(K - Z) \ge M_0 \ge 1$ obeying~\eqref{eq:decomp-bound}.
+\end{claim}
+
+\begin{claimproof}{cl:decomp-charge}
+By Claim~\ref{cl:decomp-step}(i), every step deletes at least one vertex from $K - Z$, preserves nonemptiness of $K - Z$, and increases $c(K - Z)$ by at least $1$. Hence the procedure terminates after at most $M - M_0$ steps with $M \ge M_0 \ge 1$, and the total number of vertices contributed by the witness sets $F$ is at most $f(M - M_0) \le f(M - 1)$.
+
+Whenever a vertex $v \in V(K)$ receives a charge of $6\ell / D$, it moves from a component $C$ into a child component $B_0$ of order at most $|C|/2$. Because $v$ begins in a component of order at most $|K| \le n$ and remains in components of order at least $1$, each vertex $v \in V(K)$ is charged at most $\lfloor \log_2 n \rfloor \le \ell / \ln 2$ times. Summing over all $|K|$ vertices bounds the total number of vertices deleted across all boundary sets $\partial$ by
+\[
+  |K| \cdot \frac{\ell}{\ln 2} \cdot \frac{6\ell}{D} \;=\; \frac{6}{\ln 2}\frac{|K|\,\ell^2}{D}.
+\]
+Adding $|Z_0|$, the witness deletions, and the boundary deletions yields~\eqref{eq:decomp-bound}.
+\end{claimproof}
+
+Finally, suppose $K$ is $T$-tough with $T > f$, and write $Q_0 := |Z_0| + \frac{6}{\ln 2}\frac{|K|\,\ell^2}{D}$. If $M = 1$, then $f(M - 1) = 0$, so~\eqref{eq:decomp-bound} gives $|Z| \le Q_0 \le \frac{T}{T - f} Q_0$, and $M \le \max\{1, Q_0/(T - f)\}$ holds trivially. If $M \ge 2$, then $T$-toughness gives $TM \le |Z| \le Q_0 + f(M - 1) \le Q_0 + fM$, so $(T - f)M \le Q_0$. Hence $M \le Q_0 / (T - f)$, and substituting this into~\eqref{eq:decomp-bound} yields
+\[
+  |Z| \;\le\; Q_0 + fM \;\le\; Q_0 + \frac{f}{T - f}\,Q_0 \;=\; \frac{T}{T - f}\,Q_0. \qedhere
+\]
+\end{proof}
+
+Next we collect the standard properties of tough graphs and vertex deletions used throughout the paper.
+
+\begin{lemma}[Basic toughness inequalities]\label{lem:tough-basics}
+Let $K$ be a $T$-tough graph with $T > 0$.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $K$ is noncomplete, then
+  \[
+    \delta(K) \;\ge\; \kappa(K) \;\ge\; 2T, \qquad
+    \alpha(K) \;\le\; \frac{|K|}{T + 1}, \qquad\text{and}\qquad
+    |N_K(I)| \;\ge\; T|I|
+  \]
+  for every nonempty independent set $I \subseteq V(K)$.
+  \item For every integer $i \ge 0$ and every subset $U \subseteq V(K)$ with $|U| \le i$ and $|U| < |K|$, we have $\tau(K - U) \ge \tau(K) - i/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), assume $K$ is noncomplete. Every vertex cut $S_0 \subseteq V(K)$ satisfies $c(K - S_0) \ge 2$ and hence $|S_0| \ge T\,c(K - S_0) \ge 2T$, so $\kappa(K) \ge 2T$. Since $K$ contains two nonadjacent vertices, deleting all other vertices forms a cut of size $|K| - 2 \ge 2T$. Thus every universal vertex has degree $|K| - 1 \ge 2T + 1$, whereas every nonuniversal vertex $x$ has a cut $N_K(x)$ of size at least $2T$; therefore $\delta(K) \ge \kappa(K) \ge 2T$. Now let $I \subseteq V(K)$ be a nonempty independent set. If $|I| = 1$, then $|N_K(I)| \ge \delta(K) \ge 2T \ge T|I|$. If $|I| \ge 2$, then $I \cap N_K(I) = \varnothing$, so deleting $N_K(I)$ isolates every vertex of $I$; hence $c(K - N_K(I)) \ge |I| \ge 2$ and $T$-toughness gives $|N_K(I)| \ge T|I|$. Taking $I$ to be a maximum independent set yields $|K| \ge |I| + |N_K(I)| \ge (T + 1)\alpha(K)$, so $\alpha(K) \le |K| / (T + 1)$.
+
+For~(2), if $K - U$ is complete then $\tau(K - U) = \infty$ and the bound holds trivially. Otherwise, let $S_0 \subseteq V(K - U)$ be any vertex cut of $K - U$, and set $c := c((K - U) - S_0) \ge 2$. Then $S_0 \cup U$ separates $K$ into $c$ components, so $K$ is noncomplete and $|S_0| + i \ge |S_0 \cup U| \ge \tau(K)\,c$. Dividing by $c \ge 2$ gives $|S_0|/c \ge \tau(K) - i/c \ge \tau(K) - i/2$. Minimizing over all cuts $S_0$ of $K - U$ yields $\tau(K - U) \ge \tau(K) - i/2$.
+\end{proof}
+
+\subsection{The deterministic rooted absorber lemma}
+
+We now prove the local absorbing lemma. Its proof isolates two mechanisms that are reused independently in Sections~\ref{sec:fans} and~\ref{sec:assembly}: first, a Hall-and-pigeonhole step finding three ports $a_0, b_0, b_1$ in a surviving nonbipartite robust-diameter piece; second, a purely local routing and $\mathbb{Z}/(2k)$ reflection switch that converts any such three-port configuration inside a $\mathrm{Robust}(D, f_0)$ piece into a fixed-endpoint absorber of support size at most $100(D + 2)^2$.
+
+\begin{lemma}[Deterministic rooted absorber]\label{lem:rooted-absorber}
+For every pair of constants $c_1, c_2 > 0$, there exist constants $\varepsilon_0 = \varepsilon_0(c_1, c_2) > 0$ and $t_0 = t_0(c_1, c_2) \ge 1$ such that the following holds. Let $n \ge 2$ be an integer, write $\ell := \ln n$, let $t \ge t_0$, and let $D \ge 8\ell$ be an integer with $s := 100(D + 2)^2$. Let $H'$ be a graph containing a vertex $w$ such that $K := H' - w$ satisfies $|K| \le n$ and is $c_1 t$-tough, and let $W \subseteq V(K)$ be a set such that $w$ has at least $c_2 t$ neighbors in $V(K) \setminus W$. If
+\[
+  s \;\le\; \varepsilon_0 t, \qquad
+  |W| \;\le\; \varepsilon_0 t^2, \qquad
+  \frac{|K|\,\ell^2}{D} \;\le\; \varepsilon_0 t^2, \qquad\text{and}\qquad
+  |K| \;\le\; \varepsilon_0 t^3,
+\]
+then $H'$ contains a fixed-endpoint absorber $(S, P, P_w)$ for $w$ with $S \subseteq V(K) \setminus W$ and $2 \le |S| \le s$.
+\end{lemma}
+
+\begin{proof}
+\setcounter{claim}{0}\stepcounter{claimblock}
+Fix explicit constants
+\[
+  \varepsilon_0 \;:=\; \min\!\left\{\frac{c_1}{2},\; \frac{c_1 c_2}{400},\; \frac{c_1^2 c_2}{400(c_1 + c_2 + 1)}\right\},
+  \qquad
+  t_0 \;:=\; \max\!\left\{10,\; \frac{40}{c_1},\; \frac{4}{c_2},\; \frac{20(c_1 + c_2 + 1)(c_1 + 2 c_2)}{c_1^2 c_2}\right\}.
+\]
+Set $h := \lfloor c_2 t \rfloor$ and $b' := \lfloor c_1 t \rfloor$. Because $t \ge t_0$, we have $c_2 t \ge 4$ and $c_1 t \ge 40$, so $h \ge \frac{3}{4} c_2 t \ge 3 \ge 2$ and $b' \ge \frac{1}{2} c_1 t \ge 1$; in particular, $h b' \ge \frac{3}{8} c_1 c_2 t^2$.
+
+Choose a subset $X \subseteq N_{H'}(w) \cap (V(K) \setminus W)$ of size $h$. If $K[X]$ contains an edge $xy$, then $(\{x, y\}, xy, xwy)$ is an absorber for $w$ with support $\{x, y\} \subseteq V(K) \setminus W$ of size $2 \le s$, and we are done. Assume henceforth that $X$ is independent in $K$. Because $X$ is an independent set of size $h \ge 2$, the graph $K$ is automatically noncomplete, so Lemma~\ref{lem:tough-basics}(1) applies to $K$ with $T = c_1 t$.
+
+\begin{claim}\label{cl:hall-marks}
+There exist pairwise disjoint subsets $B_x \subseteq N_K(x) \subseteq V(K) \setminus X$ ($x \in X$), each of size $|B_x| = b'$.
+\end{claim}
+
+\begin{claimproof}{cl:hall-marks}
+Form the bipartite graph between $X \times [b']$ (taking $b'$ clones of each $x \in X$) and $V(K) \setminus X$, joining $(x, i)$ to $v \in V(K) \setminus X$ whenever $xv \in E(K)$. For any subset $\mathcal{A} \subseteq X \times [b']$, let $I \subseteq X$ be its projection onto $X$. Then $|\mathcal{A}| \le b'|I|$. Since $X$ is independent, $N_K(I) \subseteq V(K) \setminus X$, and Lemma~\ref{lem:tough-basics}(1) gives $|N_K(I)| \ge c_1 t |I| \ge b'|I| \ge |\mathcal{A}|$. By Hall's marriage theorem~\cite{Hall1935}, there is a matching saturating $X \times [b']$. Taking $B_x$ to be the matched neighbors of $\{x\} \times [b']$ yields the desired disjoint sets before any vertices of $W$ are deleted.
+\end{claimproof}
+
+Write $B_* := \bigsqcup_{x \in X} B_x \subseteq V(K) \setminus X$, so $|B_*| = h b'$. Because $|W| \le \varepsilon_0 t^2 \le \frac{c_1 c_2}{400} t^2 < h b'$ and $B_* \cap X = \varnothing$, the graph $K - Z_0$ is nonempty for $Z_0 := W \cup X$. Moreover, $s \le \varepsilon_0 t \le \frac{c_1}{2} t < c_1 t$. Apply Lemma~\ref{lem:decomp} to $K$ with $Z_0 = W \cup X$, $D$, and $f := s$ to obtain a set $Z$ with $Z_0 \subseteq Z \subseteq V(K)$ such that $K - Z$ is nonempty and every connected component of $K - Z$ satisfies $\mathrm{Robust}(D, s)$. Let $M := c(K - Z) \ge 1$.
+
+Call a component $J$ of $K - Z$ \emph{good} if $J - U$ is nonbipartite for every $U \subseteq V(J)$ with $|U| \le 3$, and \emph{near-bipartite} otherwise.
+
+\begin{claim}\label{cl:pigeonhole-ports}
+There exist a good component $J$ of $K - Z$, distinct vertices $x, y \in X$, and three distinct vertices $a_0 \in B_x \cap V(J)$ and $b_0, b_1 \in B_y \cap V(J)$.
+\end{claim}
+
+\begin{claimproof}{cl:pigeonhole-ports}
+First, let $\mathcal{J}_{\mathrm{bip}}$ be the collection of near-bipartite components of $K - Z$. From each $J \in \mathcal{J}_{\mathrm{bip}}$, delete at most $3$ vertices to obtain a bipartite induced subgraph $J'$. Because the graphs $J'$ ($J \in \mathcal{J}_{\mathrm{bip}}$) lie in distinct components of $K - Z$, there are no edges between them in $K$; hence their union is bipartite and contains an independent set of size at least $\frac{1}{2}\sum_{J \in \mathcal{J}_{\mathrm{bip}}} |J'|$. Consequently,
+\[
+  \sum_{J \in \mathcal{J}_{\mathrm{bip}}} |J|
+  \;\le\; 3|\mathcal{J}_{\mathrm{bip}}| + 2\alpha(K)
+  \;\le\; 3M + 2\alpha(K).
+\]
+
+Next, suppose for contradiction that no good component $J$ contains three distinct vertices $a_0 \in B_x \cap V(J)$ and $b_0, b_1 \in B_y \cap V(J)$ with $x \neq y$. Because the sets $B_x$ ($x \in X$) are pairwise disjoint, any good component $J$ containing at least two vertices from some $B_y$ cannot contain any vertex from $B_x$ for $x \neq y$, and hence satisfies $|B_* \cap V(J)| \le |B_y| = b'$. Conversely, any good component $J$ with $|B_x \cap V(J)| \le 1$ for all $x \in X$ satisfies $|B_* \cap V(J)| \le |X| = h$. In either case, $|B_* \cap V(J)| \le \max\{h, b'\} \le h + b'$, so the good components contain at most $(h + b')M$ vertices of $B_*$ in total. Counting all vertices of $B_*$ across $Z$, the near-bipartite components, and the good components therefore gives
+\[
+  h b' \;=\; |B_*| \;\le\; |Z| + 3M + 2\alpha(K) + (h + b')M.
+\]
+
+We show that this inequality is impossible. Set $Q_0 := |Z_0| + \frac{6}{\ln 2}\frac{|K|\,\ell^2}{D}$. Using $|Z_0| \le |W| + h$, $\frac{6}{\ln 2} < 9$, and our hypotheses on $|W|$ and $|K|\ell^2/D$, we have $Q_0 \le 10\varepsilon_0 t^2 + c_2 t$. Since $c_1 t - s \ge \frac{1}{2} c_1 t$, Lemma~\ref{lem:decomp} and our choices of $\varepsilon_0$ and $t_0$ yield $|Z| \le 2 Q_0 \le 20\varepsilon_0 t^2 + 2 c_2 t \le \frac{1}{10} c_1 c_2 t^2$ and $M \le 1 + \frac{2 Q_0}{c_1 t} \le 1 + \frac{2 c_2}{c_1} + \frac{20\varepsilon_0}{c_1}\,t$. Together with $h + b' + 3 \le (c_1 + c_2 + 1)t$ (as $t \ge 10$), this yields
+\[
+  (h + b' + 3)M
+  \;\le\; (c_1 + c_2 + 1)\!\left(1 + \frac{2 c_2}{c_1}\right)t + \frac{20(c_1 + c_2 + 1)}{c_1}\,\varepsilon_0 t^2
+  \;\le\; \frac{1}{10} c_1 c_2 t^2,
+\]
+while Lemma~\ref{lem:tough-basics}(1) gives $2\alpha(K) \le \frac{2|K|}{c_1 t + 1} \le \frac{2\varepsilon_0}{c_1}\,t^2 \le \frac{1}{200} c_1 c_2 t^2$.
+Summing these bounds gives $|Z| + 3M + 2\alpha(K) + (h + b')M \le \frac{41}{200}\,c_1 c_2 t^2 < \frac{3}{8}\,c_1 c_2 t^2 \le h b'$, a contradiction.
+\end{claimproof}
+
+We now establish the local routing and reflection-switch step in a self-contained form depending only on a single $\mathrm{Robust}(D, f_0)$ graph $J$ with three ports (so the same claim applies directly inside Section~\ref{sec:fans}).
+
+\begin{claim}\label{cl:routing-switch}
+Let $D \ge 1$ and $f_0 \ge 100(D + 2)^2$ be integers. Let $J$ be a subgraph of $H'$ satisfying $\mathrm{Robust}(D, f_0)$, let $w, x, y$ be distinct vertices of $H'$ outside $V(J)$ with $wx, wy \in E(H')$, and let $a_0, b_0, b_1 \in V(J)$ be distinct vertices with $xa_0, yb_0, yb_1 \in E(H')$ such that $J - \{a_0, b_0, b_1\}$ is nonbipartite. Then $H'$ contains a fixed-endpoint absorber $(S, P, P_w)$ for $w$ with $S \subseteq \{x, y\} \cup V(J)$ and $2 \le |S| \le 100(D + 2)^2$.
+\end{claim}
+
+\begin{claimproof}{cl:routing-switch}
+We proceed in five steps.
+
+\smallskip\noindent\emph{Step 1 (Short odd cycle in $J - \{a_0, b_0, b_1\}$).}
+Because $f_0 \ge 3$, the graph $J' := J - \{a_0, b_0, b_1\}$ is connected of diameter at most $D$ and is nonbipartite. Fix an arbitrary root $u_0 \in V(J')$ and take a breadth-first search tree $T_{\mathrm{bfs}}$ of $J'$ rooted at $u_0$. Every vertex of $J'$ lies at depth at most $D$ in $T_{\mathrm{bfs}}$. Since $J'$ is nonbipartite, $2$-coloring $V(J')$ by depth parity in $T_{\mathrm{bfs}}$ fails on some edge $z_1 z_2 \in E(J')$ whose endpoints lie at the same depth $d \le D$. Let $z_0$ be the lowest common ancestor of $z_1$ and $z_2$ in $T_{\mathrm{bfs}}$ (at some depth $d' < d$). The internally disjoint tree paths from $z_0$ to $z_1$ and $z_2$ together with $z_1 z_2$ form a simple odd cycle $C$ in $J'$ of length $2(d - d') + 1$, so $3 \le |C| \le 2D + 1$ and $V(C) \subseteq V(J) \setminus \{a_0, b_0, b_1\}$.
+
+\smallskip\noindent\emph{Step 2 (Disjoint attachments to $C$).}
+Fix two distinct vertices $c_a, c_b \in V(C)$. Delete $F_a := (V(C) \setminus \{c_a\}) \cup \{b_0, b_1\}$ from $J$. We have $|F_a| = |C| + 1 \le 2D + 2 \le f_0$, and $a_0, c_a \in V(J) \setminus F_a$. By $\mathrm{Robust}(D, f_0)$, there is a simple path $P_a$ in $J - F_a$ from $a_0$ to $c_a$ of length $1 \le |E(P_a)| \le D$ (so $|P_a| \le D + 1$), meeting $C$ only at $c_a$ and avoiding $\{b_0, b_1\}$. Next delete $F_b := (V(C) \setminus \{c_b\}) \cup \{b_1\} \cup V(P_a)$ from $J$. Then $|F_b| \le |C| + D + 1 \le 3D + 2 \le 3D + 3 \le f_0$, and $b_0, c_b \in V(J) \setminus F_b$ (since $V(P_a) \cap V(C) = \{c_a\}$ and $c_a \neq c_b$). By $\mathrm{Robust}(D, f_0)$, there is a simple path $P_b$ in $J - F_b$ from $b_0$ to $c_b$ of length $1 \le |E(P_b)| \le D$, vertex-disjoint from $P_a$, meeting $C$ only at $c_b$, and avoiding $b_1$.
+
+\smallskip\noindent\emph{Step 3 (Odd cycle through $w$).}
+The two arcs of $C$ between $c_a$ and $c_b$ have positive lengths summing to $|C|$ (which is odd), so they have opposite parities and each has length at most $|C| - 1 \le 2D$. Concatenating $w, x, P_a$, one arc $A$ of $C$ from $c_a$ to $c_b$, the reverse of $P_b$, and $y, w$ yields a simple cycle through $w$ of length $4 + |E(P_a)| + |E(A)| + |E(P_b)|$. Choose $A$ so that this length is odd, and write it as $2k + 1$. Since $|E(P_a)|, |E(A)|, |E(P_b)| \ge 1$, we have $2k + 1 \ge 7$ and $2k + 1 \le 4 + 4D$, whence $3 \le k \le 2D + 1 < 2D + 2$. Label the cycle in cyclic order as
+\[
+  w,\, v_0,\, v_1,\, \dots,\, v_{2k-1},\, w,
+\]
+with $v_0 = x$, $v_1 = a_0$, $v_{2k-2} = b_0$, and $v_{2k-1} = y$. Then $v_1, \dots, v_{2k-2} \in V(J)$ and $b_1 \in V(J) \setminus \{v_1, \dots, v_{2k-2}\}$.
+
+\smallskip\noindent\emph{Step 4 (Pairwise disjoint reflection routes).}
+We construct pairwise vertex-disjoint simple paths $Q_1, \dots, Q_{k-1}$ such that each $Q_i$ joins $v_i$ to $v_{2k-i}$ and has all of its internal vertices in $V(J) \setminus \{v_1, \dots, v_{2k-2}\}$.
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+  \item For $i = 1$, delete $F_1 := \{v_2, \dots, v_{2k-2}\}$ from $J$. Since $|F_1| = 2k - 3 \le 4D + 1 \le f_0$ and $v_1, b_1 \in V(J) \setminus F_1$, $\mathrm{Robust}(D, f_0)$ supplies a simple path $Q_1'$ in $J - F_1$ from $v_1$ to $b_1$ of length at most $D$. Appending the edge $b_1 y = b_1 v_{2k-1}$ yields a simple path $Q_1$ from $v_1$ to $v_{2k-1}$ of length at most $D + 1$ with at most $D$ internal vertices, all in $V(J) \setminus \{v_1, \dots, v_{2k-2}\}$.
+  \item For $i = 2, \dots, k - 1$ sequentially, let $U_{i-1} := \bigcup_{r=1}^{i-1} (V(Q_r) \cap V(J))$ and delete
+  \[
+    F_i \;:=\; \bigl(\{v_1, \dots, v_{2k-2}\} \setminus \{v_i, v_{2k-i}\}\bigr) \cup U_{i-1}
+  \]
+  from $J$. Because every previous route protected future cycle vertices, $v_i, v_{2k-i} \in V(J) \setminus F_i$. Since each route contributes at most $D$ internal vertices in $J$ and $k \le 2D + 1$, both $|F_i|$ and the total order of the final support $S := \{v_0, \dots, v_{2k-1}\} \cup \bigcup_{r=1}^{k-1} V(Q_r)$ are bounded by
+  \[
+    2k + (k - 1)D \;\le\; 4D + 6 + (2D + 3)(D + 2) \;<\; 100(D + 2)^2 \;\le\; f_0.
+  \]
+  Hence $\mathrm{Robust}(D, f_0)$ provides a simple path $Q_i$ in $J - F_i$ from $v_i$ to $v_{2k-i}$ of length at most $D$.
+\end{itemize}
+By construction, $S \subseteq \{x, y\} \cup V(J)$ satisfies $2 \le |S| < 100(D + 2)^2$, and $Q_1, \dots, Q_{k-1}$ are pairwise vertex-disjoint and internally disjoint from $\{w, v_0, \dots, v_{2k-1}\}$.
+
+\smallskip\noindent\emph{Step 5 (Algebraic verification of the $\mathbb{Z}/(2k)$ reflection switch).}
+Identify $\{v_0, \dots, v_{2k-1}\}$ with $\mathbb{Z}/(2k)$ by writing $i$ for $v_i$, so $-i \equiv 2k - i \pmod{2k}$ and $k \equiv -k \pmod{2k}$. Consider the reflection chords $E_{\mathrm{ref}} := \{\{i, -i\} : 1 \le i \le k - 1\}$ together with the two alternating perfect matchings of the $2k$-cycle on $\mathbb{Z}/(2k)$:
+\[
+  \mathcal{M}_0 \;:=\; \bigl\{\{2r,\, 2r + 1\} : 0 \le r \le k - 1\bigr\},
+  \qquad
+  \mathcal{M}_1 \;:=\; \bigl\{\{2r - 1,\, 2r\} : 0 \le r \le k - 1\bigr\}.
+\]
+No chord $\{i, -i\} \in E_{\mathrm{ref}}$ lies in $\mathcal{M}_0 \cup \mathcal{M}_1$, because $2i \not\equiv \pm 1 \pmod{2k}$. Define an ordering $\widetilde{P}$ of $\mathbb{Z}/(2k)$ starting at $0$, visiting for $i = 1, 2, \dots, k - 1$ the pair $(i, -i)$ in order $i, -i$ when $i$ is odd and in order $-i, i$ when $i$ is even, and ending at $k$. Since the pairs $\{i, -i\}$ ($1 \le i \le k - 1$) partition $(\mathbb{Z}/(2k)) \setminus \{0, k\}$, the sequence $\widetilde{P}$ visits every element of $\mathbb{Z}/(2k)$ once. We check every consecutive pair along $\widetilde{P}$:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+  \item the first step is $\{0, 1\} \in \mathcal{M}_0$;
+  \item each internal pair step is $\{i, -i\} \in E_{\mathrm{ref}}$;
+  \item between $i$ and $i + 1$ ($1 \le i \le k - 2$): if $i$ is odd, $\widetilde{P}$ steps from $-i \equiv 2k - i$ to $-(i + 1) \equiv 2k - i - 1$, where $2k - i - 1$ is even, so $\{2k - i - 1, 2k - i\} \in \mathcal{M}_0$; if $i$ is even, $\widetilde{P}$ steps from $i$ to $i + 1$, so $\{i, i + 1\} \in \mathcal{M}_0$;
+  \item at the final step from pair $k - 1$ to $k$: if $k$ is even, then $k - 1$ is odd and $\widetilde{P}$ exits pair $k - 1$ at $-(k - 1) \equiv k + 1$, giving $\{k, k + 1\} \in \mathcal{M}_0$; if $k$ is odd, then $k - 1$ is even and $\widetilde{P}$ exits at $k - 1$, giving $\{k - 1, k\} \in \mathcal{M}_0$.
+\end{itemize}
+Thus $\widetilde{P}$ is a Hamiltonian path on $\mathbb{Z}/(2k)$ with edge set $E_{\mathrm{ref}} \cup \mathcal{M}_0$ and distinct endpoints $0$ and $k$ for both parities of $k$.
+
+Now apply the reflection involution $\sigma(z) := -z \pmod{2k}$. It fixes both endpoints $0$ and $k$, fixes every chord $\{i, -i\} \in E_{\mathrm{ref}}$, and maps each edge $\{2r, 2r + 1\} \in \mathcal{M}_0$ to $\{2k - 2r - 1, 2k - 2r\} \in \mathcal{M}_1$. Hence $\widetilde{P}' := \sigma(\widetilde{P})$ is a Hamiltonian path on $\mathbb{Z}/(2k)$ with edge set $E_{\mathrm{ref}} \cup \mathcal{M}_1$ and the same endpoints $0$ and $k$; see Figure~\ref{fig:reflection-switch} for the case $2k = 6$.
+
+Finally, lift $\widetilde{P}$ and $\widetilde{P}'$ to $H'$ by expanding each chord $\{i, -i\}$ along the path $Q_i$, realizing every edge $\{r, r + 1\} \in \mathcal{M}_0$ and every edge of $\mathcal{M}_1 \setminus \{\{0, 2k - 1\}\}$ by the corresponding cycle edge, and realizing the unique edge $\{0, 2k - 1\} \in \mathcal{M}_1$ by the length-$2$ path $v_0 w v_{2k-1} = x w y$. Because $Q_1, \dots, Q_{k-1}$ are pairwise vertex-disjoint and internally disjoint from $\{w, v_0, \dots, v_{2k-1}\}$, this yields two simple paths $P$ and $P_w$ in $H'$ sharing endpoints $v_0$ and $v_k$ with $V(P) = S$ and $V(P_w) = S \cup \{w\}$.
+\end{claimproof}
+
+Applying Claim~\ref{cl:routing-switch} to the good component $J$ and ports $a_0, b_0, b_1$ produced by Claim~\ref{cl:pigeonhole-ports} (with $f_0 = s = 100(D + 2)^2$) gives a fixed-endpoint absorber $(S, P, P_w)$ for $w$ with $S \subseteq \{x, y\} \cup V(J) \subseteq V(K) \setminus W$ and $2 \le |S| \le s$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  vtx/.style={circle,draw=black,fill=black,inner sep=1.6pt},
+  endvtx/.style={circle,draw=blue!65!black,fill=blue!65!black,inner sep=2.2pt},
+  portvtx/.style={circle,draw=teal!65!black,fill=white,thick,inner sep=1.5pt},
+  rootOff/.style={circle,draw=gray!60,fill=white,thick,inner sep=1.8pt},
+  rootOn/.style={circle,draw=red!70!black,fill=red!70!black,inner sep=2.1pt},
+  unused/.style={gray!65,densely dashed,line width=0.75pt},
+  matchEdge/.style={blue!65!black,line width=1.35pt,-{Stealth[length=2.1mm,width=1.4mm]},shorten >=2.5pt,shorten <=1.5pt},
+  routeEdge/.style={teal!65!black,line width=1.35pt,-{Stealth[length=2.1mm,width=1.4mm]},shorten >=2.5pt,shorten <=1.5pt},
+  detourEdge/.style={red!70!black,line width=1.35pt,-{Stealth[length=2.1mm,width=1.4mm]},shorten >=2.5pt,shorten <=1.5pt}
+]
+  % Panel (a): Base path P on S (matching M_0)
+  \begin{scope}[xshift=0cm]
+    \node[endvtx,label=above:{\small $v_0 = x$}] (a0) at (0, 1.85) {};
+    \node[vtx,label=left:{\small $v_1 = a_0$}] (a1) at (-1.6, 0.9) {};
+    \node[vtx,label=left:{\small $v_2$}] (a2) at (-1.6, -0.9) {};
+    \node[endvtx,label=below:{\small $v_3$}] (a3) at (0, -1.85) {};
+    \node[vtx,label=right:{\small $v_4 = b_0$}] (a4) at (1.6, -0.9) {};
+    \node[vtx,label=right:{\small $v_5 = y$}] (a5) at (1.6, 0.9) {};
+    \node[portvtx,label=below:{\small $b_1$}] (ab1) at (0.75, 0.9) {};
+    \node[rootOff,label=above right:{\small $w$}] (aw) at (1.45, 2.15) {};
+
+    % Unused edges in panel (a)
+    \draw[unused] (a0) -- (aw) -- (a5);
+    \draw[unused] (a1) -- (a2);
+    \draw[unused] (a4) -- (a3);
+
+    % Active path P: v0 -> v1 -> b1 -> v5 -> v4 -> v2 -> v3
+    \draw[matchEdge] (a0) -- (a1);
+    \draw[routeEdge] (a1) -- node[above,pos=0.48] {\small\color{teal!65!black} $Q_1$} (ab1);
+    \draw[routeEdge] (ab1) -- (a5);
+    \draw[matchEdge] (a5) -- (a4);
+    \draw[routeEdge] (a4) -- node[above] {\small\color{teal!65!black} $Q_2$} (a2);
+    \draw[matchEdge] (a2) -- (a3);
+
+    \node at (0, -2.6) {\small (a) Base path $P$ on $S$ (matching $\mathcal{M}_0$)};
+  \end{scope}
+
+  % Panel (b): Absorbing path P_w on S U {w} (matching M_1)
+  \begin{scope}[xshift=7.6cm]
+    \node[endvtx,label=above:{\small $v_0 = x$}] (b0) at (0, 1.85) {};
+    \node[vtx,label=left:{\small $v_1 = a_0$}] (b1) at (-1.6, 0.9) {};
+    \node[vtx,label=left:{\small $v_2$}] (b2) at (-1.6, -0.9) {};
+    \node[endvtx,label=below:{\small $v_3$}] (b3) at (0, -1.85) {};
+    \node[vtx,label=right:{\small $v_4 = b_0$}] (b4) at (1.6, -0.9) {};
+    \node[vtx,label=right:{\small $v_5 = y$}] (b5) at (1.6, 0.9) {};
+    \node[portvtx,label=below:{\small $b_1$}] (bb1) at (0.75, 0.9) {};
+    \node[rootOn,label=above right:{\small $w$}] (bw) at (1.45, 2.15) {};
+
+    % Unused edges in panel (b)
+    \draw[unused] (b0) -- (b1);
+    \draw[unused] (b5) -- (b4);
+    \draw[unused] (b2) -- (b3);
+
+    % Active path P_w: v0 -> w -> v5 -> b1 -> v1 -> v2 -> v4 -> v3
+    \draw[detourEdge] (b0) -- (bw);
+    \draw[detourEdge] (bw) -- (b5);
+    \draw[routeEdge] (b5) -- (bb1);
+    \draw[routeEdge] (bb1) -- node[above,pos=0.52] {\small\color{teal!65!black} $Q_1$} (b1);
+    \draw[matchEdge] (b1) -- (b2);
+    \draw[routeEdge] (b2) -- node[above] {\small\color{teal!65!black} $Q_2$} (b4);
+    \draw[matchEdge] (b4) -- (b3);
+
+    \node at (0, -2.6) {\small (b) Absorbing path $P_w$ on $S \cup \{w\}$ (matching $\mathcal{M}_1$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The $\mathbb{Z}/(2k)$ reflection switch in the proof of Lemma~\ref{lem:rooted-absorber} for $2k = 6$. Reflection across the vertical axis fixes both endpoints $v_0, v_3$ and reverses the two internally disjoint reflection routes $Q_1$ (passing through $b_1$) and $Q_2$, while trading the cycle matching $\mathcal{M}_0$ in the base path $P$ for $\mathcal{M}_1$ with $\{v_0, v_5\}$ realized by the detour $v_0 w v_5$ in $P_w$.}\label{fig:reflection-switch}
+\end{figure}

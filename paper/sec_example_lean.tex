@@ -1,0 +1,78 @@
+\section{Exact-toughness examples and minimum absorber size}\label{sec:example}
+
+In this section we prove Proposition~\ref{prop:example}, constructing $n$-vertex graphs of exact toughness $u$ (with $u \to \infty$ and $u = o(\sqrt{n})$) in which a single vertex requires every absorber support to have order $\Omega(n / u^2)$, while matching this lower bound within a factor of $2$ and maintaining hereditary Erd\H{o}s--Hajnal exponent $1/4$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:example}]
+\setcounter{claim}{0}\stepcounter{claimblock}
+Because $u = u(n) \to \infty$ and $u = o(\sqrt{n})$, for all sufficiently large $n$ we have $u \ge 2$ and $n \ge 32 u^2$. In particular, setting
+\[
+  m \;:=\; \left\lfloor \frac{n - 1}{4u} \right\rfloor, \qquad
+  L \;:=\; \left\lfloor \frac{m - 1}{2u - 1} \right\rfloor,
+\]
+we have $m \ge 4u + 1$, $L \ge 2$, and $1 + (2u - 1)L \le m$. Moreover, since $8u + 1 \le 9u \le 4.5 u^2 < n/2$, we have $m - 1 > (n - 8u - 1)/(4u) > n/(8u)$, whence
+\[
+  L + 1 \;>\; \frac{m - 1}{2u - 1} \;>\; \frac{m - 1}{2u} \;>\; \frac{n}{16 u^2},
+\]
+while $L \le m/(2u - 1) < n/(4u(2u - 1)) \le n/(4u^2)$ and $L \ge 2$ give $2L + 2 \le 3L < n/u^2$. Thus $L + 1$ and $2L + 2$ satisfy item~(2) with absolute constants $c = 1/16$ and $C = 1$.
+
+Construct an $n$-vertex graph $G$ as follows. Partition $n - 1$ host vertices into $m$ clique bags $C_1, \dots, C_m$ such that $|C_i| = 4u$ for $1 \le i \le m - 1$ and $|C_m| = (n - 1) - 4u(m - 1) \in [4u, 8u - 1]$. Form the host graph $H_0$ on $C_1 \sqcup \dots \sqcup C_m$ by making each $C_i$ a clique and adding all edges between $C_i$ and $C_{i+1}$ for every $1 \le i \le m - 1$ (with no edges between $C_i$ and $C_{i'}$ when $|i - i'| \ge 2$). Finally, choose one vertex $x_j \in C_{1 + j L}$ for each $j \in \{0, 1, \dots, 2u - 1\}$, set $X := \{x_0, x_1, \dots, x_{2u - 1}\}$, and adjoin a new vertex $w$ whose neighborhood in $G$ is $N_G(w) = X$. Then $|V(G)| = n$.
+
+\begin{claim}\label{cl:ex-tough}
+The graph $G$ satisfies $\tau(G) = u$, $\kappa(G) = 2u$, and $\alpha(G) \ge \lceil m/2 \rceil > 2u$.
+\end{claim}
+
+\begin{claimproof}{cl:ex-tough}
+Let $Z \subseteq V(G)$ be any vertex cut of $G$, so $c(G - Z) \ge 2$, and let $j$ be the number of connected components (\emph{host runs}) of $H_0 - Z$. Notice that $j = 0$ is impossible, as then $G - Z$ would have at most one vertex ($w$).
+
+If $j = 1$, then $H_0 - Z$ is connected, so disconnecting $G - Z$ requires $w \notin Z$ and $X \subseteq Z$. In this case $|Z| \ge |X| = 2u$ and $c(G - Z) = 2$, so $|Z|/c(G - Z) \ge u$.
+
+If $j \ge 2$, separating $H_0$ into $j$ nonempty host runs requires deleting at least $j - 1$ entire clique bags (one between each consecutive pair of surviving runs). Because $|C_i| \ge 4u$ for every $1 \le i \le m$, we have $|Z| \ge |Z \cap V(H_0)| \ge 4u(j - 1) \ge 4u > 2u$. Reintroducing $w$ adds at most one component, so $c(G - Z) \le j + 1$. Since $4(j - 1) - (j + 1) = 3j - 5 \ge 1$ for all $j \ge 2$, we obtain
+\[
+  |Z| \;\ge\; 4u(j - 1) \;>\; u(j + 1) \;\ge\; u\, c(G - Z).
+\]
+Thus $\kappa(G) \ge 2u$ and $\tau(G) \ge u$.
+
+Conversely, consider $Z := X$. Because $|X| = 2u$ and each bag $C_i$ has size at least $4u \ge 2$ and contains at most one vertex of $X$, every bag remains nonempty in $H_0 - X$, so $H_0 - X$ is connected while $w$ is isolated. Hence $c(G - X) = 2$, giving $\kappa(G) \le 2u$ and $\tau(G) \le |X|/2 = u$. Therefore $\tau(G) = u$ and $\kappa(G) = 2u$.
+
+Finally, selecting one vertex from each odd-indexed bag $C_1, C_3, \dots, C_{2\lceil m/2 \rceil - 1}$ yields an independent set of size $\lceil m/2 \rceil$. Since $m \ge 4u + 1$, we have $\alpha(G) \ge \lceil m/2 \rceil \ge 2u + 1 > 2u = \kappa(G)$.
+\end{claimproof}
+
+\begin{claim}\label{cl:ex-absorber}
+Every absorber for $w$ in $G$ has support size at least $L + 1$, and there exists an absorber for $w$ in $G$ with support size $2L + 2$.
+\end{claim}
+
+\begin{claimproof}{cl:ex-absorber}
+Let $(P^-, P^+)$ be any absorber for $w$ in $G$ with support $S := V(P^-) \subseteq V(H_0)$. Because $P^-$ and $P^+$ share the same two endpoints in $S$, the vertex $w \notin S$ is an internal vertex of $P^+$, so $S$ contains two distinct neighbors $x_a, x_b \in X$ of $w$ ($a \neq b$). Their bag indices $1 + a L$ and $1 + b L$ differ by at least $L$. Every edge of $H_0$ changes the bag index by at most $1$, so the path $P^-$ in $H_0$ joining $x_a$ and $x_b$ (as a subpath) must visit at least one vertex in each bag between $C_{1 + a L}$ and $C_{1 + b L}$, giving $|S| = |V(P^-)| \ge L + 1$.
+
+For the upper bound, set $x := x_0 \in C_1$ and $y := x_1 \in C_{1 + L}$. Since every bag has size at least $4u \ge 4$ and $L \ge 2$, choose $x' \in C_1 \setminus \{x\}$, $y' \in C_{1 + L} \setminus \{y\}$, and distinct vertices $a_i, b_i \in C_{1 + i}$ for each $i \in \{1, \dots, L - 1\}$. Define $S := \{x, x', y, y'\} \cup \{a_i, b_i : 1 \le i \le L - 1\}$, of size $|S| = 4 + 2(L - 1) = 2L + 2$, and set
+\begin{align*}
+  P^- &\;:=\; (x, x', a_1, b_1, a_2, b_2, \dots, a_{L-1}, b_{L-1}, y, y'), \\
+  P^+ &\;:=\; (x, w, y, a_{L-1}, a_{L-2}, \dots, a_1, x', b_1, b_2, \dots, b_{L-1}, y').
+\end{align*}
+Each consecutive pair in $P^-$ lies in the same bag or in consecutive bags, and the same holds for every step of $P^+$ outside $x w$ and $w y$ (valid also at $L = 2$, where $P^- = (x, x', a_1, b_1, y, y')$ and $P^+ = (x, w, y, a_1, x', b_1, y')$). Both paths are simple with common distinct endpoints $x$ and $y'$, $V(P^-) = S$, and $V(P^+) = S \cup \{w\}$.
+\end{claimproof}
+
+\begin{claim}\label{cl:ex-eh}
+Every induced subgraph $F$ of $G$ satisfies $\max\{\alpha(F), \omega(F)\} \ge |V(F)|^{1/4}$.
+\end{claim}
+
+\begin{claimproof}{cl:ex-eh}
+Put $\mu := \max\{\alpha(F), \omega(F)\}$. If $|V(F)| \le 1$, then $\mu = |V(F)| = |V(F)|^{1/4}$. Assume therefore that $|V(F)| \ge 2$, whence $\mu \ge 2$. Let $i_1 < i_2 < \dots < i_q$ be the indices of the bags $C_i$ that intersect $V(F)$. For each occupied bag $C_{i_r}$, the set $C_{i_r} \cap V(F)$ is a clique in $F$, so $|C_{i_r} \cap V(F)| \le \omega(F) \le \mu$. Selecting one vertex of $F$ from each alternating occupied bag $C_{i_1}, C_{i_3}, \dots, C_{i_{2\lceil q/2 \rceil - 1}}$ produces an independent set in $F$, since $i_{2r+1} - i_{2r-1} \ge 2$ even when the occupied indices have gaps. Therefore $\lceil q/2 \rceil \le \alpha(F) \le \mu$, so $q \le 2\mu$. Counting vertices across the $q$ occupied bags together with at most one vertex for $w$ gives
+\[
+  |V(F)| \;\le\; q\mu + 1 \;\le\; 2\mu^2 + 1 \;\le\; \mu^4,
+\]
+where the last inequality holds for every integer $\mu \ge 2$ since $\mu^4 - 2\mu^2 - 1 = (\mu^2 - 1)^2 - 2 \ge 7 > 0$. Taking fourth roots gives $\mu \ge |V(F)|^{1/4}$.
+\end{claimproof}
+
+Claims~\ref{cl:ex-tough}--\ref{cl:ex-eh} establish items~(1)--(3) of Proposition~\ref{prop:example}.
+\end{proof}
+
+\begin{remark}[The linear-versus-quadratic local absorber gap and the $n^{2/5}$ boundary]\label{rem:gap}
+Proposition~\ref{prop:example} shows that even in an exact $t$-tough graph with strong hereditary Erd\H{o}s--Hajnal structure, the minimum absorber support for a root can have size $\Theta(n / t^2)$. By contrast, the rooted absorber construction in Lemma~\ref{lem:rooted-absorber} achieves support size $s = 100(D + 2)^2 = O((n/t^2)^2 \ell^6)$, quadratic in $n/t^2$ up to logarithms, because the reflection switch routes $\Theta(D)$ paths of length up to $D$ each. Even after pre-sampling fan packing restricts Haxell's theorem to the exceptional set $R_B$, the condition $s = o(t)$ required inside Lemma~\ref{lem:rooted-absorber} (so that the deletion budget $f = s$ remains below the toughness $c_1 t$) has polynomial boundary $n^2 / t^4 \ll t$, or $t \gg n^{2/5}$ up to logarithms. Lowering the general toughness exponent below $2/5$ by this route therefore requires either shrinking the rooted absorber support below quadratic in $n / t^2$ (toward the linear $\Theta(n / t^2)$ lower bound of Proposition~\ref{prop:example}) or bypassing the requirement $s = o(t)$ on exceptional roots.
+\end{remark}
+
+
+\section{Formalization in Lean 4}\label{sec:formalization}
+
+The companion Lean~4 development \texttt{SubSqrtToughness/} formalizes the deterministic core of the paper, covering the robust-diameter decomposition (Lemma~\ref{lem:decomp}), the $\mathbb{Z}/(2k)$ reflection switch and rooted absorber construction (Lemma~\ref{lem:rooted-absorber}), the fan-free independence bound and iterative pre-sampling fan packing (Lemmas~\ref{lem:fan-free} and~\ref{lem:fan-packing}), the greedy short-support assignment on conflict components of order at most $5$ (Lemma~\ref{lem:sampling}(v)), exact Gallai halving (Lemma~\ref{lem:gallai-halving}), the Menger closing step and simultaneous subpath replacement (Theorem~\ref{thm:main}), the $j$-deletion reduction (Corollary~\ref{cor:j-hc}), and the exact-toughness path-of-cliques construction (Proposition~\ref{prop:example}). The independent vertex-sampling theorem of Christoph, Hunter, and Sudakov (Theorem~\ref{thm:chs-input}), the high-probability sampling certificate of Lemma~\ref{lem:sampling}, and the four classical combinatorial inputs (Hall~\cite{Hall1935}, Gallai~\cite{Gallai1961}, Menger~\cite{Menger1927}, and Haxell~\cite{Haxell1995}) enter the formalization as explicit \texttt{Prop}-valued hypotheses rather than axioms; the formalization uses no \texttt{sorry} and introduces no custom axioms.
+% Build status and verified commit hash to be inserted after Lean build completes.

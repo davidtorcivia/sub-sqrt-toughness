@@ -1,0 +1,23 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+      - name: Escape-hatch scan
+        run: |
+          if grep -rnE '\b(sorry|axiom|admit|native_decide|unsafe|partial|maxHeartbeats|set_option|opaque|csimp)\b' SubSqrtToughness/ SubSqrtToughness.lean; then
+            echo "Forbidden escape hatch found!"
+            exit 1
+          fi
+      - name: Build SubSqrtToughness
+        run: lake build SubSqrtToughness

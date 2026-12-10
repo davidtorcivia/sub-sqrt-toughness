@@ -1,0 +1,67 @@
+\section{Introduction}\label{sec:intro}
+
+Let $t \ge 0$ be a real number. A graph $G$ is \emph{$t$-tough} if $|S| \ge t\, c(G - S)$ for every subset $S \subseteq V(G)$ with $c(G - S) \ge 2$, where $c(F)$ denotes the number of connected components of a graph $F$. The \emph{toughness} $\tau(G)$ of a noncomplete graph $G$ is the maximum real number $t$ for which $G$ is $t$-tough, and by convention $\tau(K_n) = \infty$. Toughness was introduced by Chv\'atal~\cite{Chvatal1973}, who observed that every Hamiltonian graph is $1$-tough and proposed the following conjecture.
+
+\begin{conjecture*}[Chv\'atal~\cite{Chvatal1973}]
+There exists a constant $t_0$ such that every $t_0$-tough graph on at least three vertices is Hamiltonian.
+\end{conjecture*}
+
+Chv\'atal's conjecture remains open. Bauer, Broersma, and Veldman~\cite{BauerBroersmaVeldman2000} constructed non-Hamiltonian graphs of toughness arbitrarily close to $9/4$; see Bauer, Broersma, and Schmeichel~\cite{BauerBroersmaSchmeichel2006} for a survey of earlier results. For unrestricted $n$-vertex graphs, the connectivity--independence theorem of Chv\'atal and Erd\H{o}s~\cite{ChvatalErdos1972} implies Hamiltonicity whenever $\kappa(G) \ge \alpha(G)$ and Hamilton-connectedness whenever $\kappa(G) \ge \alpha(G) + 1$ (for $n \ge 3$). Because every noncomplete $t$-tough graph satisfies $\kappa(G) \ge 2t$ and $\alpha(G) \le n/(t + 1)$, this gives Hamiltonicity at $2t(t + 1) \ge n$ and Hamilton-connectedness at $2t(t + 1) > n$, that is, at toughness roughly $\sqrt{n/2}$. Degree-sum conditions such as that of Sanka and Shan~\cite{SankaShan2024} yield Hamiltonicity for $t > (\sqrt{8n + 1} - 3)/4$, an additive improvement over $\sqrt{n/2}$ that also follows from earlier minimum-degree bounds. Recently, Christoph, Hunter, and Sudakov~\cite[Theorem~1.7]{ChristophHunterSudakov2026} proved that toughness $\omega(\log^3 n)$ already implies an almost-spanning cycle of length $(1 - o(1))n$ in arbitrary $n$-vertex graphs, while noting in~\cite[Section~1.2]{ChristophHunterSudakov2026} that improving upon the $\sqrt{n/2}$ threshold for exact Hamiltonicity in general graphs remained open.
+
+In this paper we establish a polynomial improvement below $\sqrt{n/2}$ for exact Hamilton-connectedness in arbitrary $n$-vertex graphs, with no forbidden subgraphs or degree assumptions.
+
+\subsection{Main results}
+
+A graph $G$ on at least three vertices is \emph{Hamilton-connected} if every pair of distinct vertices is joined by a spanning path; in particular, every Hamilton-connected graph is Hamiltonian. For an integer $j \ge 0$, we say that $G$ is \emph{$j$-Hamilton-connected} if $|V(G)| \ge j + 3$ and $G - U$ is Hamilton-connected for every subset $U \subseteq V(G)$ with $|U| \le j$.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large integer $n$, every $n$-vertex graph $G$ satisfying
+\[
+  \tau(G) \;\ge\; 1 + n^{2/5}(\ln n)^5
+\]
+is Hamilton-connected.
+\end{theorem}
+
+The same argument sharpens the logarithmic factor to $1 + n^{2/5}(\ln n)^{21/5} g(n)$ for every function $g(n) \to \infty$; see Remark~\ref{rem:log-opt}. Combining Theorem~\ref{thm:main} with the standard effect of vertex deletions on toughness yields the following deletion corollary, which holds uniformly even when $j$ varies with $n$.
+
+\begin{corollary}\label{cor:j-hc}
+There exists an integer $n_0$ such that for every integer $n \ge n_0$, every integer $j \ge 0$ with $n \ge j + 3$, and every $n$-vertex graph $G$ satisfying
+\[
+  \tau(G) \;\ge\; 1 + n^{2/5}(\ln n)^5 + \frac{j}{2},
+\]
+the graph $G$ is $j$-Hamilton-connected.
+\end{corollary}
+
+The same corollary holds with $1 + n^{2/5}(\ln n)^{21/5} g(n) + j/2$ for every nondecreasing function $g(n) \to \infty$ (and hence for every $g(n) \to \infty$ after replacing $g(n)$ by $\inf_{m \ge n} g(m)$).
+
+Our local absorbing lemma in Section~\ref{sec:decomp} constructs a fixed-endpoint absorber for a prescribed root $w$ in a $c_1 t$-tough graph using a support of size $O((n/t^2)^2 (\ln n)^6)$, quadratic in $n/t^2$. The following construction, proved in Section~\ref{sec:example}, shows that a lower bound of order $n/u^2$ is unavoidable for general $u$-tough graphs, even under strong structural regularity.
+
+\begin{proposition}\label{prop:example}
+For every sequence of positive integers $u = u(n)$ with $u \to \infty$ and $u = o(\sqrt{n})$, there exist absolute constants $c, C > 0$ such that for all sufficiently large $n$, there is an $n$-vertex graph $G$ with a distinguished vertex $w \in V(G)$ satisfying all of the following:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau(G) = u$ and $\kappa(G) = 2u < \alpha(G)$;
+  \item the minimum support size $|S|$ of a fixed-endpoint absorber for $w$ in $G - w$ satisfies $c n / u^2 \le |S| \le C n / u^2$;
+  \item every induced subgraph $F$ of $G$ satisfies $\max\{\alpha(F), \omega(F)\} \ge |V(F)|^{1/4}$ (a hereditary Erd\H{o}s--Hajnal property with exponent $1/4$).
+\end{enumerate}
+\end{proposition}
+
+\subsection{External input, proof overview, and notation}
+
+Theorem~\ref{thm:main} relies on one modern external input, namely the independent vertex-sampling toughness theorem of Christoph, Hunter, and Sudakov~\cite{ChristophHunterSudakov2026}.
+
+\begin{theorem}[Christoph, Hunter, and Sudakov~{\cite[Theorem~1.2]{ChristophHunterSudakov2026}}]\label{thm:chs-input}
+There exist absolute constants $\eta_1 \in (0, 1]$ and $\eta_2 > 0$ such that the following holds. For every function $\omega(N) \to \infty$, if $N$ is sufficiently large, $H$ is an $N$-vertex $t$-tough graph, $p \in (0, 1]$ satisfies $p^2 t \ge \omega(N)\ln N$, and $U \subseteq V(H)$ is formed by including each vertex of $H$ independently with probability $p$, then
+\[
+  \Pr\bigl[\tau(H[U]) < \eta_1 p^2 t\bigr] \;\le\; 2^{-\eta_2 p^2 t}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:chs-input} requires no forbidden subgraphs or degree assumptions. Apart from Theorem~\ref{thm:chs-input}, the proof of Theorem~\ref{thm:main} uses only four classical results: Hall's marriage theorem~\cite{Hall1935}, Gallai's $A$-path formula~\cite{Gallai1961}, Menger's theorem~\cite{Menger1927}, and Haxell's hypergraph matching theorem~\cite{Haxell1995}. In particular, no regular-factor theorem is used. Proposition~\ref{prop:example} is self-contained, and Section~\ref{sec:formalization} describes a companion Lean~4 formalization covering the deterministic core of the argument.
+
+\medskip\noindent\textbf{Proof overview.}
+Fix distinct prescribed endpoints $u, v \in V(G)$ and set $H := G - \{u, v\}$, which is $t$-tough for $t := n^{2/5}\ell^5$ ($\ell := \ln n$). Sample $m_{\mathrm{lay}} := \lceil \log_2 n \rceil + 2$ disjoint reservoir layers $R_1, \dots, R_{m_{\mathrm{lay}}}$ by one categorical draw per vertex with layer probability $p := \ell / \sqrt{t}$, and set $R := \bigsqcup_{i=1}^{m_{\mathrm{lay}}} R_i$ and $V_0 := V(H) \setminus R$ (total sampling probability $\rho := m_{\mathrm{lay}} p = O(\ell^2 / \sqrt{t})$). By Theorem~\ref{thm:chs-input}, every layer $H[R_i]$ is $1$-tough with high probability. Our deterministic rooted absorber lemma (Lemma~\ref{lem:rooted-absorber}) constructs an absorber of support size at most $s := 100(D + 2)^2 = O(n^2 \ell^6 / t^4)$ inside any $c_1 t$-tough host after $o(t^2)$ deletions, where $D := \lceil n \ell^3 / t^2 \rceil$. Paying size $s$ for every vertex of $R$ would require $s|R| = o(t^2)$ and stop at $t \approx n^{6/13}$. To reach $n^{2/5}$, we reserve short absorbers deterministically before sampling (Section~\ref{sec:fans}): call $r_* := 10(s_* + 1)$ support-disjoint absorbers for one root, each of size at most $s_* := 100(D_* + 2)^2 = O(\ell^4)$ ($D_* := \lceil 100\ell^2 \rceil$), a \emph{fan}. Any fan-free graph $F$ satisfies $|F| \le C f_* \alpha(F)$ with $f_* = O(\ell^8)$ (Lemma~\ref{lem:fan-free}), so iteratively packing maximal vertex-disjoint fans over $O(\ell^9)$ rounds (Lemma~\ref{lem:fan-packing}) assigns to every $z \in V(H) \setminus B$ a fan vertex set $L_z$ of order at most $K_* := 1 + r_* s_* = O(\ell^8)$ with vertex overlap $O(\ell^9)$, while every subset $U$ of the retired exceptional set $B$ obeys $|U| \le P \alpha(H[U])$ with $P = O(\ell^{17})$.
+
+Setting $L_z := \{z\}$ for $z \in B$ defines a conflict graph $\Gamma$ on all of $V(H)$ joining distinct $z, z'$ whenever $L_z \cap L_{z'} \neq \varnothing$. Under categorical sampling (Section~\ref{sec:assembly}), every component of $\Gamma[R]$ has order at most $5$ with high probability, so each $z \in R \setminus B$ greedily selects a short support inside $Y \setminus R$ ($Y := \bigcup_{z \in R} L_z$), disjoint from all other chosen short supports and from $R$. Simultaneously, a weighted moment-generating-function bound preserves $|N_H(I) \setminus Y| \ge t|I|/2$ for every nonempty independent $I \subseteq V(H)$, without conditioning on the support choices. Since $|Y| \le K_* |R| = o(t^2)$ and $R_B := R \cap B$ satisfies both $s|R_B| = o(t^2)$ and the hereditary independence bound on $B$, Haxell's theorem supplies pairwise disjoint supports of size at most $s$ in $V(H) \setminus Y \subseteq V_0$ for all of $R_B$, disjoint from the short supports in $Y \setminus R$. A minimum-component spanning linear forest of $H[V_0]$ extending all base paths is then merged to one path in at most $\lceil \log_2 n \rceil$ rounds using Hall's theorem and exact halving from Gallai's formula, closed to $u$ and $v$ in $R_{m_{\mathrm{lay}}}$ via Menger's theorem, and finished by simultaneously swapping the base paths of all unused reservoir vertices.
+
+\medskip\noindent\textbf{Notation and organization.}
+For a graph $F$, we write $|F| := |V(F)|$, $N_F(x)$ for the open neighborhood of $x$, $N_F(I) := \bigcup_{x \in I} N_F(x)$ for an independent set $I$, $\delta(F)$, $\Delta(F)$, $\kappa(F)$, $\alpha(F)$, $\omega(F)$, $c(F)$, $\dist_F(x, y)$, and $\diam(F)$ for the standard graph parameters, $[m] := \{1, \dots, m\}$, $\ell := \ln n$, and $\log_2$ for the base-$2$ logarithm. Throughout, $\tau(\cdot)$ denotes graph toughness exclusively; for hypergraphs we always write ``transversal number'' in full. Section~\ref{sec:decomp} develops the robust-diameter decomposition and rooted absorber lemma; Section~\ref{sec:fans} proves the fan-free bound and pre-sampling fan packing; Section~\ref{sec:assembly} performs sampling, Haxell matching on $R_B$, and Gallai--Menger assembly to prove Theorem~\ref{thm:main} and Corollary~\ref{cor:j-hc}; Section~\ref{sec:example} proves Proposition~\ref{prop:example}; and Section~\ref{sec:formalization} summarizes the Lean~4 formalization.

@@ -1,0 +1,82 @@
+\documentclass[10pt]{article}
+
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage[font=small]{caption}
+\usepackage{color}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.55}
+\usepackage[colorlinks=true,citecolor=darkblue,linkcolor=darkblue,urlcolor=darkblue]{hyperref}
+\hypersetup{pdftitle={A sub-square-root toughness threshold for Hamilton-connectedness},pdfauthor={David Torcivia}}
+
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=5pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem*{theorem*}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{plain}
+\newtheorem{claim}{Claim}
+\newcounter{claimblock}
+\renewcommand{\theHclaim}{\arabic{claimblock}.\arabic{claim}}
+\newenvironment{claimproof}[1]
+  {\begin{proof}[Proof of Claim~\ref{#1}]\renewcommand{\qedsymbol}{$\square$}}
+  {\end{proof}}
+
+\BeforeBeginEnvironment{theorem}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{lemma}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{proposition}{\Needspace{6\baselineskip}}
+\BeforeBeginEnvironment{claim}{\Needspace{6\baselineskip}}
+
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\title{A sub-square-root toughness threshold for Hamilton-connectedness}
+\author{David Torcivia}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chv\'atal's toughness conjecture asserts that some constant toughness threshold suffices for Hamiltonicity, yet for unrestricted $n$-vertex graphs the 1972 connectivity--independence theorem of Chv\'atal and Erd\H{o}s yields Hamiltonicity and Hamilton-connectedness only at toughness roughly $\sqrt{n/2}$. We prove that for every sufficiently large $n$, every $n$-vertex graph $G$ satisfying $\tau(G) \ge 1 + n^{2/5}(\ln n)^5$ is Hamilton-connected (and $1 + n^{2/5}(\ln n)^{21/5}g(n)$ suffices for every function $g(n) \to \infty$), while adding $j/2$ to the threshold ensures $j$-Hamilton-connectedness for all $n \ge j + 3$. The proof reserves bounded-overlap fans of polylogarithmic-size absorbers deterministically before sampling, handles the remaining exceptional roots via a robust-diameter decomposition, an odd-cycle reflection switch, and Haxell's hypergraph matching theorem, and assembles a spanning path across disjoint reservoir layers using Gallai's $A$-path formula and Menger's theorem. We also construct an exact-toughness path-of-cliques family with $\tau(G) = u$ and $\kappa(G) = 2u < \alpha(G)$ in which a prescribed root requires fixed-endpoint absorber support size $\Theta(n/u^2)$, illustrating a local obstruction that persists even under a hereditary Erd\H{o}s--Hajnal property. The main theorem uses the independent vertex-sampling toughness theorem of Christoph, Hunter, and Sudakov (2026) as its sole modern external input, together with classical theorems of Hall, Gallai, Menger, and Haxell; a companion Lean~4 development formalizes the deterministic core of the argument.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords.} Hamilton-connected; toughness; absorbing method; robust diameter; hypergraph matching
+
+\input{sec_intro}
+\input{sec_decomp_absorber}
+\input{sec_fans_assembly}
+\input{sec_example_lean}
+
+\section*{Acknowledgments}
+
+The research, proofs, manuscript, and Lean~4 formalization were developed by the author with AI research and writing assistance from Gemini, Codex, and Claude.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
