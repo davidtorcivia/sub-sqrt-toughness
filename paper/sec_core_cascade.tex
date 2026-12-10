@@ -1,23 +1,23 @@
 \section{Robust decompositions, local switches, and lifted cores}\label{sec:core}
 
-We begin with the definitions of robust diameter and multi-path absorbers, elementary toughness inequalities, and the decomposition and switching tools that shrink exceptional sets from order $n/t$ to order $n/t^2$.
+We begin with the definitions of robust diameter and multi-path absorbers, together with elementary toughness inequalities. We then develop the decomposition and local switching tools that shrink exceptional sets from order $n/t$ to order $n/t^2$.
 
 \begin{definition}\label{def:robust}
-Let $D \ge 1$ and $f \ge 0$ be integers. A graph $J$ satisfies $\mathrm{Robust}(D, f)$ if for every subset $F \subseteq V(J)$ with $|F| \le f$ and every pair of distinct vertices $x, y \in V(J) \setminus F$, there exists a simple path between $x$ and $y$ in $J - F$ of length at most $D$.
+Let $D \ge 1$ and $f \ge 0$ be integers. A graph $J$ satisfies $\mathrm{Robust}(D, f)$ if, for every subset $F \subseteq V(J)$ with $|F| \le f$, any two distinct vertices of $J - F$ are joined by a simple path of length at most $D$.
 \end{definition}
 
-Note that $\mathrm{Robust}(D, f)$ holds vacuously when $|V(J - F)| \le 1$, and taking $F = \varnothing$ gives $\diam(J) \le D$.
+Note that $\mathrm{Robust}(D, f)$ holds vacuously when $|V(J - F)| \le 1$. Taking $F = \varnothing$ gives $\diam(J) \le D$.
 
 \begin{definition}\label{def:absorber}
-Let $H'$ be a graph and let $w \in V(H')$.
+Let $H'$ be a graph, let $w \in V(H')$, and let $S \subseteq V(H') \setminus \{w\}$ satisfy $|S| \ge 2$.
 \begin{enumerate}[label=(\arabic*)]
-  \item A \emph{simple absorber} for $w$ in $H'$ on support $S \subseteq V(H') \setminus \{w\}$ ($|S| \ge 2$) is a pair of simple paths $(P^-, P^+)$ in $H'$ sharing the same pair of distinct endpoints and satisfying $V(P^-) = S$ and $V(P^+) = S \cup \{w\}$.
-  \item A \emph{multi-path absorber} for $w$ in $H'$ on support $S \subseteq V(H') \setminus \{w\}$ ($|S| \ge 2$) consists of two collections of pairwise vertex-disjoint simple paths $\mathcal{P}^- = \{P_0^-, \dots, P_L^-\}$ and $\mathcal{P}^+ = \{P_0^+, \dots, P_L^+\}$ ($L \ge 0$) in $H'$ such that $\bigsqcup_{j=0}^L V(P_j^-) = S$, $\bigsqcup_{j=0}^L V(P_j^+) = S \cup \{w\}$, and for every $0 \le j \le L$, $P_j^-$ and $P_j^+$ share the same pair of distinct endpoints (in particular, $|P_j^-| \ge 2$).
+  \item A \emph{simple absorber} for $w$ in $H'$ on support $S$ is a pair of simple paths $(P^-, P^+)$ in $H'$ sharing the same pair of distinct endpoints and satisfying $V(P^-) = S$ and $V(P^+) = S \cup \{w\}$.
+  \item A \emph{multi-path absorber} for $w$ in $H'$ on support $S$ consists of two collections $\mathcal{P}^- = \{P_0^-, \dots, P_L^-\}$ and $\mathcal{P}^+ = \{P_0^+, \dots, P_L^+\}$ of pairwise vertex-disjoint simple paths in $H'$, for some integer $L \ge 0$. These collections satisfy $\bigsqcup_{j=0}^L V(P_j^-) = S$ and $\bigsqcup_{j=0}^L V(P_j^+) = S \cup \{w\}$, and for each $0 \le j \le L$ the paths $P_j^-$ and $P_j^+$ share the same pair of distinct endpoints. In particular, $|P_j^-| \ge 2$ for every $j$.
 \end{enumerate}
 We call the paths in $\mathcal{P}^-$ the \emph{base paths} and those in $\mathcal{P}^+$ the \emph{absorbing paths}. A simple absorber is the case $L = 0$.
 \end{definition}
 
-If $w$ has two distinct adjacent neighbors $x, y$ in $H'$, then $(xy, xwy)$ is a simple absorber for $w$ on support $\{x, y\}$ of size $2$. Replacing every base path $P_j^- \in \mathcal{P}^-$ along a simple path in $H' - w$ by $P_j^+$ (oriented to match) preserves all endpoints and inserts $w$; Lemma~\ref{lem:multipath-closure} verifies simultaneous replacement across disjoint supports.
+If $w$ has two distinct adjacent neighbors $x, y$ in $H'$, then $(xy, xwy)$ is a simple absorber for $w$ on the $2$-vertex support $\{x, y\}$. More generally, suppose a simple path in $H' - w$ contains every base path $P_j^- \in \mathcal{P}^-$ as a subpath. Replacing each $P_j^-$ by the matching orientation of $P_j^+$ preserves all endpoints and inserts $w$. Lemma~\ref{lem:multipath-closure} verifies that this replacement can be carried out simultaneously across pairwise disjoint supports.
 
 \begin{lemma}[Basic toughness inequalities]\label{lem:tough-basics}
 Let $K$ be a $T$-tough graph with $T > 0$.
@@ -28,14 +28,16 @@ Let $K$ be a $T$-tough graph with $T > 0$.
 \end{lemma}
 
 \begin{proof}
-For~(1), assume $K$ is noncomplete. Every vertex cut $S_0 \subseteq V(K)$ satisfies $c(K - S_0) \ge 2$ and hence $|S_0| \ge T\,c(K - S_0) \ge 2T$, so $\kappa(K) \ge 2T$. For any nonuniversal $x \in V(K)$, $N_K(x)$ is a vertex cut, so $\deg_K(x) \ge \kappa(K)$; since $K$ has two nonadjacent vertices, $|K| - 2 \ge \kappa(K)$, so any universal vertex also has degree $|K| - 1 > \kappa(K)$, giving $\delta(K) \ge \kappa(K) \ge 2T$. For a nonempty independent set $I \subseteq V(K)$, if $|I| = 1$ then $|N_K(I)| \ge \delta(K) \ge 2T \ge T|I|$; if $|I| \ge 2$ then deleting $N_K(I)$ isolates every vertex of $I$, so $c(K - N_K(I)) \ge |I| \ge 2$ and $T$-toughness gives $|N_K(I)| \ge T|I|$. Applying this to a maximum independent set yields $|K| \ge (T + 1)\alpha(K)$.
+For~(1), assume that $K$ is noncomplete. Every vertex cut $S_0 \subseteq V(K)$ satisfies $c(K - S_0) \ge 2$ and hence $|S_0| \ge T\,c(K - S_0) \ge 2T$. Thus $\kappa(K) \ge 2T$. If $x \in V(K)$ is not universal, then $N_K(x)$ is a vertex cut and so $\deg_K(x) \ge \kappa(K)$. Since $K$ has two nonadjacent vertices, we have $|K| - 2 \ge \kappa(K)$. Therefore every universal vertex also has degree $|K| - 1 > \kappa(K)$, which gives $\delta(K) \ge \kappa(K) \ge 2T$.
 
-For~(2), if $K - U$ is complete then $\tau(K - U) = \infty$. Otherwise, any vertex cut $S_0$ of $K - U$ with $c := c((K - U) - S_0) \ge 2$ yields a cut $S_0 \cup U$ of $K$ with $c$ components, so $K$ is noncomplete and $|S_0| + i \ge |S_0 \cup U| \ge \tau(K)\,c$; dividing by $c \ge 2$ gives $|S_0|/c \ge \tau(K) - i/2$.
+Now let $I \subseteq V(K)$ be a nonempty independent set. If $|I| = 1$, then $|N_K(I)| \ge \delta(K) \ge 2T \ge T|I|$. If $|I| \ge 2$, then deleting $N_K(I)$ isolates every vertex of $I$. Thus $c(K - N_K(I)) \ge |I| \ge 2$, and $T$-toughness gives $|N_K(I)| \ge T|I|$. Applying this bound to a maximum independent set yields $|K| \ge |I| + |N_K(I)| \ge (T + 1)\alpha(K)$, so $\alpha(K) \le |K| / (T + 1)$.
+
+For~(2), if $K - U$ is complete, then $\tau(K - U) = \infty$ and the bound holds. Otherwise, let $S_0$ be a vertex cut of $K - U$ and put $c := c((K - U) - S_0) \ge 2$. Then $S_0 \cup U$ is a vertex cut of $K$ leaving $c$ components, so $K$ is noncomplete. Since $|U| \le i$, it follows that $|S_0| + i \ge |S_0 \cup U| \ge \tau(K)\,c$. Dividing by $c \ge 2$ gives $|S_0|/c \ge \tau(K) - i/2$, as desired.
 \end{proof}
 
 \subsection{Weighted robust decomposition and dense robust cores}
 
-We now prove a vertex-weighted robust-diameter decomposition controlling loss inside a designated marked set $N'$, and a Mader-style density extraction isolating a robust-diameter core of large minimum degree.
+This subsection establishes two structural decomposition tools. Lemma~\ref{lem:weighted-decomp} cuts a graph into components of polylogarithmic robust diameter while controlling the loss inside a designated set $N'$; we use it to bound locally bad vertices and to decompose the host in Theorem~\ref{thm:core-bound}. Lemma~\ref{lem:dense-core} extracts an induced subgraph of large minimum degree and polylogarithmic robust diameter from any sufficiently dense graph, and will be applied to auxiliary bipartite graphs both in Theorem~\ref{thm:core-bound} and in Section~\ref{sec:hybrid}.
 
 \begin{lemma}[Weighted robust-diameter decomposition]\label{lem:weighted-decomp}
 Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and set $D' := \lceil 2000\ell\lambda \rceil$. Let $K$ be a graph with $1 \le |K| \le n$, let $N' \subseteq V(K)$ be nonempty, and let $f \ge 1$ be an integer. Then there exists $Z \subseteq V(K)$ such that $K - Z$ is nonempty, every connected component of $K - Z$ satisfies $\mathrm{Robust}(D', f)$, and writing $M := c(K - Z) \ge 1$,
@@ -46,9 +48,11 @@ Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and
 
 \begin{proof}
 \setcounter{claim}{0}\stepcounter{claimblock}
-Since $n \ge 5$, we have $\ell > 1.6094$ and $\lambda > 0.4758$, so $\ell\lambda > 0.7657$, $D' \ge 1532$, and $r := \lfloor D'/2 \rfloor \ge (D' - 1)/2 \ge 900\ell\lambda$. Put $\theta := 5\lambda / r$; then $\theta r = 5\lambda$, $\theta \le 1/(180\ell)$, and $3\theta\ell \le 1/60 < 1$.
+Since $n \ge 5$, we have $\ell > 1.6094$ and $\lambda > 0.4758$, so $\ell\lambda > 0.7657$ and $D' \ge 1532$. Set $r := \lfloor D'/2 \rfloor$; then $r \ge (D' - 1)/2 \ge 900\ell\lambda$. Put $\theta := 5\lambda / r$. Then $\theta r = 5\lambda$, $\theta \le 1/(180\ell)$, and $3\theta\ell \le 1/60 < 1$.
 
-Assign vertex weights $w(v) := n + 1$ for $v \in N'$ and $w(v) := 1$ for $v \in V(K) \setminus N'$, writing $w(U) := \sum_{v \in U} w(v)$ and $w(F) := w(V(F))$. For every $U \subseteq V(K)$, $n|U \cap N'| \le w(U) = n|U \cap N'| + |U| \le n(|U \cap N'| + 1)$; in particular, $w(K) \le n(|N'| + 1) \le 2n^2 < n^3$. Initialize $Z := \varnothing$ and track $\Phi_w(G') := \sum_{C \in \mathcal{C}(G')} w(C)\ln w(C)$, where $\mathcal{C}(G')$ denotes the set of connected components of $G'$. While some component $J \in \mathcal{C}(K - Z)$ fails $\mathrm{Robust}(D', f)$, refine $Z$ via the following claim.
+Assign vertex weights $w(v) := n + 1$ for $v \in N'$ and $w(v) := 1$ for $v \in V(K) \setminus N'$. For any vertex set $U$ or subgraph $H$, write $w(U) := \sum_{v \in U} w(v)$ and $w(H) := w(V(H))$. Every $U \subseteq V(K)$ satisfies $n|U \cap N'| \le w(U) = n|U \cap N'| + |U| \le n(|U \cap N'| + 1)$. In particular, $w(K) \le n(|N'| + 1) \le 2n^2 < n^3$.
+
+Initialize $Z := \varnothing$, and for any graph $G'$ define $\Phi_w(G') := \sum_{C \in \mathcal{C}(G')} w(C)\ln w(C)$, where $\mathcal{C}(G')$ is the set of connected components of $G'$. While some component $J \in \mathcal{C}(K - Z)$ fails $\mathrm{Robust}(D', f)$, we refine $Z$ using the following claim.
 
 \begin{claim}\label{cl:weighted-step}
 If a component $J$ of $K - Z$ fails $\mathrm{Robust}(D', f)$, then there exist $F \subseteq V(J)$ with $|F| \le f$ and $\partial \subseteq V(J) \setminus F$ such that:
@@ -59,32 +63,34 @@ If a component $J$ of $K - Z$ fails $\mathrm{Robust}(D', f)$, then there exist $
 \end{claim}
 
 \begin{claimproof}{cl:weighted-step}
-Let $F \subseteq V(J)$ ($|F| \le f$) and distinct $x, y \in V(J) \setminus F$ witness the failure of $\mathrm{Robust}(D', f)$.
+Let $F \subseteq V(J)$ with $|F| \le f$ and distinct vertices $x, y \in V(J) \setminus F$ witness the failure of $\mathrm{Robust}(D', f)$.
 
-\smallskip\noindent\emph{Case A ($J - F$ is disconnected).}
-Set $\partial := \varnothing$. Then $F \neq \varnothing$, $c(J - F) \ge 2$, and every component $C$ of $J - F$ has $1 \le w(C) \le w(J)$, so $\sum_{C \in \mathcal{C}(J - F)} w(C)\ln w(C) \le w(J)\ln w(J)$. Thus $\Delta\Phi_w \ge 0$ and $w(\partial) = 0 \le 2\theta\,\Delta\Phi_w$.
+\smallskip\noindent\emph{Case A: $J - F$ is disconnected.}
+Set $\partial := \varnothing$. Then $F \neq \varnothing$ and $c(J - F) \ge 2$, which gives~(i). Every component $C$ of $J - F$ satisfies $1 \le w(C) \le w(J)$, so $\sum_{C \in \mathcal{C}(J - F)} w(C)\ln w(C) \le w(J)\ln w(J)$. Hence $\Delta\Phi_w \ge 0$ and $w(\partial) = 0 \le 2\theta\,\Delta\Phi_w$, establishing~(ii).
 
-\smallskip\noindent\emph{Case B ($J - F$ is connected and $\dist_{J - F}(x, y) > D'$).}
-Because $2r \le D' < \dist_{J - F}(x, y)$, the closed balls $B_r^{J - F}(x)$ and $B_r^{J - F}(y)$ are disjoint, so some $z_0 \in \{x, y\}$ satisfies $w(B_r^{J - F}(z_0)) \le w(J)/2$; let $z_1$ be the other vertex. For $0 \le j \le r$, put $B_j := B_j^{J - F}(z_0)$, $w_j := w(B_j)$, and $\psi_j := \ln(w(J) / w_j)$. Since $1 \le w_0 \le \dots \le w_r \le w(J)/2$ and $w(J) < n^3$, we have $\ln 2 \le \psi_r \le \dots \le \psi_0 < 3\ell$. Connectivity of $J - F$ ensures $z_1 \notin B_r$ and $B_{j+1} \setminus B_j \neq \varnothing$ for all $0 \le j < r$.
+\smallskip\noindent\emph{Case B: $J - F$ is connected and $\dist_{J - F}(x, y) > D'$.}
+Because $2r \le D' < \dist_{J - F}(x, y)$, the closed balls $B_r^{J - F}(x)$ and $B_r^{J - F}(y)$ are disjoint. Hence some $z_0 \in \{x, y\}$ satisfies $w(B_r^{J - F}(z_0)) \le w(J)/2$; let $z_1$ be the other vertex. For $0 \le j \le r$, put $B_j := B_j^{J - F}(z_0)$, $w_j := w(B_j)$, and $\psi_j := \ln(w(J) / w_j)$. Since $1 \le w_0 \le \dots \le w_r \le w(J)/2$ and $w(J) < n^3$, we have $\ln 2 \le \psi_r \le \dots \le \psi_0 < 3\ell$. Moreover, since $J - F$ is connected and $z_1 \notin B_r$, every shell $B_{j+1} \setminus B_j$ ($0 \le j < r$) is nonempty.
 
-If $\psi_j - \psi_{j+1} > \theta \psi_j$ held for all $0 \le j < r$, then $\ln 2 \le \psi_r < (1 - \theta)^r \psi_0 < 3\ell e^{-5\lambda} = 3/\ell^4 < \ln 2$ (as $\ell^4 \ge (\ln 5)^4 > 6.7 > 3 / \ln 2$), a contradiction. Choose $j \in \{0, \dots, r - 1\}$ with $\psi_j - \psi_{j+1} \le \theta \psi_j$ and set $\partial := B_{j+1} \setminus B_j \neq \varnothing$. Then $\ln(w_{j+1}/w_j) = \psi_j - \psi_{j+1} < 3\theta\ell < 1$, and $e^\zeta - 1 \le 2\zeta$ on $[0, 1]$ gives $w(\partial) = w_j(e^{\psi_j - \psi_{j+1}} - 1) \le 2\theta w_j \ln(w(J)/w_j)$. In $J - (F \cup \partial)$, $B_j$ is a connected component and $z_1 \notin B_{j+1}$ survives in another component, giving~(i). Letting $\mathcal{C}'$ be the remaining components and $b := \sum_{C \in \mathcal{C}'} w(C) \in [1, w(J) - w_j]$, monotonicity of $\zeta\ln\zeta$ on $[1, \infty)$ yields
+We claim that $\psi_j - \psi_{j+1} \le \theta \psi_j$ for some $0 \le j < r$. Suppose to the contrary that $\psi_j - \psi_{j+1} > \theta \psi_j$ for every $0 \le j < r$. Then $\ln 2 \le \psi_r < (1 - \theta)^r \psi_0 < 3\ell e^{-5\lambda} = 3/\ell^4$. However, $n \ge 5$ implies $\ell^4 \ge (\ln 5)^4 > 6.7 > 3 / \ln 2$, a contradiction. Fix $j \in \{0, \dots, r - 1\}$ with $\psi_j - \psi_{j+1} \le \theta \psi_j$, and set $\partial := B_{j+1} \setminus B_j \neq \varnothing$. Then $\ln(w_{j+1}/w_j) = \psi_j - \psi_{j+1} < 3\theta\ell < 1$. Using $e^\zeta - 1 \le 2\zeta$ for $\zeta \in [0, 1]$, we obtain $w(\partial) = w_j(e^{\psi_j - \psi_{j+1}} - 1) \le 2\theta w_j \ln(w(J)/w_j)$.
+
+In $J - (F \cup \partial)$, the set $B_j$ forms a connected component while $z_1 \notin B_{j+1}$ survives in another component, giving~(i). Let $\mathcal{C}'$ be the set of remaining components of $J - (F \cup \partial)$, and put $b := \sum_{C \in \mathcal{C}'} w(C)$. Then $1 \le b \le w(J) - w_j$. Since $\zeta \mapsto \zeta\ln\zeta$ is increasing on $[1, \infty)$, it follows that
 \begin{align*}
   \Delta\Phi_w
   &\;\ge\; w(J)\ln w(J) - w_j\ln w_j - b\ln b
    \;\ge\; w(J)\ln w(J) - w_j\ln w_j - \bigl(w(J) - w_j\bigr)\ln\bigl(w(J) - w_j\bigr) \\
   &\;=\; w_j\ln\!\left(\frac{w(J)}{w_j}\right) + \bigl(w(J) - w_j\bigr)\ln\!\left(\frac{w(J)}{w(J) - w_j}\right)
-  \;\ge\; w_j\ln\!\left(\frac{w(J)}{w_j}\right),
+  \;\ge\; w_j\ln\!\left(\frac{w(J)}{w_j}\right).
 \end{align*}
-whence $w(\partial) \le 2\theta\,\Delta\Phi_w$, proving~(ii).
+Therefore $w(\partial) \le 2\theta\,\Delta\Phi_w$, which proves~(ii).
 \end{claimproof}
 
-Repeatedly adding $F \cup \partial$ to $Z$ keeps $K - Z$ nonempty and increases $c(K - Z)$ by at least $1$ per step, so the loop stops in at most $M - c(K) \le M - 1$ steps ($M := c(K - Z) \ge 1$). Since $w(F) \le (n + 1)f \le 2nf$, $\Phi_w(K) \le w(K)\ln w(K) \le 3\ell n(|N'| + 1)$, and $\Phi_w \ge 0$, summing Claim~\ref{cl:weighted-step}(ii) gives
+Repeatedly adding $F \cup \partial$ to $Z$ keeps $K - Z$ nonempty and increases $c(K - Z)$ by at least $1$ at each step. Writing $M := c(K - Z) \ge 1$ at termination, the procedure stops after at most $M - c(K) \le M - 1$ steps. At each step we have $w(F) \le (n + 1)f \le 2nf$. Moreover, $\Phi_w(K) \le w(K)\ln w(K) \le 3\ell n(|N'| + 1)$ and $\Phi_w \ge 0$. Summing Claim~\ref{cl:weighted-step}(ii) over all steps gives
 \[
   n|Z \cap N'| \;\le\; w(Z)
   \;\le\; 2nf(M - 1) + 6\theta\ell n(|N'| + 1)
   \;\le\; 2nf(M - 1) + \frac{1}{30}\,n(|N'| + 1).
 \]
-Dividing by $n$ and using $|N'| \ge 1$ (so $(|N'| + 1)/30 \le |N'|/15$) completes the proof.
+Dividing by $n$ yields $|Z \cap N'| \le 2f(M - 1) + (|N'| + 1)/30$. Since $|N'| \ge 1$, we have $(|N'| + 1)/30 \le |N'|/15$, completing the proof.
 \end{proof}
 
 \begin{lemma}[Dense robust-diameter core]\label{lem:dense-core}
@@ -92,44 +98,48 @@ Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and
 \end{lemma}
 
 \begin{proof}
-Since $n \ge 5$, we have $\ell > 1.6094$ and $\lambda > 0.4758$, so $\ell\lambda > 0.7657$, $D_{\mathrm{aux}} \ge 77$, and $r := \lfloor D_{\mathrm{aux}}/2 \rfloor \ge (D_{\mathrm{aux}} - 1)/2 \ge 40\ell\lambda$. Put $\theta := 2\lambda / r$; then $\theta r = 2\lambda$ and $\theta \le 1/(20\ell)$.
+Since $n \ge 5$, we have $\ell > 1.6094$ and $\lambda > 0.4758$, so $\ell\lambda > 0.7657$ and $D_{\mathrm{aux}} \ge 77$. Set $r := \lfloor D_{\mathrm{aux}}/2 \rfloor$; then $r \ge (D_{\mathrm{aux}} - 1)/2 \ge 40\ell\lambda$. Put $\theta := 2\lambda / r$, so that $\theta r = 2\lambda$ and $\theta \le 1/(20\ell)$.
 
-Define $\varphi(u) := u + 8\theta u\ln u$ on $[1, \infty)$; since $\varphi'(u) = 1 + 8\theta(\ln u + 1) \ge 1$, $\varphi$ is strictly increasing with $\varphi(u_2) - \varphi(u_1) \ge u_2 - u_1$ for $u_2 \ge u_1 \ge 1$. For any induced subgraph $H \subseteq G$ with $|H| > 2f$, put $u(H) := |H| - f > f \ge 1$ and $g(H) := \varphi(u(H))$. Since $u(H) < n$, we have $8\theta\ln u(H) < 8\theta\ell \le 2/5$, so $u(H) \le g(H) < 1.4\,u(H) < 2|H|$. Let $\mathcal{S} := \{H \subseteq G \text{ induced} : |H| > 2f \text{ and } e(H) > 10 f\, g(H)\}$. Because $20 f|G| < e(G) < |G|^2/2$, we have $|G| > 40 f > 2f$ and $e(G) > 20 f|G| > 10 f\, g(G)$, so $G \in \mathcal{S}$. Choose $J \in \mathcal{S}$ minimizing $v := |J|$, and put $u := u(J) = v - f$.
+Define $\varphi(u) := u + 8\theta u\ln u$ for $u \ge 1$. Since $\varphi'(u) = 1 + 8\theta(\ln u + 1) \ge 1$, the function $\varphi$ is increasing and satisfies $\varphi(u_2) - \varphi(u_1) \ge u_2 - u_1$ whenever $u_2 \ge u_1 \ge 1$. For any induced subgraph $H \subseteq G$ with $|H| > 2f$, put $u(H) := |H| - f > f \ge 1$ and $g(H) := \varphi(u(H))$. Because $u(H) < n$, we have $8\theta\ln u(H) < 8\theta\ell \le 2/5$, and hence $u(H) \le g(H) < 1.4\,u(H) < 2|H|$.
 
-From $v^2/2 > e(J) > 10 f\, g(J) \ge 10 f(v - f)$ we get $v^2 - 20fv + 20f^2 > 0$; since $v > 2f > (10 - \sqrt{80})f$, we must have $v > (10 + \sqrt{80})f > 18.9f > 18f$. Hence $u = v - f > \frac{17}{18}v$, i.e., $v/u < 18/17$. Suppose for contradiction that $J$ fails $\mathrm{Robust}(D_{\mathrm{aux}}, f)$, witnessed by $F \subseteq V(J)$ ($|F| \le f$) and distinct $x, y \in V(J) \setminus F$.
+Let $\mathcal{S}$ be the family of induced subgraphs $H \subseteq G$ with $|H| > 2f$ and $e(H) > 10 f\, g(H)$. Since $20 f|G| < e(G) < |G|^2/2$, we have $|G| > 40 f > 2f$ and $e(G) > 20 f|G| > 10 f\, g(G)$, so $G \in \mathcal{S}$. Choose $J \in \mathcal{S}$ minimizing $v := |J|$, and put $u := u(J) = v - f$.
 
-\smallskip\noindent\emph{Case A ($J - F$ is disconnected).}
-Partition $V(J) \setminus F = A \sqcup B$ with no edges between $A$ and $B$ and $1 \le |A| \le |B|$, and put $H_1 := J[A \cup F]$ and $H_2 := J[B \cup F]$. Both have strictly fewer than $v$ vertices, $e(H_1) + e(H_2) \ge e(J)$, and $|H_2| = |B| + |F| \ge v/2 > 9f > 2f$.
+From $v^2/2 > e(J) > 10 f\, g(J) \ge 10 f(v - f)$ we obtain $v^2 - 20fv + 20f^2 > 0$. Since $v > 2f > (10 - \sqrt{80})f$, it follows that $v > (10 + \sqrt{80})f > 18.9f > 18f$. Hence $u = v - f > \frac{17}{18}v$, so $v/u < 18/17$. Suppose to the contrary that $J$ fails $\mathrm{Robust}(D_{\mathrm{aux}}, f)$, witnessed by $F \subseteq V(J)$ with $|F| \le f$ and distinct vertices $x, y \in V(J) \setminus F$.
+
+\smallskip\noindent\emph{Case A: $J - F$ is disconnected.}
+Partition $V(J) \setminus F = A \sqcup B$ with no edges between $A$ and $B$ and $1 \le |A| \le |B|$. Set $H_1 := J[A \cup F]$ and $H_2 := J[B \cup F]$. Both subgraphs have fewer than $v$ vertices, $e(H_1) + e(H_2) \ge e(J)$, and $|H_2| = |B| + |F| \ge v/2 > 9f > 2f$.
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
-  \item If $|H_1| \le 2f$, then $e(J) - e(H_2) \le |A|(|H_1| - 1) < 2f|A|$ while $g(J) - g(H_2) \ge u(J) - u(H_2) = |A|$, giving $e(H_2) > 10f g(J) - 2f|A| > 10f g(H_2)$ and $H_2 \in \mathcal{S}$, contradicting minimality.
-  \item If $|H_1| > 2f$, then $u_1 := u(H_1) > f \ge 1$ and $u_2 := u(H_2) > f \ge 1$ satisfy $u_1 + u_2 = v + |F| - 2f \le u$, so $g(H_1) + g(H_2) \le \varphi(u_1 + u_2) \le g(J)$ and $e(H_1) + e(H_2) \ge e(J) > 10f(g(H_1) + g(H_2))$, forcing $H_1 \in \mathcal{S}$ or $H_2 \in \mathcal{S}$.
+  \item If $|H_1| \le 2f$, then $e(J) - e(H_2) \le |A|(|H_1| - 1) < 2f|A|$, whereas $g(J) - g(H_2) \ge u(J) - u(H_2) = |A|$. Thus $e(H_2) > 10f g(J) - 2f|A| > 10f g(H_2)$, so $H_2 \in \mathcal{S}$, contradicting minimality.
+  \item If $|H_1| > 2f$, then $u_1 := u(H_1) > f \ge 1$ and $u_2 := u(H_2) > f \ge 1$ satisfy $u_1 + u_2 = v + |F| - 2f \le u$. Therefore $g(H_1) + g(H_2) \le \varphi(u_1 + u_2) \le g(J)$, and hence $e(H_1) + e(H_2) \ge e(J) > 10f(g(H_1) + g(H_2))$. Thus $H_1 \in \mathcal{S}$ or $H_2 \in \mathcal{S}$, contradicting minimality.
 \end{itemize}
 
-\smallskip\noindent\emph{Case B ($J - F$ is connected and $\dist_{J - F}(x, y) > D_{\mathrm{aux}}$).}
-Since $2r \le D_{\mathrm{aux}} < \dist_{J - F}(x, y)$, the closed balls $B_r^{J - F}(x)$ and $B_r^{J - F}(y)$ are disjoint; pick $z_0 \in \{x, y\}$ with $|B_r^{J - F}(z_0)| \le v/2$ and let $z_1$ be the other vertex. Put $B_j := B_j^{J - F}(z_0)$, $n_j := |B_j|$, and $\psi_j := \ln(v / n_j)$ ($0 \le j \le r$); then $\ln 2 \le \psi_r \le \dots \le \psi_0 \le \ell$. Since $(1 - \theta)^r \psi_0 \le e^{-2\lambda}\ell = 1/\ell < \ln 2$ (for $n \ge 5$), some $j \in \{0, \dots, r - 1\}$ satisfies $\psi_j - \psi_{j+1} \le \theta\psi_j \le 1/20 < 1$. Setting $a := n_j \ge 1$ and $\partial := B_{j+1} \setminus B_j \neq \varnothing$, we get $|\partial| = a(e^{\psi_j - \psi_{j+1}} - 1) \le 2\theta a\ln(v/a)$. Put $H_1 := J[B_j \cup \partial \cup F]$ and $H_2 := J[V(J) \setminus B_j]$. Then $|H_1|, |H_2| < v$ (as $z_1 \notin V(H_1)$ and $z_0 \notin V(H_2)$), $e(H_1) + e(H_2) \ge e(J)$, and $|H_2| = v - a \ge v/2 > 9f > 2f$.
+\smallskip\noindent\emph{Case B: $J - F$ is connected and $\dist_{J - F}(x, y) > D_{\mathrm{aux}}$.}
+Since $2r \le D_{\mathrm{aux}} < \dist_{J - F}(x, y)$, the closed balls $B_r^{J - F}(x)$ and $B_r^{J - F}(y)$ are disjoint. Pick $z_0 \in \{x, y\}$ with $|B_r^{J - F}(z_0)| \le v/2$, and let $z_1$ be the other vertex. For $0 \le j \le r$, put $B_j := B_j^{J - F}(z_0)$, $n_j := |B_j|$, and $\psi_j := \ln(v / n_j)$. Then $\ln 2 \le \psi_r \le \dots \le \psi_0 \le \ell$.
+
+Since $n \ge 5$, we have $(1 - \theta)^r \psi_0 \le e^{-2\lambda}\ell = 1/\ell < \ln 2$. Hence some $j \in \{0, \dots, r - 1\}$ satisfies $\psi_j - \psi_{j+1} \le \theta\psi_j \le 1/20 < 1$. Setting $a := n_j \ge 1$ and $\partial := B_{j+1} \setminus B_j \neq \varnothing$, we obtain $|\partial| = a(e^{\psi_j - \psi_{j+1}} - 1) \le 2\theta a\ln(v/a)$. Put $H_1 := J[B_j \cup \partial \cup F]$ and $H_2 := J[V(J) \setminus B_j]$. Since $z_1 \notin V(H_1)$ and $z_0 \notin V(H_2)$, both subgraphs have fewer than $v$ vertices. Moreover, $e(H_1) + e(H_2) \ge e(J)$ and $|H_2| = v - a \ge v/2 > 9f > 2f$.
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
-  \item If $|H_1| \le 2f$, then $e(J) - e(H_2) \le a(|H_1| - 1) < 2fa$ while $g(J) - g(H_2) \ge a$, giving $H_2 \in \mathcal{S}$, contradiction.
-  \item If $|H_1| > 2f$, then $u_1 := u(H_1) = a + |\partial| + |F| - f \le a + |\partial|$ and $u_2 := u(H_2) = u - a$ are both at least $2$. Since $a + |\partial| = |B_{j+1}| \le n$, the mean value theorem gives $(a + |\partial|)\ln(a + |\partial|) - a\ln a \le |\partial|(\ell + 1)$, so $g(H_1) - \varphi(a) \le \varphi(a + |\partial|) - \varphi(a) \le |\partial|(1 + 8\theta(\ell + 1))$. Meanwhile,
+  \item If $|H_1| \le 2f$, then $e(J) - e(H_2) \le a(|H_1| - 1) < 2fa$, whereas $g(J) - g(H_2) \ge a$. Thus $e(H_2) > 10f g(H_2)$ and $H_2 \in \mathcal{S}$, a contradiction.
+  \item If $|H_1| > 2f$, then $u_1 := u(H_1) = a + |\partial| + |F| - f \le a + |\partial|$ and $u_2 := u(H_2) = u - a$ are both at least $2$. Since $a + |\partial| = |B_{j+1}| \le n$, the mean value theorem gives $(a + |\partial|)\ln(a + |\partial|) - a\ln a \le |\partial|(\ell + 1)$. Hence $g(H_1) - \varphi(a) \le \varphi(a + |\partial|) - \varphi(a) \le |\partial|(1 + 8\theta(\ell + 1))$. Meanwhile,
   \[
     \varphi(a) + \varphi(u - a) - \varphi(u)
     \;=\; -8\theta\left(a\ln\!\left(\frac{u}{a}\right) + (u - a)\ln\!\left(\frac{u}{u - a}\right)\right)
     \;\le\; -8\theta a\ln\!\left(\frac{u}{a}\right).
   \]
-  Because $v/u < 18/17$ and $v/a \ge 2$, we have $\ln(v/u) < \ln(18/17) < 0.058 < 0.1\ln 2 \le 0.1\ln(v/a)$, so $\ln(u/a) \ge 0.9\ln(v/a)$. Also $\theta(\ell + 1) \le \frac{1}{20} + \frac{1}{20\ell} < \frac{1}{10}$, whence $1 + 8\theta(\ell + 1) < 1.8$. Combining gives
+  Because $v/u < 18/17$ and $v/a \ge 2$, we have $\ln(v/u) < \ln(18/17) < 0.058 < 0.1\ln 2 \le 0.1\ln(v/a)$, so $\ln(u/a) \ge 0.9\ln(v/a)$. Also $\theta(\ell + 1) \le \frac{1}{20} + \frac{1}{20\ell} < \frac{1}{10}$, which gives $1 + 8\theta(\ell + 1) < 1.8$. Combining these inequalities yields
   \[
     g(H_1) + g(H_2) - g(J)
     \;\le\; |\partial|\bigl(1 + 8\theta(\ell + 1)\bigr) - 7.2\theta a\ln\!\left(\frac{v}{a}\right)
-    \;<\; (3.6 - 7.2)\theta a\ln\!\left(\frac{v}{a}\right) \;<\; 0,
+    \;<\; (3.6 - 7.2)\theta a\ln\!\left(\frac{v}{a}\right) \;<\; 0.
   \]
-  so $e(H_1) + e(H_2) \ge e(J) > 10f(g(H_1) + g(H_2))$, forcing $H_1 \in \mathcal{S}$ or $H_2 \in \mathcal{S}$, contradiction.
+  Therefore $e(H_1) + e(H_2) \ge e(J) > 10f(g(H_1) + g(H_2))$, forcing $H_1 \in \mathcal{S}$ or $H_2 \in \mathcal{S}$, a contradiction.
 \end{itemize}
 
-Thus $J$ satisfies $\mathrm{Robust}(D_{\mathrm{aux}}, f)$. Finally, if some $z \in V(J)$ had $\deg_J(z) \le f$, deleting $F := N_J(z)$ would isolate $z$ from the remaining $v - 1 - |F| > 17f - 1 \ge 1$ vertices, contradicting $\mathrm{Robust}(D_{\mathrm{aux}}, f)$. Hence $\delta(J) > f$.
+Thus $J$ satisfies $\mathrm{Robust}(D_{\mathrm{aux}}, f)$. Finally, suppose some $z \in V(J)$ had $\deg_J(z) \le f$. Deleting $F := N_J(z)$ would isolate $z$ from the remaining $v - 1 - |F| > 17f - 1 \ge 1$ vertices, contradicting $\mathrm{Robust}(D_{\mathrm{aux}}, f)$. Hence $\delta(J) > f$.
 \end{proof}
 
 \subsection{External-root local reflection-switch absorbers}
 
-We next prove an external-root reflection-switch lemma with the quadratic deletion and support bound $s_0(D_0) := 2 D_0^2 + 4 D_0 + 2$. Its algebraic core (Claim~\ref{cl:local-switch-alg}) also drives the hybrid switches of Section~\ref{sec:hybrid}.
+We next show that an external vertex with two neighbors in a robust nonbipartite subgraph admits a simple absorber of quadratic support size $s_0(D_0) := 2 D_0^2 + 4 D_0 + 2$. The proof builds a short odd cycle through the root, routes disjoint reflection chords across it, and trades the two alternating matchings of the resulting even cycle. The algebraic core of this swap (Claim~\ref{cl:local-switch-alg}) will also be reused for the hybrid switches of Section~\ref{sec:hybrid}.
 
 \begin{lemma}[External-root local reflection-switch absorber]\label{lem:local-switch}
 Let $D_0 \ge 1$ be an integer and put $s_0(D_0) := 2 D_0^2 + 4 D_0 + 2$. Let $H'$ be a graph, let $J' \subseteq H'$ be a subgraph satisfying $\mathrm{Robust}(D_0, s_0(D_0))$, and let $w \in V(H') \setminus V(J')$. Suppose $w$ has two distinct neighbors $x, y \in N_{H'}(w) \cap V(J')$ such that $J' - \{x, y\}$ is nonbipartite. Then $H'[V(J') \cup \{w\}]$ contains a simple absorber $(P^-, P^+)$ for $w$ with support $A \subseteq V(J')$ satisfying $2 \le |A| \le s_0(D_0)$.
@@ -144,9 +154,11 @@ There exists a simple odd cycle $w, v_0, v_1, \dots, v_{2k-1}, w$ in $H'[V(J') \
 \end{claim}
 
 \begin{claimproof}{cl:local-odd-cycle}
-Since $|\{x, y\}| = 2 < s_0(D_0)$, $J'' := J' - \{x, y\}$ is connected of diameter at most $D_0$. Fix a BFS tree $T_{\mathrm{bfs}}$ of $J''$ of depth at most $D_0$. Since $J''$ is nonbipartite, some edge $z_1 z_2 \in E(J'')$ joins two vertices at equal depth $d \le D_0$; together with the tree paths to their lowest common ancestor (at depth $d' < d$), this gives a simple odd cycle $C$ in $J''$ of length $2(d - d') + 1 \in [3, 2D_0 + 1]$.
+Since $|\{x, y\}| = 2 < s_0(D_0)$, the graph $J'' := J' - \{x, y\}$ is connected and has diameter at most $D_0$. Fix a BFS tree $T_{\mathrm{bfs}}$ of $J''$ of depth at most $D_0$. Since $J''$ is nonbipartite, some edge $z_1 z_2 \in E(J'')$ joins two vertices at the same depth $d \le D_0$. Combining $z_1 z_2$ with the tree paths from $z_1$ and $z_2$ to their lowest common ancestor at depth $d' < d$ produces a simple odd cycle $C$ in $J''$. Its length is $2(d - d') + 1$, which lies in $[3, 2D_0 + 1]$.
 
-Fix distinct $c_a, c_b \in V(C)$. Delete $F_1 := (V(C) \setminus \{c_a\}) \cup \{y\} \subseteq V(J')$ ($|F_1| = |C| \le 2D_0 + 1 < s_0(D_0)$) and join $x$ to $c_a$ in $J' - F_1$ by a simple path $P_a$ of length $1 \le |E(P_a)| \le D_0$. Next delete $F_2 := (V(C) \setminus \{c_b\}) \cup V(P_a) \subseteq V(J')$; since $c_a \in (V(C) \setminus \{c_b\}) \cap V(P_a)$, $|F_2| \le (|C| - 1) + (|P_a| - 1) \le 3D_0 < s_0(D_0)$, so $\mathrm{Robust}(D_0, s_0(D_0))$ joins $y$ to $c_b$ in $J' - F_2$ by a simple path $P_b$ of length $1 \le |E(P_b)| \le D_0$. The two $c_a$--$c_b$ arcs of $C$ have opposite parity and positive lengths at most $|C| - 1 \le 2D_0$. Choosing the arc $\Gamma_C$ so that $2 + |E(P_a)| + |E(\Gamma_C)| + |E(P_b)|$ is odd gives a simple odd cycle through $w$ of length $2k + 1$ with $5 \le 2k + 1 \le 4D_0 + 1$ (as $4D_0 + 2$ is even), so $2 \le k \le 2D_0$.
+Fix distinct vertices $c_a, c_b \in V(C)$. Set $F_1 := (V(C) \setminus \{c_a\}) \cup \{y\} \subseteq V(J')$. Then $|F_1| = |C| \le 2D_0 + 1 < s_0(D_0)$, so $\mathrm{Robust}(D_0, s_0(D_0))$ gives a simple $x$--$c_a$ path $P_a$ in $J' - F_1$ of length $1 \le |E(P_a)| \le D_0$. Next set $F_2 := (V(C) \setminus \{c_b\}) \cup V(P_a) \subseteq V(J')$. Since $c_a \in (V(C) \setminus \{c_b\}) \cap V(P_a)$, we have $|F_2| \le (|C| - 1) + (|P_a| - 1) \le 3D_0 < s_0(D_0)$. Hence $J' - F_2$ contains a simple $y$--$c_b$ path $P_b$ of length $1 \le |E(P_b)| \le D_0$.
+
+The two $c_a$--$c_b$ arcs of $C$ have opposite parity and positive lengths at most $|C| - 1 \le 2D_0$. Choose the arc $\Gamma_C$ so that $2 + |E(P_a)| + |E(\Gamma_C)| + |E(P_b)|$ is odd. Concatenating $w x$, $P_a$, $\Gamma_C$, $P_b$, and $y w$ gives a simple odd cycle through $w$ of length $2k + 1$. Its length is at least $5$ and at most $4D_0 + 2$; because it is odd, it is at most $4D_0 + 1$. Therefore $2 \le k \le 2D_0$.
 \end{claimproof}
 
 \begin{claim}\label{cl:local-chords}
@@ -154,24 +166,33 @@ There exist pairwise vertex-disjoint simple paths $Q_1, \dots, Q_{k-1}$ in $J'$,
 \end{claim}
 
 \begin{claimproof}{cl:local-chords}
-Route $Q_1, \dots, Q_{k-1}$ sequentially. For $i \in [k - 1]$, set $F^{(i)} := (\{v_0, \dots, v_{2k-1}\} \setminus \{v_i, v_{2k-i}\}) \cup \bigcup_{j=1}^{i-1} V(Q_j) \subseteq V(J')$. Because the pairs $\{v_j, v_{2k-j}\}$ ($1 \le j \le k - 1$) are pairwise disjoint and each earlier $Q_j$ avoided $F^{(j)} \supseteq \{v_i, v_{2k-i}\}$, both $v_i$ and $v_{2k-i}$ lie in $V(J') \setminus F^{(i)}$. Since each $Q_j$ adds at most $D_0 - 1$ vertices beyond $\{v_0, \dots, v_{2k-1}\}$, $i - 1 \le k - 2$ and $k \le 2D_0$ yield
+We construct $Q_1, \dots, Q_{k-1}$ sequentially. For $i \in [k - 1]$, set $F^{(i)} := (\{v_0, \dots, v_{2k-1}\} \setminus \{v_i, v_{2k-i}\}) \cup \bigcup_{j=1}^{i-1} V(Q_j) \subseteq V(J')$. The pairs $\{v_j, v_{2k-j}\}$ for $1 \le j \le k - 1$ are pairwise disjoint, and each earlier path $Q_j$ avoids $F^{(j)} \supseteq \{v_i, v_{2k-i}\}$. Thus both $v_i$ and $v_{2k-i}$ lie in $V(J') \setminus F^{(i)}$. Since each $Q_j$ adds at most $D_0 - 1$ vertices beyond $\{v_0, \dots, v_{2k-1}\}$, the bounds $i - 1 \le k - 2$ and $k \le 2D_0$ give
 \[
   |F^{(i)}| \;\le\; (2k - 2) + (k - 2)(D_0 - 1)
   \;\le\; (4D_0 - 2) + (2D_0 - 2)(D_0 - 1)
-  \;=\; 2D_0^2 \;<\; s_0(D_0),
+  \;=\; 2D_0^2 \;<\; s_0(D_0).
 \]
-so $\mathrm{Robust}(D_0, s_0(D_0))$ produces a simple $v_i$--$v_{2k-i}$ path $Q_i$ in $J' - F^{(i)}$ of length at most $D_0$.
+By $\mathrm{Robust}(D_0, s_0(D_0))$, the graph $J' - F^{(i)}$ contains a simple $v_i$--$v_{2k-i}$ path $Q_i$ of length at most $D_0$.
 \end{claimproof}
 
 \begin{claim}\label{cl:local-switch-alg}
-For every integer $k \ge 2$, let $E_{\mathrm{ref}} := \{\{i, -i\} : 1 \le i \le k - 1\}$ and let $\mathcal{M}_0 := \{\{2m, 2m + 1\} : 0 \le m \le k - 1\}$ and $\mathcal{M}_1 := \{\{2m - 1, 2m\} : 0 \le m \le k - 1\}$ be the two alternating perfect matchings of the $2k$-cycle on $\mathbb{Z}/(2k)$. Then $(\mathbb{Z}/(2k),\, E_{\mathrm{ref}} \cup \mathcal{M}_0)$ and $(\mathbb{Z}/(2k),\, E_{\mathrm{ref}} \cup \mathcal{M}_1)$ are Hamiltonian paths $\widetilde{P}$ and $\widetilde{P}'$ on $\mathbb{Z}/(2k)$ sharing the same distinct endpoints $0$ and $k$.
+Let $k \ge 2$ be an integer, and define $E_{\mathrm{ref}} := \{\{i, -i\} : 1 \le i \le k - 1\}$ on $\mathbb{Z}/(2k)$. Let $\mathcal{M}_0 := \{\{2m, 2m + 1\} : 0 \le m \le k - 1\}$ and $\mathcal{M}_1 := \{\{2m - 1, 2m\} : 0 \le m \le k - 1\}$ be the two alternating perfect matchings of the $2k$-cycle on $\mathbb{Z}/(2k)$. Then $(\mathbb{Z}/(2k),\, E_{\mathrm{ref}} \cup \mathcal{M}_0)$ and $(\mathbb{Z}/(2k),\, E_{\mathrm{ref}} \cup \mathcal{M}_1)$ are Hamiltonian paths $\widetilde{P}$ and $\widetilde{P}'$ on $\mathbb{Z}/(2k)$ sharing the same distinct endpoints $0$ and $k$.
 \end{claim}
 
 \begin{claimproof}{cl:local-switch-alg}
-No chord $\{i, -i\} \in E_{\mathrm{ref}}$ lies in $\mathcal{M}_0 \cup \mathcal{M}_1$, because $2i \pmod{2k}$ is even and hence never $\pm 1 \pmod{2k}$. Define an ordering $\widetilde{P}$ of $\mathbb{Z}/(2k)$ starting at $0$, visiting for $i = 1, \dots, k - 1$ the pair $(i, -i)$ in order $i, -i$ when $i$ is odd and $-i, i$ when $i$ is even, and ending at $k$. Since the pairs $\{i, -i\}$ partition $(\mathbb{Z}/(2k)) \setminus \{0, k\}$, $\widetilde{P}$ visits each element once. Every consecutive step lies in $E_{\mathrm{ref}} \cup \mathcal{M}_0$: the first step is $\{0, 1\} \in \mathcal{M}_0$; each internal pair step is $\{i, -i\} \in E_{\mathrm{ref}}$; for $1 \le i \le k - 2$, odd $i$ steps from $-i \equiv 2k - i$ to $2k - i - 1$ (even, so $\{2k - i - 1, 2k - i\} \in \mathcal{M}_0$) and even $i$ steps from $i$ to $i + 1$ ($\{i, i + 1\} \in \mathcal{M}_0$); and the last step enters $k$ from $k + 1$ when $k$ is even or from $k - 1$ when $k$ is odd, both in $\mathcal{M}_0$. Since $|E_{\mathrm{ref}} \cup \mathcal{M}_0| = 2k - 1$, $\widetilde{P}$ has edge set $E_{\mathrm{ref}} \cup \mathcal{M}_0$ and endpoints $0, k$. The reflection $\sigma(z) := -z \pmod{2k}$ fixes $0, k$ and every chord in $E_{\mathrm{ref}}$ while mapping $\mathcal{M}_0$ onto $\mathcal{M}_1$, so $\widetilde{P}' := \sigma(\widetilde{P})$ is a Hamiltonian path with edge set $E_{\mathrm{ref}} \cup \mathcal{M}_1$ and endpoints $0, k$ (see Figure~\ref{fig:reflection-switch}(a) for $2k = 6$).
+No chord $\{i, -i\} \in E_{\mathrm{ref}}$ lies in $\mathcal{M}_0 \cup \mathcal{M}_1$, because $2i \pmod{2k}$ is even and therefore never $\pm 1 \pmod{2k}$. Define an ordering $\widetilde{P}$ of $\mathbb{Z}/(2k)$ as follows. Start at $0$, end at $k$, and for $i = 1, \dots, k - 1$ visit the pair $\{i, -i\}$ in the order $i, -i$ when $i$ is odd and in the order $-i, i$ when $i$ is even. Since the pairs $\{i, -i\}$ partition $(\mathbb{Z}/(2k)) \setminus \{0, k\}$, the ordering $\widetilde{P}$ visits every element once.
+
+We check that every consecutive step of $\widetilde{P}$ lies in $E_{\mathrm{ref}} \cup \mathcal{M}_0$. The first step is $\{0, 1\} \in \mathcal{M}_0$, and each step within a pair $\{i, -i\}$ lies in $E_{\mathrm{ref}}$. For $1 \le i \le k - 2$, if $i$ is odd, then $\widetilde{P}$ steps from $-i \equiv 2k - i$ to $2k - i - 1$; since $2k - i - 1$ is even, this edge belongs to $\mathcal{M}_0$. If $i$ is even, then $\widetilde{P}$ steps from $i$ to $i + 1$, which also lies in $\mathcal{M}_0$. The last step enters $k$ from $k + 1$ when $k$ is even and from $k - 1$ when $k$ is odd, and both edges belong to $\mathcal{M}_0$.
+
+Since $|E_{\mathrm{ref}} \cup \mathcal{M}_0| = 2k - 1$, it follows that $\widetilde{P}$ has edge set $E_{\mathrm{ref}} \cup \mathcal{M}_0$ and endpoints $0$ and $k$. Consider the reflection $\sigma(z) := -z \pmod{2k}$. It fixes $0$, $k$, and every chord in $E_{\mathrm{ref}}$, while mapping $\mathcal{M}_0$ onto $\mathcal{M}_1$. Hence $\widetilde{P}' := \sigma(\widetilde{P})$ is a Hamiltonian path with edge set $E_{\mathrm{ref}} \cup \mathcal{M}_1$ and endpoints $0$ and $k$; see Figure~\ref{fig:reflection-switch}(a) for $2k = 6$.
 \end{claimproof}
 
-Identify $v_i$ with $i \in \mathbb{Z}/(2k)$ and set $A := \{v_0, \dots, v_{2k-1}\} \cup \bigcup_{i=1}^{k-1} V(Q_i) \subseteq V(J')$. Lifting $\widetilde{P}$ and $\widetilde{P}'$ from Claim~\ref{cl:local-switch-alg} by expanding each $\{i, -i\}$ along $Q_i$, realizing $\mathcal{M}_0$ and $\mathcal{M}_1 \setminus \{\{0, 2k - 1\}\}$ by cycle edges, and realizing $\{0, 2k - 1\} \in \mathcal{M}_1$ by $v_0 w v_{2k-1} = x w y$ produces simple paths $P^-$ and $P^+$ in $H'[V(J') \cup \{w\}]$ with endpoints $v_0, v_k$ satisfying $V(P^-) = A$ and $V(P^+) = A \cup \{w\}$. Finally, $2 \le 2k \le |A| \le 2k + (k - 1)(D_0 - 1) \le 4D_0 + (2D_0 - 1)(D_0 - 1) = 2D_0^2 + D_0 + 1 < s_0(D_0)$.
+Identify $v_i$ with $i \in \mathbb{Z}/(2k)$ and set $A := \{v_0, \dots, v_{2k-1}\} \cup \bigcup_{i=1}^{k-1} V(Q_i) \subseteq V(J')$. We lift $\widetilde{P}$ and $\widetilde{P}'$ from Claim~\ref{cl:local-switch-alg} to paths $P^-$ and $P^+$ in $H'[V(J') \cup \{w\}]$. Expand each chord $\{i, -i\} \in E_{\mathrm{ref}}$ along $Q_i$. Realize every edge of $\mathcal{M}_0$ and every edge of $\mathcal{M}_1 \setminus \{\{0, 2k - 1\}\}$ by the corresponding cycle edge, and realize $\{0, 2k - 1\} \in \mathcal{M}_1$ by the path $v_0 w v_{2k-1} = x w y$. Because the paths $Q_1, \dots, Q_{k-1}$ are pairwise disjoint and internally disjoint from $\{v_0, \dots, v_{2k-1}\}$, this gives simple paths $P^-$ and $P^+$ with endpoints $v_0$ and $v_k$ satisfying $V(P^-) = A$ and $V(P^+) = A \cup \{w\}$. Finally,
+\[
+  2 \;\le\; 2k \;\le\; |A| \;\le\; 2k + (k - 1)(D_0 - 1)
+  \;\le\; 4D_0 + (2D_0 - 1)(D_0 - 1) \;=\; 2D_0^2 + D_0 + 1 \;<\; s_0(D_0),
+\]
+which completes the proof.
 \end{proof}
 
 \begin{figure}[ht]
@@ -276,6 +297,8 @@ Identify $v_i$ with $i \in \mathbb{Z}/(2k)$ and set $A := \{v_0, \dots, v_{2k-1}
 
 \subsection{The lifted-union core bound}
 
+We now combine Lemmas~\ref{lem:weighted-decomp}, \ref{lem:dense-core}, and~\ref{lem:local-switch} to prove our main core-extraction theorem. Given an independent set $I$ sending many edges into a host $U$, Theorem~\ref{thm:core-bound} finds a nonempty subset $I^* \subseteq I$ whose vertices each admit a fault-tolerant simple absorber of polylogarithmic support inside $H[U \cup I^*]$.
+
 For $n \ge 5$, write $\ell := \ln n$, $\lambda := \ln\ell$, and fix the polylogarithmic scales
 \begin{align*}
   D' &\;:=\; \lceil 2000\ell\lambda \rceil, &
@@ -284,7 +307,7 @@ For $n \ge 5$, write $\ell := \ln n$, $\lambda := \ln\ell$, and fix the polyloga
   D_{\mathrm{lift}} &\;:=\; (\lfloor D_{\mathrm{aux}}/2 \rfloor + 1)(D' + 2), &
   s_{**} &\;:=\; D_{\mathrm{aux}}^2 (D')^2.
 \end{align*}
-Since $n \ge 5$ implies $D_{\mathrm{aux}} \ge 77$ and $D' \ge 1532$, we have $\lfloor D_{\mathrm{aux}}/2 \rfloor + 1 \le \frac{79}{154} D_{\mathrm{aux}}$ and $D' + 2 \le \frac{1534}{1532} D'$, so $D_{\mathrm{lift}} \le 0.52\, D_{\mathrm{aux}} D'$ and $D_{\mathrm{lift}} > 500$. Therefore
+Since $n \ge 5$ implies $D_{\mathrm{aux}} \ge 77$ and $D' \ge 1532$, we have $\lfloor D_{\mathrm{aux}}/2 \rfloor + 1 \le \frac{79}{154} D_{\mathrm{aux}}$ and $D' + 2 \le \frac{1534}{1532} D'$. Thus $D_{\mathrm{lift}} \le 0.52\, D_{\mathrm{aux}} D'$ and $D_{\mathrm{lift}} > 500$. Therefore
 \begin{equation}\label{eq:lift-scale-check}
   s_0(D_{\mathrm{lift}}) \;=\; 2 D_{\mathrm{lift}}^2 + 4 D_{\mathrm{lift}} + 2
   \;\le\; 2.01\, D_{\mathrm{lift}}^2 \;<\; 0.55\, s_{**} \;<\; s_{**},
@@ -292,18 +315,22 @@ Since $n \ge 5$ implies $D_{\mathrm{aux}} \ge 77$ and $D' \ge 1532$, we have $\l
 and similarly $s_*' < 3(D')^2 < s_{**}$.
 
 \begin{theorem}[Independent bad-set core bound]\label{thm:core-bound}
-Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and define $D'$, $D_{\mathrm{aux}}$, $D_{\mathrm{lift}}$, and $s_{**}$ as above. Let $H$ be a graph with $|H| \le n$, let $I \subseteq V(H)$ be an independent set, let $U \subseteq V(H) \setminus I$, let $f_0 \ge 1$ be an integer, and put $F := f_0 + s_{**} + 1$ and $N' := N_H(I) \cap U$. Suppose that
+Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and define $D'$, $D_{\mathrm{aux}}$, $D_{\mathrm{lift}}$, and $s_{**}$ as above. Let $H$ be a graph with $|H| \le n$, let $I \subseteq V(H)$ be an independent set, and let $U \subseteq V(H) \setminus I$. Let $f_0 \ge 1$ be an integer, and put $F := f_0 + s_{**} + 1$ and $N' := N_H(I) \cap U$. Suppose that
 \[
   |N'| \;>\; 50(f_0 + 1) F\bigl(|I| + \alpha(H)\bigr) + 4 F\,\alpha(H).
 \]
-Then there exists a nonempty subset $I^* \subseteq I$ such that for every $w \in I^*$ and every subset $F_w \subseteq V(H) \setminus \{w\}$ with $|F_w| \le f_0$, the graph $H[U \cup I^*] - F_w$ contains a simple absorber for $w$ on a support $A \subseteq (U \cup I^*) \setminus (F_w \cup \{w\})$ satisfying $2 \le |A| \le s_{**}$.
+Then there exists a nonempty subset $I^* \subseteq I$ with the following property. For every $w \in I^*$ and every subset $F_w \subseteq V(H) \setminus \{w\}$ with $|F_w| \le f_0$, the graph $H[U \cup I^*] - F_w$ contains a simple absorber for $w$ on a support $A \subseteq (U \cup I^*) \setminus (F_w \cup \{w\})$ satisfying $2 \le |A| \le s_{**}$.
 \end{theorem}
 
 \begin{proof}
 \setcounter{claim}{0}\stepcounter{claimblock}
-Put $K := H[U]$ (nonempty since $|N'| > 0$). Apply Lemma~\ref{lem:weighted-decomp} to $K$ with marked set $N'$ and parameter $F$, obtaining $Z \subseteq U$ such that $K - Z$ has $M := c(K - Z) \ge 1$ components $J_1, \dots, J_M$, each satisfying $\mathrm{Robust}(D', F)$, and $|Z \cap N'| \le 2 F(M - 1) + \frac{1}{15}|N'| \le 2 F M + \frac{1}{15}|N'|$. Selecting one vertex per component gives $M \le \alpha(K) \le \alpha(H)$.
+Put $K := H[U]$, which is nonempty since $|N'| > 0$. Apply Lemma~\ref{lem:weighted-decomp} to $K$ with marked set $N'$ and parameter $F$. This yields a set $Z \subseteq U$ such that $K - Z$ has $M := c(K - Z) \ge 1$ components $J_1, \dots, J_M$, each satisfying $\mathrm{Robust}(D', F)$. Moreover, $|Z \cap N'| \le 2 F(M - 1) + \frac{1}{15}|N'| \le 2 F M + \frac{1}{15}|N'|$. Picking one vertex per component gives $M \le \alpha(K) \le \alpha(H)$.
 
-Call $J_q$ \emph{near-bipartite} if there exists $U_q \subseteq V(J_q)$ with $|U_q| \le f_0 + 3$ such that $J_q - U_q$ is bipartite; let $\mathcal{J}_{\mathrm{bip}}$ and $\mathcal{J}_{\mathrm{nb}}$ be the near-bipartite and remaining components, respectively. Since $\bigsqcup_{J_q \in \mathcal{J}_{\mathrm{bip}}} (J_q - U_q)$ is bipartite, it contains an independent set of size at least $\frac{1}{2}\sum_{J_q \in \mathcal{J}_{\mathrm{bip}}} |J_q - U_q|$, so $\sum_{J_q \in \mathcal{J}_{\mathrm{bip}}} |J_q| \le (f_0 + 3)|\mathcal{J}_{\mathrm{bip}}| + 2\alpha(K) \le (f_0 + 5)\alpha(H)$. Setting $N_{\mathrm{nb}} := N' \cap \bigcup_{J_q \in \mathcal{J}_{\mathrm{nb}}} V(J_q)$ and using $f_0 + 5 < F$, we get
+Call $J_q$ \emph{near-bipartite} if $J_q - U_q$ is bipartite for some $U_q \subseteq V(J_q)$ with $|U_q| \le f_0 + 3$. Let $\mathcal{J}_{\mathrm{bip}}$ be the set of near-bipartite components and let $\mathcal{J}_{\mathrm{nb}}$ be the remaining ones. Since $\bigsqcup_{J_q \in \mathcal{J}_{\mathrm{bip}}} (J_q - U_q)$ is bipartite, it contains an independent set of size at least $\frac{1}{2}\sum_{J_q \in \mathcal{J}_{\mathrm{bip}}} |J_q - U_q|$. Hence
+\[
+  \sum_{J_q \in \mathcal{J}_{\mathrm{bip}}} |J_q| \;\le\; (f_0 + 3)|\mathcal{J}_{\mathrm{bip}}| + 2\alpha(K) \;\le\; (f_0 + 5)\alpha(H).
+\]
+Set $N_{\mathrm{nb}} := N' \cap \bigcup_{J_q \in \mathcal{J}_{\mathrm{nb}}} V(J_q)$. Since $f_0 + 5 < F$, we obtain
 \[
   |N_{\mathrm{nb}}|
   \;\ge\; |N'| - |Z \cap N'| - \sum_{J_q \in \mathcal{J}_{\mathrm{bip}}} |J_q|
@@ -312,16 +339,18 @@ Call $J_q$ \emph{near-bipartite} if there exists $U_q \subseteq V(J_q)$ with $|U
 \]
 
 \smallskip\noindent\emph{Case 1: some $w_0 \in I$ has at least $f_0 + 2$ neighbors in a single component $J_q \in \mathcal{J}_{\mathrm{nb}}$.}
-Set $I^* := \{w_0\}$. For any $F_{w_0} \subseteq V(H) \setminus \{w_0\}$ with $|F_{w_0}| \le f_0$, put $J_q' := J_q - (F_{w_0} \cap V(J_q))$. Since $F - f_0 = s_{**} + 1 > s_*'$, $J_q'$ satisfies $\mathrm{Robust}(D', s_*')$; $w_0 \notin V(J_q')$ retains two distinct neighbors $x, y \in V(J_q')$; and $|(F_{w_0} \cap V(J_q)) \cup \{x, y\}| \le f_0 + 2 < f_0 + 3$, so $J_q' - \{x, y\}$ is nonbipartite. Lemma~\ref{lem:local-switch} with $D_0 := D'$ gives a simple absorber for $w_0$ in $H[V(J_q') \cup \{w_0\}] \subseteq H[U \cup I^*] - F_{w_0}$ on a support $A \subseteq V(J_q')$ with $2 \le |A| \le s_*' < s_{**}$.
+Set $I^* := \{w_0\}$. Fix any $F_{w_0} \subseteq V(H) \setminus \{w_0\}$ with $|F_{w_0}| \le f_0$, and put $J_q' := J_q - (F_{w_0} \cap V(J_q))$. Since $F - f_0 = s_{**} + 1 > s_*'$, the graph $J_q'$ satisfies $\mathrm{Robust}(D', s_*')$. Moreover, $w_0 \notin V(J_q')$ retains two distinct neighbors $x, y \in V(J_q')$. Because $|(F_{w_0} \cap V(J_q)) \cup \{x, y\}| \le f_0 + 2 < f_0 + 3$, the graph $J_q' - \{x, y\}$ is nonbipartite. Applying Lemma~\ref{lem:local-switch} with $D_0 := D'$ gives a simple absorber for $w_0$ in $H[V(J_q') \cup \{w_0\}] \subseteq H[U \cup I^*] - F_{w_0}$. Its support $A \subseteq V(J_q')$ satisfies $2 \le |A| \le s_*' < s_{**}$.
 
 \smallskip\noindent\emph{Case 2: every $w \in I$ has at most $f_0 + 1$ neighbors in every $J_q \in \mathcal{J}_{\mathrm{nb}}$.}
-For each $v \in N_{\mathrm{nb}}$, fix one neighbor $w(v) \in I$. Form the simple bipartite graph $G_{\mathrm{aux}}$ on $I \sqcup \mathcal{J}_{\mathrm{nb}}$ by adding edge $e = w J_q$ whenever $\{v \in V(J_q) \cap N_{\mathrm{nb}} : w(v) = w\} \neq \varnothing$, and pick one representative \emph{portal} $v_e \in V(J_q) \cap N_{\mathrm{nb}}$ with $w(v_e) = w$. Because each $v$ chooses one $w(v)$ and the components $J_q$ are disjoint, the portals $\{v_e : e \in E(G_{\mathrm{aux}})\}$ are pairwise distinct vertices of $U$. Also $|\mathcal{J}_{\mathrm{nb}}| \le |U| \le |H| - |I|$, so $|G_{\mathrm{aux}}| \le |H| \le n$. By the Case~2 assumption, at most $f_0 + 1$ vertices of $N_{\mathrm{nb}}$ map to any edge of $G_{\mathrm{aux}}$, so using $|N'| > 50(f_0 + 1) F(|I| + \alpha(H)) + 4 F\,\alpha(H)$, $\frac{14}{15}\cdot 4 > 3$, $\frac{14}{15}\cdot 50 > 20$, and $|\mathcal{J}_{\mathrm{nb}}| \le \alpha(H)$,
+For each $v \in N_{\mathrm{nb}}$, fix one neighbor $w(v) \in I$. Form the simple bipartite graph $G_{\mathrm{aux}}$ on $I \sqcup \mathcal{J}_{\mathrm{nb}}$ by adding edge $e = w J_q$ whenever $V(J_q) \cap N_{\mathrm{nb}}$ contains a vertex $v$ with $w(v) = w$. For each edge $e = w J_q \in E(G_{\mathrm{aux}})$, choose one representative \emph{portal} $v_e \in V(J_q) \cap N_{\mathrm{nb}}$ with $w(v_e) = w$. Because each $v$ picks one $w(v)$ and the components $J_q$ are disjoint, the portals $\{v_e : e \in E(G_{\mathrm{aux}})\}$ are pairwise distinct vertices of $U$. Also $|\mathcal{J}_{\mathrm{nb}}| \le |U| \le |H| - |I|$, so $|G_{\mathrm{aux}}| \le |H| \le n$.
+
+By the Case~2 assumption, at most $f_0 + 1$ vertices of $N_{\mathrm{nb}}$ map to any single edge of $G_{\mathrm{aux}}$. Recall that $|N'| > 50(f_0 + 1) F(|I| + \alpha(H)) + 4 F\,\alpha(H)$ and $|\mathcal{J}_{\mathrm{nb}}| \le \alpha(H)$. Using $\frac{14}{15}\cdot 4 > 3$ and $\frac{14}{15}\cdot 50 > 20$, we obtain
 \[
   e(G_{\mathrm{aux}}) \;\ge\; \frac{|N_{\mathrm{nb}}|}{f_0 + 1}
   \;>\; \frac{\frac{14}{15}|N'| - 3 F\,\alpha(H)}{f_0 + 1}
   \;>\; 20 F\bigl(|I| + \alpha(H)\bigr) \;\ge\; 20 F |G_{\mathrm{aux}}|.
 \]
-Apply Lemma~\ref{lem:dense-core} to $G_{\mathrm{aux}}$ with $f := F$ to obtain an induced subgraph $J_{\mathrm{aux}} \subseteq G_{\mathrm{aux}}$ with $|J_{\mathrm{aux}}| > 18 F$, $\delta(J_{\mathrm{aux}}) > F$, and $\mathrm{Robust}(D_{\mathrm{aux}}, F)$. Put $I^* := I \cap V(J_{\mathrm{aux}})$ and $\mathcal{J}^* := \mathcal{J}_{\mathrm{nb}} \cap V(J_{\mathrm{aux}})$ (both nonempty since $J_{\mathrm{aux}}$ is bipartite with $\delta(J_{\mathrm{aux}}) \ge 1$), and define the lifted union
+Apply Lemma~\ref{lem:dense-core} to $G_{\mathrm{aux}}$ with $f := F$. This produces an induced subgraph $J_{\mathrm{aux}} \subseteq G_{\mathrm{aux}}$ with $|J_{\mathrm{aux}}| > 18 F$, $\delta(J_{\mathrm{aux}}) > F$, and $\mathrm{Robust}(D_{\mathrm{aux}}, F)$. Put $I^* := I \cap V(J_{\mathrm{aux}})$ and $\mathcal{J}^* := \mathcal{J}_{\mathrm{nb}} \cap V(J_{\mathrm{aux}})$. Both sets are nonempty because $J_{\mathrm{aux}}$ is bipartite with $\delta(J_{\mathrm{aux}}) \ge 1$. Define the lifted union
 \[
   L \;:=\; H\Bigl[I^* \cup \bigcup_{J_q \in \mathcal{J}^*} V(J_q)\Bigr] \;\subseteq\; H[U \cup I^*].
 \]
@@ -331,46 +360,58 @@ The graph $L$ satisfies $\mathrm{Robust}(D_{\mathrm{lift}}, F)$.
 \end{claim}
 
 \begin{claimproof}{cl:lifted-union}
-Fix $S \subseteq V(L)$ with $|S| \le F$ and distinct $a, b \in V(L) \setminus S$. Form $R_S \subseteq I^*$ by taking $S \cap I^*$ together with, for every $z \in S \cap \bigcup_{J_q \in \mathcal{J}^*} V(J_q)$ equal to a portal $v_e$ of some $e = u J_q \in E(J_{\mathrm{aux}})$, the root endpoint $u \in I^*$. Because $I^* \cap U = \varnothing$ and the portals are pairwise distinct, $|R_S| \le |S| \le F$; moreover $R_S \cap \mathcal{J}^* = \varnothing$, so every $J_q \in \mathcal{J}^*$ survives in $J_{\mathrm{aux}} - R_S$, and every edge $e = u J_q \in E(J_{\mathrm{aux}} - R_S)$ has $u \notin S$ and $v_e \notin S$.
+Fix $S \subseteq V(L)$ with $|S| \le F$ and distinct $a, b \in V(L) \setminus S$. Define $R_S \subseteq I^*$ to consist of $S \cap I^*$ together with the root endpoint $u \in I^*$ of every edge $e = u J_q \in E(J_{\mathrm{aux}})$ whose portal $v_e$ lies in $S$. Since $I^* \cap U = \varnothing$ and the portals are pairwise distinct, we have $|R_S| \le |S| \le F$. Moreover, $R_S \cap \mathcal{J}^* = \varnothing$, so every $J_q \in \mathcal{J}^*$ survives in $J_{\mathrm{aux}} - R_S$, and every edge $e = u J_q \in E(J_{\mathrm{aux}} - R_S)$ has $u \notin S$ and $v_e \notin S$.
 
-For each $x \in \{a, b\}$, associate a bag $J_{q(x)} \in \mathcal{J}^*$ and a vertex $x' \in V(J_{q(x)}) \setminus S$ at distance at most $1$ from $x$ in $L - S$: if $x \in V(J_q) \setminus S$, take $q(x) := q$ and $x' := x$; if $x \in I^* \setminus S$, then since $\deg_{J_{\mathrm{aux}}}(x) > F \ge |S|$ and the incident portals of $x$ are pairwise distinct, some edge $e_x = x J_{q(x)} \in E(J_{\mathrm{aux}})$ has $x' := v_{e_x} \notin S$.
+We next assign to each $x \in \{a, b\}$ a bag $J_{q(x)} \in \mathcal{J}^*$ and a vertex $x' \in V(J_{q(x)}) \setminus S$ at distance at most $1$ from $x$ in $L - S$. If $x \in V(J_q) \setminus S$, set $q(x) := q$ and $x' := x$. If $x \in I^* \setminus S$, then $\deg_{J_{\mathrm{aux}}}(x) > F \ge |S|$ and the portals incident to $x$ are pairwise distinct, so some edge $e_x = x J_{q(x)} \in E(J_{\mathrm{aux}})$ has $x' := v_{e_x} \notin S$.
 
-If $q(a) = q(b)$, then $\mathrm{Robust}(D', F)$ on $J_{q(a)}$ gives an $a'$--$b'$ path in $J_{q(a)} - S$ of length at most $D'$, hence an $a$--$b$ walk in $L - S$ of length at most $D' + 2 \le D_{\mathrm{lift}}$. Otherwise $q(a) \neq q(b)$. Since $J_{\mathrm{aux}}$ is bipartite and satisfies $\mathrm{Robust}(D_{\mathrm{aux}}, F)$ with $|R_S| \le F$, there is a simple path $P_{\mathrm{aux}} = (J_{q_0}, u_1, J_{q_1}, \dots, u_r, J_{q_r})$ in $J_{\mathrm{aux}} - R_S$ from $J_{q(a)}$ to $J_{q(b)}$ of even length $2r \le D_{\mathrm{aux}}$, so $1 \le r \le \lfloor D_{\mathrm{aux}}/2 \rfloor$. Every $u_i$ and every portal along $P_{\mathrm{aux}}$ avoids $S$. Connecting the entry and exit vertices inside each $J_{q_i} - S$ ($0 \le i \le r$) via $\mathrm{Robust}(D', F)$ (length at most $D'$ each) and adjoining $a a'$ (if $a \neq a'$) and $b' b$ (if $b \neq b'$) yields an $a$--$b$ walk in $L - S$ of length at most
+If $q(a) = q(b)$, then $\mathrm{Robust}(D', F)$ on $J_{q(a)}$ gives an $a'$--$b'$ path in $J_{q(a)} - S$ of length at most $D'$. Adjoining $a a'$ if $a \neq a'$ and $b' b$ if $b \neq b'$ yields an $a$--$b$ walk in $L - S$ of length at most $D' + 2 \le D_{\mathrm{lift}}$, which shortens to a simple $a$--$b$ path.
+
+Otherwise $q(a) \neq q(b)$. Since $J_{\mathrm{aux}}$ is bipartite and satisfies $\mathrm{Robust}(D_{\mathrm{aux}}, F)$ with $|R_S| \le F$, the graph $J_{\mathrm{aux}} - R_S$ contains a simple path $P_{\mathrm{aux}} = (J_{q_0}, u_1, J_{q_1}, \dots, u_r, J_{q_r})$ from $J_{q(a)}$ to $J_{q(b)}$ of even length $2r \le D_{\mathrm{aux}}$. Thus $1 \le r \le \lfloor D_{\mathrm{aux}}/2 \rfloor$, and every root $u_i$ and every portal along $P_{\mathrm{aux}}$ avoids $S$. Inside each bag $J_{q_i} - S$ ($0 \le i \le r$), connect its entry and exit vertices via $\mathrm{Robust}(D', F)$ using a path of length at most $D'$. Adjoining $a a'$ if $a \neq a'$ and $b' b$ if $b \neq b'$ gives an $a$--$b$ walk in $L - S$ of length at most
 \[
   2 + (r + 1) D' + 2r \;=\; (r + 1)(D' + 2)
-  \;\le\; (\lfloor D_{\mathrm{aux}}/2 \rfloor + 1)(D' + 2) \;=\; D_{\mathrm{lift}},
+  \;\le\; (\lfloor D_{\mathrm{aux}}/2 \rfloor + 1)(D' + 2) \;=\; D_{\mathrm{lift}}.
 \]
-which shortens to a simple $a$--$b$ path in $L - S$ of length at most $D_{\mathrm{lift}}$.
+Shortening this walk yields a simple $a$--$b$ path in $L - S$ of length at most $D_{\mathrm{lift}}$.
 \end{claimproof}
 
-Finally, fix any $w \in I^*$ and $F_w \subseteq V(H) \setminus \{w\}$ with $|F_w| \le f_0$, and set $L' := L - ((F_w \cap V(L)) \cup \{w\})$. By Claim~\ref{cl:lifted-union}, $F = f_0 + s_{**} + 1$, and~\eqref{eq:lift-scale-check}, $L'$ satisfies $\mathrm{Robust}(D_{\mathrm{lift}}, s_{**})$ and hence $\mathrm{Robust}(D_{\mathrm{lift}}, s_0(D_{\mathrm{lift}}))$. Since $\deg_{J_{\mathrm{aux}}}(w) > F \ge f_0 + 2$ and the portals of $w$ in $L$ are pairwise distinct, $w$ retains two distinct neighbors $x, y \in V(L')$. Picking any $J_q \in \mathcal{J}^* \subseteq \mathcal{J}_{\mathrm{nb}}$, we have $w \notin V(J_q)$ and $|(F_w \cap V(J_q)) \cup (\{x, y\} \cap V(J_q))| \le f_0 + 2 < f_0 + 3$, so $J_q - (F_w \cup \{x, y\}) \subseteq L' - \{x, y\}$ is nonbipartite. Lemma~\ref{lem:local-switch} with $D_0 := D_{\mathrm{lift}}$ on $J' := L'$ and external root $w$ yields a simple absorber for $w$ in $H[V(L') \cup \{w\}] \subseteq H[U \cup I^*] - F_w$ on $A \subseteq V(L')$ with $2 \le |A| \le s_0(D_{\mathrm{lift}}) \le s_{**}$.
+Finally, fix $w \in I^*$ and $F_w \subseteq V(H) \setminus \{w\}$ with $|F_w| \le f_0$, and set $L' := L - ((F_w \cap V(L)) \cup \{w\})$. By Claim~\ref{cl:lifted-union}, the choice $F = f_0 + s_{**} + 1$, and~\eqref{eq:lift-scale-check}, the graph $L'$ satisfies $\mathrm{Robust}(D_{\mathrm{lift}}, s_{**})$ and hence $\mathrm{Robust}(D_{\mathrm{lift}}, s_0(D_{\mathrm{lift}}))$. Since $\deg_{J_{\mathrm{aux}}}(w) > F \ge f_0 + 2$ and the portals of $w$ in $L$ are pairwise distinct, $w$ retains two distinct neighbors $x, y \in V(L')$.
+
+Pick any bag $J_q \in \mathcal{J}^* \subseteq \mathcal{J}_{\mathrm{nb}}$. Then $w \notin V(J_q)$ and $|(F_w \cap V(J_q)) \cup (\{x, y\} \cap V(J_q))| \le f_0 + 2 < f_0 + 3$, so $J_q - (F_w \cup \{x, y\})$ is a nonbipartite subgraph of $L' - \{x, y\}$. Applying Lemma~\ref{lem:local-switch} with $D_0 := D_{\mathrm{lift}}$ to $J' := L'$ and external root $w$ gives a simple absorber for $w$ in $H[V(L') \cup \{w\}] \subseteq H[U \cup I^*] - F_w$. Its support $A \subseteq V(L')$ satisfies $2 \le |A| \le s_0(D_{\mathrm{lift}}) \le s_{**}$, completing the proof.
 \end{proof}
 
 
 \section{Static bad-vertex bound, bootstrap cascade, and comb sharpness}\label{sec:cascade}
 
-We next derive a static bad-vertex independence bound and a two-phase greedy load-balancing cascade shrinking the exceptional set to $O((n/t^2)\operatorname{polylog}(n))$, and then prove that this $n/t^2$ barrier is sharp up to polylogarithmic factors via a comb path-of-cliques construction.
+We now apply the decomposition and lifted-core tools of Section~\ref{sec:core} to bound the set of vertices lacking small simple absorbers. First, Lemma~\ref{lem:static-bad} bounds any set of locally bad vertices in terms of its independence number, and Lemma~\ref{lem:bootstrap-cascade} uses a two-phase greedy cascade to shrink the exceptional set to $O((n/t^2)\operatorname{polylog}(n))$. We then show in Proposition~\ref{prop:comb-sharp} that this $n/t^2$ barrier is sharp up to polylogarithmic factors via a comb path-of-cliques construction.
 
 \begin{lemma}[Static bad-vertex bound]\label{lem:static-bad}
-Let $n \ge 5$ be an integer, and let $D' := \lceil 2000\ell\lambda \rceil$ and $s_*' := s_0(D') = 2(D')^2 + 4D' + 2$ (where $\ell := \ln n$, $\lambda := \ln\ell$). Let $G^*$ be a graph with $|G^*| \le n$, let $f_0 \ge s_*'$ be an integer, and suppose $S \subseteq V(G^*)$ has the property that for every $w \in S$, there exists $F_w \subseteq V(G^*) \setminus \{w\}$ with $|F_w| \le f_0$ such that $G^*[S] - (F_w \cap S)$ contains no simple absorber for $w$ of support size at most $s_*'$. Then $|S| \le 6 f_0\,\alpha(G^*[S])$.
+Let $n \ge 5$ be an integer, write $\ell := \ln n$ and $\lambda := \ln\ell$, and set $D' := \lceil 2000\ell\lambda \rceil$ and $s_*' := s_0(D') = 2(D')^2 + 4D' + 2$. Let $G^*$ be a graph with $|G^*| \le n$, let $f_0 \ge s_*'$ be an integer, and let $S \subseteq V(G^*)$. Suppose that for every $w \in S$, there exists $F_w \subseteq V(G^*) \setminus \{w\}$ with $|F_w| \le f_0$ such that $G^*[S] - (F_w \cap S)$ contains no simple absorber for $w$ of support size at most $s_*'$. Then $|S| \le 6 f_0\,\alpha(G^*[S])$.
 \end{lemma}
 
 \begin{proof}
-If $S = \varnothing$, the bound is trivial. Assume $S \neq \varnothing$ and put $H_S := G^*[S]$. Apply Lemma~\ref{lem:weighted-decomp} to $H_S$ with $N' := S$ and $f := f_0 + s_*' + 1$, obtaining $Z \subseteq S$ such that $H_S - Z$ has $M := c(H_S - Z) \ge 1$ components, each satisfying $\mathrm{Robust}(D', f)$, and $|Z| = |Z \cap S| \le 2 f M + \frac{1}{15}|S|$. Clearly $M \le \alpha(H_S)$. Call a component $J$ of $H_S - Z$ \emph{near-bipartite} if $J - U_J$ is bipartite for some $U_J \subseteq V(J)$ with $|U_J| \le f_0 + 3$, and let $\mathcal{J}_{\mathrm{bip}}$ be the set of near-bipartite components; as in the proof of Theorem~\ref{thm:core-bound}, $\sum_{J \in \mathcal{J}_{\mathrm{bip}}} |J| \le (f_0 + 5)\alpha(H_S)$.
+If $S = \varnothing$, then the bound is trivial. Assume $S \neq \varnothing$ and put $H_S := G^*[S]$. Apply Lemma~\ref{lem:weighted-decomp} to $H_S$ with $N' := S$ and $f := f_0 + s_*' + 1$. This gives a set $Z \subseteq S$ such that $H_S - Z$ has $M := c(H_S - Z) \ge 1$ components, each satisfying $\mathrm{Robust}(D', f)$, and $|Z| = |Z \cap S| \le 2 f M + \frac{1}{15}|S|$. Note that $M \le \alpha(H_S)$. Call a component $J$ of $H_S - Z$ \emph{near-bipartite} if $J - U_J$ is bipartite for some $U_J \subseteq V(J)$ with $|U_J| \le f_0 + 3$, and let $\mathcal{J}_{\mathrm{bip}}$ be the set of near-bipartite components. As in the proof of Theorem~\ref{thm:core-bound}, we have $\sum_{J \in \mathcal{J}_{\mathrm{bip}}} |J| \le (f_0 + 5)\alpha(H_S)$.
 
-We claim that every component of $H_S - Z$ lies in $\mathcal{J}_{\mathrm{bip}}$. Otherwise, pick a non-near-bipartite component $J$; then $|J| \ge f_0 + 6$ (else deleting at most $f_0 + 3$ vertices would leave at most $2$ vertices). Choose any $w \in V(J)$, let $F_w$ ($|F_w| \le f_0$) be its witnessing forbidden set, put $F' := F_w \cap V(J)$, and set $J' := J - (F' \cup \{w\})$. Then:
+We claim that every component of $H_S - Z$ lies in $\mathcal{J}_{\mathrm{bip}}$. Suppose to the contrary that some component $J$ of $H_S - Z$ is not near-bipartite. Then $|J| \ge f_0 + 6$; otherwise deleting at most $f_0 + 3$ vertices would leave at most $2$ vertices, which is bipartite. Choose any $w \in V(J)$, let $F_w \subseteq V(G^*) \setminus \{w\}$ with $|F_w| \le f_0$ be its witnessing forbidden set, and put $F' := F_w \cap V(J)$ and $J' := J - (F' \cup \{w\})$. We verify three properties:
 \begin{enumerate}[label=(\roman*)]
-  \item $|F' \cup \{w\}| \le f_0 + 1$ and $J$ satisfies $\mathrm{Robust}(D', f_0 + s_*' + 1)$, so $J'$ satisfies $\mathrm{Robust}(D', s_*')$;
-  \item $|N_J(w) \cap V(J')| \ge 2$: otherwise $F_{\mathrm{deg}} := F' \cup (N_J(w) \cap V(J')) \subseteq V(J) \setminus \{w\}$ would contain $N_J(w)$ with $|F_{\mathrm{deg}}| \le f_0 + 1 < f$, leaving $|V(J) \setminus F_{\mathrm{deg}}| \ge 5$ vertices with $w$ isolated in $J - F_{\mathrm{deg}}$, contradicting $\mathrm{Robust}(D', f)$;
-  \item for distinct $x, y \in N_J(w) \cap V(J')$, $|F' \cup \{w, x, y\}| \le f_0 + 3$, so $J' - \{x, y\}$ is nonbipartite.
+  \item Since $|F' \cup \{w\}| \le f_0 + 1$ and $J$ satisfies $\mathrm{Robust}(D', f_0 + s_*' + 1)$, the graph $J'$ satisfies $\mathrm{Robust}(D', s_*')$.
+  \item We have $|N_J(w) \cap V(J')| \ge 2$. Otherwise, setting $F_{\mathrm{deg}} := F' \cup (N_J(w) \cap V(J')) \subseteq V(J) \setminus \{w\}$, we would have $N_J(w) \subseteq F_{\mathrm{deg}}$ and $|F_{\mathrm{deg}}| \le f_0 + 1 < f$. Then $J - F_{\mathrm{deg}}$ would retain at least $5$ vertices with $w$ isolated, contradicting $\mathrm{Robust}(D', f)$.
+  \item For any two distinct neighbors $x, y \in N_J(w) \cap V(J')$, we have $|F' \cup \{w, x, y\}| \le f_0 + 3$, so $J' - \{x, y\}$ is nonbipartite.
 \end{enumerate}
-Lemma~\ref{lem:local-switch} with $D_0 := D'$ then gives a simple absorber for $w$ in $H_S[V(J') \cup \{w\}] \subseteq G^*[S] - (F_w \cap S)$ on $A \subseteq V(J')$ with $2 \le |A| \le s_*'$, contradicting the choice of $F_w$.
+Applying Lemma~\ref{lem:local-switch} with $D_0 := D'$ gives a simple absorber for $w$ in $H_S[V(J') \cup \{w\}] \subseteq G^*[S] - (F_w \cap S)$ on a support $A \subseteq V(J')$ with $2 \le |A| \le s_*'$. This contradicts the choice of $F_w$.
 
-Thus every vertex of $S$ lies in $Z$ or $\mathcal{J}_{\mathrm{bip}}$. Using $s_*' \le f_0$ and $f_0 \ge s_*' > 12$, we obtain $\frac{14}{15}|S| \le (2(f_0 + s_*' + 1) + f_0 + 5)\alpha(H_S) \le (5 f_0 + 7)\alpha(H_S)$, so $|S| \le \frac{75 f_0 + 105}{14}\,\alpha(H_S) \le 6 f_0\,\alpha(H_S)$.
+Thus every vertex of $S$ lies in $Z$ or in a component of $\mathcal{J}_{\mathrm{bip}}$. Since $s_*' \le f_0$ and $f_0 \ge s_*' > 12$, it follows that
+\[
+  \frac{14}{15}|S|
+  \;\le\; \bigl(2(f_0 + s_*' + 1) + f_0 + 5\bigr)\alpha(H_S)
+  \;\le\; (5 f_0 + 7)\alpha(H_S).
+\]
+Hence $|S| \le \frac{75 f_0 + 105}{14}\,\alpha(H_S) \le 6 f_0\,\alpha(H_S)$, completing the proof.
 \end{proof}
 
+Next, we combine Lemma~\ref{lem:static-bad} and Theorem~\ref{thm:core-bound} in a greedy load-balancing cascade. Phase~1 contracts the set of unabsorbed vertices to order $n/t^2$ up to polylogarithmic factors, and Phase~2 retires the remaining vertices so that every subset of the final exceptional set contains a large independent set.
+
 \begin{lemma}[Two-phase bootstrap cascade]\label{lem:bootstrap-cascade}
-Let $n \ge 5$ be an integer, and define $D'$, $D_{\mathrm{aux}}$, $s_*'$, and $s_{**}$ as in Section~\ref{sec:core}. Let $a_0 > 0$ and $t > 0$ be real numbers, let $H_1$ be an $(a_0 t)$-tough graph with $1 \le |H_1| \le n$, and let $r_1 \ge 1$, $r_2 \ge 0$, $L_{\max} \ge 1$, and $m \ge 1$ be integers. Put $g := m s_*'$, $f_0 := m s_{**}$, $F := f_0 + s_{**} + 1$, $\beta := m s_{**} / L_{\max}$, and
+Let $n \ge 5$ be an integer, and define $D'$, $D_{\mathrm{aux}}$, $s_*'$, and $s_{**}$ as in Section~\ref{sec:core}. Let $a_0 > 0$ and $t > 0$ be real numbers, and let $H_1$ be an $(a_0 t)$-tough graph with $1 \le |H_1| \le n$. Let $r_1 \ge 1$, $r_2 \ge 0$, $L_{\max} \ge 1$, and $m \ge 1$ be integers. Put $g := m s_*'$, $f_0 := m s_{**}$, $F := f_0 + s_{**} + 1$, $\beta := m s_{**} / L_{\max}$, and
 \[
   \Delta \;:=\; \frac{660\, g(f_0 + 1) F |H_1|}{(a_0 t)^2}, \qquad
   H_{\mathrm{bd}} \;:=\; (2\beta)^{r_1}|H_1| + \Delta \sum_{i=0}^{r_1 - 1} (2\beta)^i.
@@ -381,7 +422,7 @@ Suppose that:
   \item either $H_1$ is noncomplete, or $|H_1| \ge 2m + 1$;
   \item if $r_2 > 0$, then $\beta^{r_2}\min\{|H_1|, H_{\mathrm{bd}}\} < 1$.
 \end{enumerate}
-Then there exist a partition $V(H_1) = G_{\mathrm{all}} \sqcup B$ and, for every $w \in G_{\mathrm{all}}$, a family $\mathcal{A}_w = \{A_w^{(1)}, \dots, A_w^{(m)}\}$ of $m$ pairwise vertex-disjoint supports of simple absorbers for $w$ in $H_1$, each of size $2 \le |A_w^{(j)}| \le s_{**}$, such that:
+Then there exist a partition $V(H_1) = G_{\mathrm{all}} \sqcup B$ and, for every $w \in G_{\mathrm{all}}$, a family $\mathcal{A}_w = \{A_w^{(1)}, \dots, A_w^{(m)}\}$ of $m$ pairwise vertex-disjoint supports of simple absorbers for $w$ in $H_1$. Each support satisfies $2 \le |A_w^{(j)}| \le s_{**}$, and the following hold:
 \begin{enumerate}[label=(\arabic*)]
   \item every vertex $z \in V(H_1)$ belongs to $\bigcup_{j=1}^m A_w^{(j)}$ for at most $(r_1 + r_2) L_{\max}$ vertices $w \in G_{\mathrm{all}}$;
   \item $|B| \le H_{\mathrm{bd}}$;
@@ -393,11 +434,13 @@ Then there exist a partition $V(H_1) = G_{\mathrm{all}} \sqcup B$ and, for every
 \setcounter{claim}{0}\stepcounter{claimblock}
 Set $N := |H_1|$ and $T := a_0 t$.
 
-If $H_1$ is complete, then $N \ge 2m + 1$ by~(b). Identify $V(H_1)$ with $\mathbb{Z}/N$, and for each $i \in \mathbb{Z}/N$ and $j \in [m]$ set $A_i^{(j)} := \{i + 2j - 1,\, i + 2j\} \pmod{N}$. Because $N \ge 2m + 1$, these $m$ pairs are pairwise disjoint, avoid $i$, and each supports a $2$-vertex simple absorber for $i$ ($2 \le s_{**}$). Each $z \in \mathbb{Z}/N$ lies in $\bigcup_{j=1}^m A_i^{(j)}$ precisely for $i \in \{z - 2m, \dots, z - 1\} \pmod{N}$, so every vertex has load $2m \le 2m s_{**} \le L_{\max} \le (r_1 + r_2) L_{\max}$ by~(a). Taking $G_{\mathrm{all}} := V(H_1)$ and $B := \varnothing$ establishes~(1)--(3).
+If $H_1$ is complete, then $N \ge 2m + 1$ by~(b). Identify $V(H_1)$ with $\mathbb{Z}/N$. For each $i \in \mathbb{Z}/N$ and $j \in [m]$, set $A_i^{(j)} := \{i + 2j - 1,\, i + 2j\} \pmod{N}$. Since $N \ge 2m + 1$, these $m$ pairs are pairwise disjoint, avoid $i$, and each supports a $2$-vertex simple absorber for $i$ with $2 \le s_{**}$. Each $z \in \mathbb{Z}/N$ lies in $\bigcup_{j=1}^m A_i^{(j)}$ if and only if $i \in \{z - 2m, \dots, z - 1\} \pmod{N}$. Thus every vertex has load $2m \le 2m s_{**} \le L_{\max} \le (r_1 + r_2) L_{\max}$ by~(a). Taking $G_{\mathrm{all}} := V(H_1)$ and $B := \varnothing$ establishes~(1)--(3).
 
-Assume henceforth that $H_1$ is noncomplete. By Lemma~\ref{lem:tough-basics}(1), $\alpha(H_1) \le N/(T + 1) < N/T$ and $|N_{H_1}(I)| \ge T|I|$ for every nonempty independent set $I \subseteq V(H_1)$.
+Assume henceforth that $H_1$ is noncomplete. By Lemma~\ref{lem:tough-basics}(1), we have $\alpha(H_1) \le N/(T + 1) < N/T$ and $|N_{H_1}(I)| \ge T|I|$ for every nonempty independent set $I \subseteq V(H_1)$.
 
-In any greedy Round~$r$ on an active set $X_{r-1} \subseteq V(H_1)$, initialize $\operatorname{load}_r(z) := 0$ ($z \in V(H_1)$), $F_r := \varnothing$, $G_r := \varnothing$, and $B_r^{\mathrm{raw}} := \varnothing$, and process $w \in X_{r-1}$ in a fixed order. If $H_1$ contains $m$ simple absorbers for $w$ on pairwise disjoint supports $A_w^{(1)}, \dots, A_w^{(m)} \subseteq V(H_1) \setminus (F_r \cup \{w\})$, each of size at most $s_{**}$ (with absorbing paths using edges incident with $w$ in $H_1$), add $w$ to $G_r$, record $\mathcal{A}_w := \{A_w^{(1)}, \dots, A_w^{(m)}\}$, increment $\operatorname{load}_r(z)$ by $1$ for every $z \in \bigcup_{j=1}^m A_w^{(j)}$, and add to $F_r$ every vertex whose load reaches $L_{\max}$; otherwise add $w$ to $B_r^{\mathrm{raw}}$. Let $F_r^{\mathrm{end}}$ be the final saturated set. Then $\operatorname{load}_r(z) \le L_{\max}$ for all $z$, every $z \in F_r^{\mathrm{end}}$ attains load $L_{\max}$, and each $w \in G_r$ adds at most $m s_{**}$ to the total load, so double counting yields
+We first describe a single greedy Round~$r$ on an active set $X_{r-1} \subseteq V(H_1)$. Initialize $\operatorname{load}_r(z) := 0$ for all $z \in V(H_1)$, together with $F_r := \varnothing$, $G_r := \varnothing$, and $B_r^{\mathrm{raw}} := \varnothing$. Process the vertices $w \in X_{r-1}$ in a fixed order. When processing $w$, check whether $H_1$ contains $m$ simple absorbers for $w$ on pairwise disjoint supports $A_w^{(1)}, \dots, A_w^{(m)} \subseteq V(H_1) \setminus (F_r \cup \{w\})$, each of size at most $s_{**}$, with absorbing paths using edges of $H_1$ incident with $w$. If so, add $w$ to $G_r$, record $\mathcal{A}_w := \{A_w^{(1)}, \dots, A_w^{(m)}\}$, and increment $\operatorname{load}_r(z)$ by $1$ for every $z \in \bigcup_{j=1}^m A_w^{(j)}$. Also add to $F_r$ every vertex whose load reaches $L_{\max}$. Otherwise, add $w$ to $B_r^{\mathrm{raw}}$.
+
+Let $F_r^{\mathrm{end}}$ be the final saturated set at the end of Round~$r$. Then $\operatorname{load}_r(z) \le L_{\max}$ for all $z$, and every $z \in F_r^{\mathrm{end}}$ attains load $L_{\max}$. Since each $w \in G_r$ adds at most $m s_{**}$ to the total load, double counting yields
 \begin{equation}\label{eq:cascade-sat}
   |F_r^{\mathrm{end}}|
   \;\le\; \frac{1}{L_{\max}}\sum_{z \in V(H_1)} \operatorname{load}_r(z)
@@ -405,9 +448,11 @@ In any greedy Round~$r$ on an active set $X_{r-1} \subseteq V(H_1)$, initialize 
   \;\le\; \beta |X_{r-1}|.
 \end{equation}
 
-For any unsaturated failure $w \in S_r := B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}$, the saturated set $F_r^{\mathrm{now}}$ when $w$ was processed satisfies $F_r^{\mathrm{now}} \subseteq F_r^{\mathrm{end}}$ and $w \notin F_r^{\mathrm{end}}$. Hence $H_1 - F_r^{\mathrm{end}}$ contains no $m$ pairwise disjoint supports of simple absorbers for $w$ of size at most $s_{**}$, nor (as $s_*' < s_{**}$) of size at most $s_*'$. Taking inclusion-maximal collections $\mathcal{M}_w'$ and $\mathcal{M}_w$ of pairwise disjoint supports of simple absorbers for $w$ in $H_1 - F_r^{\mathrm{end}}$ of sizes at most $s_*'$ and $s_{**}$, respectively, their unions $F_w' := \bigcup_{A \in \mathcal{M}_w'} A$ and $F_w := \bigcup_{A \in \mathcal{M}_w} A$ lie in $V(H_1) \setminus (F_r^{\mathrm{end}} \cup \{w\})$ with $|F_w'| \le (m - 1) s_*' < g$ and $|F_w| \le (m - 1) s_{**} < f_0$, and $H_1 - (F_r^{\mathrm{end}} \cup F_w')$ (resp.\ $H_1 - (F_r^{\mathrm{end}} \cup F_w)$) contains no simple absorber for $w$ of size at most $s_*'$ (resp.\ $s_{**}$).
+Now consider any unsaturated failure $w \in S_r := B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}$. Let $F_r^{\mathrm{now}}$ be the saturated set at the moment $w$ was processed. Then $F_r^{\mathrm{now}} \subseteq F_r^{\mathrm{end}}$ and $w \notin F_r^{\mathrm{end}}$. Hence $H_1 - F_r^{\mathrm{end}}$ contains no $m$ pairwise disjoint supports of simple absorbers for $w$ of size at most $s_{**}$. Since $s_*' < s_{**}$, the same holds at size bound $s_*'$.
 
-\medskip\noindent\emph{Phase 1 (rounds $1 \le r \le r_1$, full-failure forwarding).}
+Let $\mathcal{M}_w'$ and $\mathcal{M}_w$ be inclusion-maximal collections of pairwise disjoint supports of simple absorbers for $w$ in $H_1 - F_r^{\mathrm{end}}$ of sizes at most $s_*'$ and $s_{**}$, respectively. Put $F_w' := \bigcup_{A \in \mathcal{M}_w'} A$ and $F_w := \bigcup_{A \in \mathcal{M}_w} A$. Both sets lie in $V(H_1) \setminus (F_r^{\mathrm{end}} \cup \{w\})$, and they satisfy $|F_w'| \le (m - 1) s_*' < g$ and $|F_w| \le (m - 1) s_{**} < f_0$. By maximality, $H_1 - (F_r^{\mathrm{end}} \cup F_w')$ contains no simple absorber for $w$ of size at most $s_*'$, and $H_1 - (F_r^{\mathrm{end}} \cup F_w)$ contains no simple absorber for $w$ of size at most $s_{**}$.
+
+\medskip\noindent\emph{Phase 1: full-failure forwarding in rounds $1 \le r \le r_1$.}
 Set $X_0 := V(H_1)$. For $r = 1, \dots, r_1$, run Round~$r$ on $X_{r-1}$ and forward all failures by setting $X_r := B_r^{\mathrm{raw}}$.
 
 \begin{claim}\label{cl:cascade-step}
@@ -415,22 +460,24 @@ For every $r \in [r_1]$, we have $|X_r| \le 2\beta |X_{r-1}| + \Delta$.
 \end{claim}
 
 \begin{claimproof}{cl:cascade-step}
-Put $S_r := B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}$, so $|X_r| \le |F_r^{\mathrm{end}}| + |S_r|$. For every $w \in S_r$, $H_1[S_r] - (F_w' \cap S_r) \subseteq H_1 - (F_r^{\mathrm{end}} \cup F_w')$ contains no simple absorber for $w$ of size at most $s_*'$, so Lemma~\ref{lem:static-bad} with parameter $g = m s_*' \ge s_*'$ gives $|S_r| \le 6 g\,\alpha(H_1[S_r])$. Let $I_r \subseteq S_r$ be a maximum independent set in $H_1[S_r]$, so $|S_r| \le 6 g |I_r|$. If $I_r = \varnothing$, then~\eqref{eq:cascade-sat} gives $|X_r| \le |F_r^{\mathrm{end}}| \le \beta |X_{r-1}| \le 2\beta |X_{r-1}| + \Delta$.
+Put $S_r := B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}$, so that $|X_r| \le |F_r^{\mathrm{end}}| + |S_r|$. For every $w \in S_r$, the graph $H_1[S_r] - (F_w' \cap S_r)$ is a subgraph of $H_1 - (F_r^{\mathrm{end}} \cup F_w')$ and therefore contains no simple absorber for $w$ of size at most $s_*'$. Applying Lemma~\ref{lem:static-bad} with parameter $g = m s_*' \ge s_*'$ gives $|S_r| \le 6 g\,\alpha(H_1[S_r])$. Let $I_r \subseteq S_r$ be a maximum independent set in $H_1[S_r]$, so that $|S_r| \le 6 g |I_r|$. If $I_r = \varnothing$, then~\eqref{eq:cascade-sat} yields $|X_r| \le |F_r^{\mathrm{end}}| \le \beta |X_{r-1}| \le 2\beta |X_{r-1}| + \Delta$.
 
-Assume $I_r \neq \varnothing$, and set $U := V(H_1) \setminus (I_r \cup F_r^{\mathrm{end}})$ and $N' := N_{H_1}(I_r) \cap U$. Since $I_r$ is independent, $|N'| \ge |N_{H_1}(I_r)| - |F_r^{\mathrm{end}}| \ge T|I_r| - |F_r^{\mathrm{end}}|$. Conversely, we must have $|N'| \le 50(f_0 + 1) F(|I_r| + \alpha(H_1)) + 4 F\,\alpha(H_1)$: otherwise Theorem~\ref{thm:core-bound} with $I_r$, $U$, and $f_0 = m s_{**} \ge 1$ would return a nonempty $I^* \subseteq I_r$, and any $w \in I^*$ with its blocker $F_w$ ($|F_w| \le f_0$) would admit a simple absorber of size at most $s_{**}$ inside $H_1[U \cup I^*] - F_w \subseteq H_1 - (F_r^{\mathrm{end}} \cup F_w)$, a contradiction.
+Assume now that $I_r \neq \varnothing$, and set $U := V(H_1) \setminus (I_r \cup F_r^{\mathrm{end}})$ and $N' := N_{H_1}(I_r) \cap U$. Since $I_r$ is independent, we have $|N'| \ge |N_{H_1}(I_r)| - |F_r^{\mathrm{end}}| \ge T|I_r| - |F_r^{\mathrm{end}}|$. We claim that $|N'| \le 50(f_0 + 1) F(|I_r| + \alpha(H_1)) + 4 F\,\alpha(H_1)$. Suppose to the contrary that the reverse inequality holds. Applying Theorem~\ref{thm:core-bound} with $I_r$, $U$, and $f_0 = m s_{**} \ge 1$ returns a nonempty subset $I^* \subseteq I_r$. For any $w \in I^*$, the blocker $F_w$ has size at most $f_0$, so $w$ admits a simple absorber of size at most $s_{**}$ inside $H_1[U \cup I^*] - F_w \subseteq H_1 - (F_r^{\mathrm{end}} \cup F_w)$. This contradicts the choice of $F_w$.
 
 Combining both bounds with $T \ge 100(f_0 + 1) F$, $50(f_0 + 1) + 4 \le 55(f_0 + 1)$, and $\alpha(H_1) < N/T$ gives
 \[
   \frac{T}{2}|I_r| \;\le\; \bigl(T - 50(f_0 + 1) F\bigr)|I_r|
   \;<\; |F_r^{\mathrm{end}}| + \frac{55(f_0 + 1) F N}{T},
 \]
-so $|I_r| \le \frac{2}{T}|F_r^{\mathrm{end}}| + \frac{110(f_0 + 1) F N}{T^2}$. Substituting into $|X_r| \le |F_r^{\mathrm{end}}| + 6 g |I_r|$ and using $T \ge 12 g$ and~\eqref{eq:cascade-sat} yields $|X_r| \le (1 + \frac{12g}{T})|F_r^{\mathrm{end}}| + \Delta \le 2\beta |X_{r-1}| + \Delta$.
+so $|I_r| \le \frac{2}{T}|F_r^{\mathrm{end}}| + \frac{110(f_0 + 1) F N}{T^2}$. Substituting this into $|X_r| \le |F_r^{\mathrm{end}}| + 6 g |I_r|$ and using $T \ge 12 g$ and~\eqref{eq:cascade-sat} yields $|X_r| \le (1 + \frac{12g}{T})|F_r^{\mathrm{end}}| + \Delta \le 2\beta |X_{r-1}| + \Delta$.
 \end{claimproof}
 
 Unrolling Claim~\ref{cl:cascade-step} over $r = 1, \dots, r_1$ from $|X_0| = N$ yields $|X_{r_1}| \le (2\beta)^{r_1} N + \Delta \sum_{i=0}^{r_1 - 1} (2\beta)^i = H_{\mathrm{bd}}$, and trivially $|X_{r_1}| \le \min\{N, H_{\mathrm{bd}}\}$. If $r_2 = 0$, setting $G_{\mathrm{all}} := \bigsqcup_{r=1}^{r_1} G_r$ and $B := X_{r_1}$ gives $V(H_1) = G_{\mathrm{all}} \sqcup B$, load at most $r_1 L_{\max}$, and $|B| \le H_{\mathrm{bd}}$, completing the proof.
 
-\medskip\noindent\emph{Phase 2 ($r_2 > 0$, rounds $r_1 + 1 \le r \le r_1 + r_2$, retirement).}
-Starting from $X_{r_1}$, run Rounds $r_1 + 1, \dots, r_1 + r_2$, retiring $B_r := B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}$ and forwarding $X_r := B_r^{\mathrm{raw}} \cap F_r^{\mathrm{end}}$. By~\eqref{eq:cascade-sat}, $|X_r| \le \beta |X_{r-1}|$, so induction and~(c) give $|X_{r_1 + r_2}| \le \beta^{r_2}|X_{r_1}| \le \beta^{r_2}\min\{N, H_{\mathrm{bd}}\} < 1$, whence $X_{r_1 + r_2} = \varnothing$. Set $G_{\mathrm{all}} := \bigsqcup_{r=1}^{r_1 + r_2} G_r$ and $B := \bigsqcup_{r=r_1 + 1}^{r_1 + r_2} B_r$. Then $V(H_1) = G_{\mathrm{all}} \sqcup B$, total load is at most $(r_1 + r_2) L_{\max}$, and $B \subseteq X_{r_1}$ gives $|B| \le H_{\mathrm{bd}}$. For~(3), given $Y \subseteq B$ (nonempty), pick $r \in \{r_1 + 1, \dots, r_1 + r_2\}$ maximizing $|Y_r|$ ($Y_r := Y \cap B_r$), so $|Y_r| \ge |Y|/r_2$. Applying Lemma~\ref{lem:static-bad} to $S := Y_r$ with blockers $F_w'$ and parameter $g \ge s_*'$ gives $|Y|/r_2 \le |Y_r| \le 6 g\,\alpha(H_1[Y_r]) \le 6 g\,\alpha(H_1[Y])$.
+\medskip\noindent\emph{Phase 2: retirement in rounds $r_1 + 1 \le r \le r_1 + r_2$ when $r_2 > 0$.}
+Starting from $X_{r_1}$, run Rounds $r_1 + 1, \dots, r_1 + r_2$. In each round, retire $B_r := B_r^{\mathrm{raw}} \setminus F_r^{\mathrm{end}}$ and forward $X_r := B_r^{\mathrm{raw}} \cap F_r^{\mathrm{end}}$. By~\eqref{eq:cascade-sat}, we have $|X_r| \le \beta |X_{r-1}|$. Induction and hypothesis~(c) therefore give $|X_{r_1 + r_2}| \le \beta^{r_2}|X_{r_1}| \le \beta^{r_2}\min\{N, H_{\mathrm{bd}}\} < 1$, whence $X_{r_1 + r_2} = \varnothing$.
+
+Set $G_{\mathrm{all}} := \bigsqcup_{r=1}^{r_1 + r_2} G_r$ and $B := \bigsqcup_{r=r_1 + 1}^{r_1 + r_2} B_r$. Then $V(H_1) = G_{\mathrm{all}} \sqcup B$, the total load on every vertex is at most $(r_1 + r_2) L_{\max}$, and $B \subseteq X_{r_1}$ gives $|B| \le H_{\mathrm{bd}}$. For~(3), let $Y \subseteq B$ be nonempty and pick $r \in \{r_1 + 1, \dots, r_1 + r_2\}$ maximizing $|Y_r|$, where $Y_r := Y \cap B_r$. Then $|Y_r| \ge |Y|/r_2$. Applying Lemma~\ref{lem:static-bad} to $S := Y_r$ with the blockers $F_w'$ and parameter $g \ge s_*'$ gives $|Y|/r_2 \le |Y_r| \le 6 g\,\alpha(H_1[Y_r]) \le 6 g\,\alpha(H_1[Y])$, completing the proof.
 \end{proof}
 
 We conclude by showing that the $\widetilde{O}(n/t^2)$ exceptional-set bound of Lemma~\ref{lem:bootstrap-cascade} is sharp up to polylogarithmic factors at polylogarithmic support scale.
@@ -444,21 +491,23 @@ Let $u \ge 2$, $d_{\mathrm{gap}} \ge 2$, and $n \ge 32 u^2 d_{\mathrm{gap}}$ be 
 \end{proposition}
 
 \begin{proof}
-Since $u, d_{\mathrm{gap}} \ge 2$, we have $8 u^2 d_{\mathrm{gap}} + 1 \le \frac{65}{64}\cdot 8 u^2 d_{\mathrm{gap}}$ and $n / (8 u^2 d_{\mathrm{gap}} + 1) \ge 256/65 > 3$, whence $k_{\mathrm{comb}} \ge 3$ and $k_{\mathrm{comb}} \ge \frac{3}{4}\cdot\frac{n}{8 u^2 d_{\mathrm{gap}} + 1} > \frac{n}{16 u^2 d_{\mathrm{gap}}}$. Set $m_{\mathrm{bag}} := \lfloor (n - k_{\mathrm{comb}})/(4u) \rfloor$ and $L := \lfloor m_{\mathrm{bag}}/(2u) \rfloor$. Because $(8 u^2 d_{\mathrm{gap}} + 1) k_{\mathrm{comb}} \le n$, we have $n - k_{\mathrm{comb}} \ge (4u)(2u)(k_{\mathrm{comb}} d_{\mathrm{gap}})$; dividing by $4u$ and $2u$ successively gives $m_{\mathrm{bag}} \ge 2u\, k_{\mathrm{comb}} d_{\mathrm{gap}}$ and $L \ge k_{\mathrm{comb}} d_{\mathrm{gap}}$.
+Since $u, d_{\mathrm{gap}} \ge 2$, we have $8 u^2 d_{\mathrm{gap}} + 1 \le \frac{65}{64}\cdot 8 u^2 d_{\mathrm{gap}}$ and $n / (8 u^2 d_{\mathrm{gap}} + 1) \ge 256/65 > 3$. Hence $k_{\mathrm{comb}} \ge 3$, and therefore $k_{\mathrm{comb}} \ge \frac{3}{4}\cdot\frac{n}{8 u^2 d_{\mathrm{gap}} + 1} > \frac{n}{16 u^2 d_{\mathrm{gap}}}$. Set $m_{\mathrm{bag}} := \lfloor (n - k_{\mathrm{comb}})/(4u) \rfloor$ and $L := \lfloor m_{\mathrm{bag}}/(2u) \rfloor$. Because $(8 u^2 d_{\mathrm{gap}} + 1) k_{\mathrm{comb}} \le n$, we have $n - k_{\mathrm{comb}} \ge (4u)(2u)(k_{\mathrm{comb}} d_{\mathrm{gap}})$. Dividing by $4u$ and then by $2u$ yields $m_{\mathrm{bag}} \ge 2u\, k_{\mathrm{comb}} d_{\mathrm{gap}}$ and $L \ge k_{\mathrm{comb}} d_{\mathrm{gap}}$.
 
-Partition $n - k_{\mathrm{comb}}$ vertices into $m_{\mathrm{bag}}$ clique bags $C_1, \dots, C_{m_{\mathrm{bag}}}$ with $|C_i| = 4u$ for $1 \le i < m_{\mathrm{bag}}$ and the remainder in the last bag: $|C_{m_{\mathrm{bag}}}| = (n - k_{\mathrm{comb}}) - 4u(m_{\mathrm{bag}} - 1) \in [4u,\, 8u - 1]$. Form the path-of-cliques host $H_0$ by making each $C_i$ a clique and adding all edges between $C_i$ and $C_{i+1}$ ($1 \le i < m_{\mathrm{bag}}$). Adjoin an independent set $I := \{w_0, \dots, w_{k_{\mathrm{comb}} - 1}\}$ ($|G| = n$), and for each $0 \le a < k_{\mathrm{comb}}$ and $0 \le j < 2u$, set $\operatorname{idx}(a, j) := 1 + a d_{\mathrm{gap}} + j L$, pick one vertex $x_{a, j} \in C_{\operatorname{idx}(a, j)}$, and join $w_a$ to $\{x_{a, 0}, \dots, x_{a, 2u - 1}\}$.
+Partition $n - k_{\mathrm{comb}}$ vertices into $m_{\mathrm{bag}}$ clique bags $C_1, \dots, C_{m_{\mathrm{bag}}}$ so that $|C_i| = 4u$ for $1 \le i < m_{\mathrm{bag}}$ and the last bag holds the remainder. Then $|C_{m_{\mathrm{bag}}}| = (n - k_{\mathrm{comb}}) - 4u(m_{\mathrm{bag}} - 1) \in [4u,\, 8u - 1]$. Form the path-of-cliques host $H_0$ by making each $C_i$ a clique and adding all edges between $C_i$ and $C_{i+1}$ for $1 \le i < m_{\mathrm{bag}}$. Adjoin an independent set $I := \{w_0, \dots, w_{k_{\mathrm{comb}} - 1}\}$, so that $|G| = n$. For each $0 \le a < k_{\mathrm{comb}}$ and $0 \le j < 2u$, set $\operatorname{idx}(a, j) := 1 + a d_{\mathrm{gap}} + j L$, pick one vertex $x_{a, j} \in C_{\operatorname{idx}(a, j)}$, and join $w_a$ to $\{x_{a, 0}, \dots, x_{a, 2u - 1}\}$.
 
-Every attachment index satisfies $\operatorname{idx}(a, j) \le 1 + (L - d_{\mathrm{gap}}) + (2u - 1)L < 2u L \le m_{\mathrm{bag}}$. For distinct pairs $(a, j) \neq (a', j')$: if $j = j'$ then $|\operatorname{idx}(a, j) - \operatorname{idx}(a', j')| = |a - a'| d_{\mathrm{gap}} \ge d_{\mathrm{gap}}$; if $j > j'$ then $\operatorname{idx}(a, j) - \operatorname{idx}(a', j') = (j - j')L - (a' - a) d_{\mathrm{gap}} \ge L - (k_{\mathrm{comb}} - 1) d_{\mathrm{gap}} \ge d_{\mathrm{gap}}$. Thus all $2u k_{\mathrm{comb}}$ attachment vertices lie in pairwise distinct bags at index distance at least $d_{\mathrm{gap}}$; each bag contains at most one vertex of $N_G(I)$, and the neighborhoods $N_G(w_a)$ are pairwise disjoint of size $2u$.
+Every attachment index satisfies $\operatorname{idx}(a, j) \le 1 + (L - d_{\mathrm{gap}}) + (2u - 1)L < 2u L \le m_{\mathrm{bag}}$. Consider two distinct pairs $(a, j)$ and $(a', j')$. If $j = j'$, then $|\operatorname{idx}(a, j) - \operatorname{idx}(a', j')| = |a - a'| d_{\mathrm{gap}} \ge d_{\mathrm{gap}}$. If $j > j'$, then $\operatorname{idx}(a, j) - \operatorname{idx}(a', j') = (j - j')L - (a' - a) d_{\mathrm{gap}} \ge L - (k_{\mathrm{comb}} - 1) d_{\mathrm{gap}} \ge d_{\mathrm{gap}}$. Thus all $2u k_{\mathrm{comb}}$ attachment vertices lie in pairwise distinct bags at index distance at least $d_{\mathrm{gap}}$. In particular, each bag contains at most one vertex of $N_G(I)$, and the neighborhoods $N_G(w_a)$ are pairwise disjoint of size $2u$.
 
-For~(1), let $Z \subseteq V(G)$ be a vertex cut ($c(G - Z) \ge 2$), let $c := c(H_0 - Z) \ge 0$ be the number of surviving host runs, and let $q \ge 0$ be the number of isolated vertices of $I \setminus Z$ in $G - Z$, so $c(G - Z) \le c + q$ (with equality when $c \le 1$, since for $c \ge 2$ a non-isolated vertex of $I \setminus Z$ may bridge two host runs).
+For~(1), let $Z \subseteq V(G)$ be a vertex cut, so that $c(G - Z) \ge 2$. Let $c := c(H_0 - Z) \ge 0$ be the number of surviving host runs, and let $q \ge 0$ be the number of isolated vertices of $I \setminus Z$ in $G - Z$. Then $c(G - Z) \le c + q$. Equality holds when $c \le 1$, whereas for $c \ge 2$ a non-isolated vertex of $I \setminus Z$ may bridge two host runs. We consider three cases.
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
-  \item \emph{Case $c \ge 2$:} Separating $H_0$ into $c$ host runs deletes at least $c - 1$ entire bags, each containing at least $4u - 1$ vertices outside $N_G(I)$, while the $q$ isolated vertices of $I \setminus Z$ have pairwise disjoint neighborhoods of size $2u$ in $Z \cap N_G(I)$. Disjoint charging yields $|Z| \ge (4u - 1)(c - 1) + 2u q > u(c + q) \ge u\,c(G - Z)$ (since $(4u - 1)(c - 1) - u c \ge 2u - 1 > 0$) and $|Z| \ge 4u - 1 > 2u$.
-  \item \emph{Case $c = 1$:} Then $q \ge 1$, giving $|Z| \ge 2u q \ge u(q + 1) \ge u\,c(G - Z)$ and $|Z| \ge 2u$.
-  \item \emph{Case $c = 0$:} Then $V(H_0) \subseteq Z$ and $q = c(G - Z) \ge 2$, giving $|Z| \ge 2u q > u q = u\,c(G - Z)$ and $|Z| \ge 4u > 2u$.
+  \item \emph{Case $c \ge 2$.} Separating $H_0$ into $c$ host runs deletes at least $c - 1$ entire bags, and each deleted bag contains at least $4u - 1$ vertices outside $N_G(I)$. Meanwhile, the $q$ isolated vertices of $I \setminus Z$ have pairwise disjoint neighborhoods of size $2u$ in $Z \cap N_G(I)$. Since $(4u - 1)(c - 1) - u c \ge 2u - 1 > 0$, disjoint charging yields $|Z| \ge (4u - 1)(c - 1) + 2u q > u(c + q) \ge u\,c(G - Z)$ and $|Z| \ge 4u - 1 > 2u$.
+  \item \emph{Case $c = 1$.} Then $q \ge 1$, giving $|Z| \ge 2u q \ge u(q + 1) \ge u\,c(G - Z)$ and $|Z| \ge 2u$.
+  \item \emph{Case $c = 0$.} Then $V(H_0) \subseteq Z$ and $q = c(G - Z) \ge 2$. Hence $|Z| \ge 2u q > u q = u\,c(G - Z)$ and $|Z| \ge 4u > 2u$.
 \end{itemize}
-Hence $\tau(G) \ge u$ and $\kappa(G) \ge 2u$. Conversely, $Z := N_G(w_0)$ ($|Z| = 2u$) keeps every bag nonempty (hence $H_0 - Z$ connected) and isolates only $w_0$, so $c(G - Z) = 2$, proving $\tau(G) = u$ and $\kappa(G) = 2u$.
+Thus $\tau(G) \ge u$ and $\kappa(G) \ge 2u$. Conversely, set $Z := N_G(w_0)$, so $|Z| = 2u$. Deleting $Z$ leaves every bag nonempty and hence leaves $H_0 - Z$ connected, while isolating only $w_0$. Therefore $c(G - Z) = 2$, which proves that $\tau(G) = u$ and $\kappa(G) = 2u$.
 
-For~(2), fix $w_a \in I$ and a multi-path absorber $(\mathcal{P}^-, \mathcal{P}^+)$ for $w_a$ in $G$ on support $S \subseteq V(G) \setminus \{w_a\}$. Then $w_a$ is an internal vertex of a unique absorbing path $P^+ \in \mathcal{P}^+$, flanked by distinct neighbors $x, y \in N_G(w_a) \subseteq S$, so $P^+ - w_a$ connects $x$ and $y$ to the endpoints of $P^+$ inside $G[S]$, while its paired base path $P^- \in \mathcal{P}^-$ joins those endpoints inside $G[S]$. Thus $x$ and $y$ lie in the same connected component of $G[S]$. Take a simple $x$--$y$ path $Q = (z_0, \dots, z_r)$ in $G[S]$ ($r \ge 1$) and let $i_0 \in [r]$ be the smallest positive index with $z_{i_0} \in N_G(I)$ (which exists since $z_r = y \in N_G(I)$). No internal vertex $z_i$ ($1 \le i < i_0$) can lie in $I$: since $I$ is independent and $w_a \notin S$, any $z_i \in I$ would force $z_{i-1} \in N_G(z_i) \subseteq N_G(I)$, contradicting disjointness of $N_G(w_a)$ and $N_G(z_1)$ (if $i = 1$) or minimality of $i_0$ (if $i \ge 2$). Hence $(z_0, \dots, z_{i_0})$ lies inside $H_0$ and joins two distinct vertices of $N_G(I)$, whose bag indices differ by at least $d_{\mathrm{gap}}$. Because edges of $H_0$ change bag index by at most $1$, we obtain $i_0 \ge d_{\mathrm{gap}}$ and $|S| \ge i_0 + 1 > d_{\mathrm{gap}}$.
+For~(2), fix $w_a \in I$ and a multi-path absorber $(\mathcal{P}^-, \mathcal{P}^+)$ for $w_a$ in $G$ on a support $S \subseteq V(G) \setminus \{w_a\}$. Then $w_a$ is an internal vertex of a unique absorbing path $P^+ \in \mathcal{P}^+$, flanked by two distinct neighbors $x, y \in N_G(w_a) \subseteq S$. The graph $P^+ - w_a$ joins $x$ and $y$ to the endpoints of $P^+$ inside $G[S]$, while the paired base path $P^- \in \mathcal{P}^-$ joins those endpoints inside $G[S]$. Thus $x$ and $y$ lie in the same connected component of $G[S]$.
+
+Take a simple $x$--$y$ path $Q = (z_0, \dots, z_r)$ in $G[S]$ with $r \ge 1$. Since $z_r = y \in N_G(I)$, there is a smallest positive index $i_0 \in [r]$ with $z_{i_0} \in N_G(I)$. We claim that no internal vertex $z_i$ ($1 \le i < i_0$) lies in $I$. Suppose to the contrary that $z_i \in I$ for some $1 \le i < i_0$. Since $I$ is independent and $w_a \notin S$, we must have $z_{i-1} \in N_G(z_i) \subseteq N_G(I)$. For $i = 1$, this contradicts the disjointness of $N_G(w_a)$ and $N_G(z_1)$, while for $i \ge 2$ it contradicts the minimality of $i_0$. Hence $(z_0, \dots, z_{i_0})$ lies in $H_0$ and joins two distinct vertices of $N_G(I)$, whose bag indices differ by at least $d_{\mathrm{gap}}$. Because every edge of $H_0$ changes the bag index by at most $1$, we obtain $i_0 \ge d_{\mathrm{gap}}$ and $|S| \ge i_0 + 1 > d_{\mathrm{gap}}$.
 \end{proof}
 
-Taking $u = \lceil t \rceil$ and $d_{\mathrm{gap}} = s_{**}$ in Proposition~\ref{prop:comb-sharp} yields an exact $u$-tough $n$-vertex graph in which $\Omega(n / (t^2 s_{**}))$ independent vertices admit no multi-path (or simple) absorber of support size at most $s_{**}$, showing that breaking past the $n/t^2$ barrier requires the larger-diameter hybrid absorbers of Section~\ref{sec:hybrid}.
+Taking $u = \lceil t \rceil$ and $d_{\mathrm{gap}} = s_{**}$ in Proposition~\ref{prop:comb-sharp} yields an $n$-vertex graph of exact toughness $u$ in which $\Omega(n / (t^2 s_{**}))$ independent vertices admit no multi-path (or simple) absorber of support size at most $s_{**}$. Thus breaking past the $n/t^2$ barrier requires the larger-diameter hybrid absorbers of Section~\ref{sec:hybrid}.
