@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
@@ -11,18 +12,20 @@ import Mathlib.Tactic.Linarith
 /-!
 # Core Definitions and Toughness Preliminaries for `SubSqrtToughness`
 
-Foundation module for the Lean 4 formalization of the `1 + n^{4/11} (ln n)^2` toughness threshold
+Foundation module for the Lean 4 formalization of the `1 + n^{2/9} (ln n)^{18}` toughness threshold
 for Hamilton-connectedness in general graphs.
 
 ## Contents
 1. Basic graph definitions and invariants: `numComponents`, `deleteVerts`, `IsTough`,
    `IsIndepSet`, `indepNum`, `extNeighbors`, `IsHamiltonPath`, `IsHamiltonConnected`,
-   `IsJHamiltonConnected`.
-2. Structural definitions: `IsRobust`, `IsBipartite`, `IsNearBipartite`, `Absorber`,
-   `IsAbsorberSupport`, `IsFan`, `IsFanFree`.
+   `IsJHamiltonConnected`, `IsKConnected`, `IsKLinked`.
+2. Structural definitions and scale parameters: `IsRobust`, `IsBipartite`, `IsNearBipartite`,
+   `Absorber`, `IsAbsorberSupport`, `AbsorberPathPair`, `MultiPathAbsorber`, and the shared
+   polylogarithmic scale functions (`s0`, `Dprime`, `Daux`, `sStarPrime`, `Dlift`, `sDoubleStar`,
+   `shyb`, `srest`, `sroute`).
 3. Explicit `Prop`-valued external combinatorial interfaces: `HaxellBoundedRankHyp`,
-   `GallaiAPathHyp`, `MengerTwoDisjointHyp`.
-4. Basic toughness, completeness, bipartiteness, and fan-freeness lemmas.
+   `GallaiAPathHyp`, `MengerTwoDisjointHyp`, `ThomasWollanLinkedHyp`, `MpxLddHyp`.
+4. Basic toughness, completeness, bipartiteness, and absorber lemmas (Lemma 2.3).
 -/
 
 namespace SubSqrtToughness
@@ -69,14 +72,32 @@ noncomputable def extNeighbors {V : Type*} [Fintype V] (G : SimpleGraph V) (X : 
 def IsHamiltonPath {V : Type*} (G : SimpleGraph V) (u v : V) : Prop :=
   ∃ p : G.Walk u v, p.IsPath ∧ ∀ x : V, x ∈ p.support
 
-/-- `G` is Hamilton-connected if every pair of distinct vertices is joined by a Hamiltonian path. -/
+/-- `G` is Hamilton-connected if `|V(G)| ≥ 3` and every pair of distinct vertices is joined by a
+Hamiltonian path. -/
 def IsHamiltonConnected {V : Type*} (G : SimpleGraph V) : Prop :=
-  ∀ u v : V, u ≠ v → IsHamiltonPath G u v
+  3 ≤ Nat.card V ∧ ∀ u v : V, u ≠ v → IsHamiltonPath G u v
 
-/-- `G` is `j`-Hamilton-connected if deleting at most `j` vertices always leaves a
-Hamilton-connected graph. -/
+/-- `G` is `j`-Hamilton-connected if `|V(G)| ≥ j + 3` and deleting at most `j` vertices always
+leaves a Hamilton-connected graph. -/
 def IsJHamiltonConnected {V : Type*} (G : SimpleGraph V) (j : ℕ) : Prop :=
-  ∀ S : Finset V, S.card ≤ j → IsHamiltonConnected (deleteVerts G S)
+  j + 3 ≤ Nat.card V ∧ ∀ S : Finset V, S.card ≤ j → IsHamiltonConnected (deleteVerts G S)
+
+/-- Standard graph-theoretic `k`-connectivity: `|V(G)| ≥ k + 1` and deleting any set of strictly
+fewer than `k` vertices leaves a connected graph. -/
+def IsKConnected {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
+  k + 1 ≤ Nat.card V ∧ ∀ S : Finset V, S.card < k → (deleteVerts G S).Connected
+
+/-- Standard `k`-linkedness: `|V(G)| ≥ 2k` and every sequence of `2k` pairwise distinct vertices
+`s₁, …, s_k, t₁, …, t_k` can be joined by pairwise vertex-disjoint simple paths `P_i` from `s_i`
+to `t_i`. -/
+def IsKLinked {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
+  2 * k ≤ Nat.card V ∧
+    ∀ (s t : Fin k → V),
+      Function.Injective s → Function.Injective t →
+      (∀ i j : Fin k, s i ≠ t j) →
+      ∃ P : ∀ i : Fin k, G.Walk (s i) (t i),
+        (∀ i : Fin k, (P i).IsPath) ∧
+        Pairwise (fun i j => ∀ x : V, x ∈ (P i).support → x ∉ (P j).support)
 
 end BasicDefs
 
@@ -106,22 +127,60 @@ def Absorber {V : Type*} (G : SimpleGraph V) (w : V) (S : Finset V) : Prop :=
       (∃ P : G.Walk a b, P.IsPath ∧ ∀ x : V, x ∈ P.support ↔ x ∈ S) ∧
       (∃ Pw : G.Walk a b, Pw.IsPath ∧ ∀ x : V, x ∈ Pw.support ↔ x = w ∨ x ∈ S)
 
-/-- `S` is an absorber support for `w` of size at most `s`. -/
+/-- `S` is a simple absorber support for `w` of size at most `s`. -/
 def IsAbsorberSupport {V : Type*} (G : SimpleGraph V) (w : V) (S : Finset V) (s : ℕ) : Prop :=
   S.card ≤ s ∧ Absorber G w S
 
-/-- An `(r, s)`-fan centered at `w` with vertex set `L`: `r` pairwise disjoint absorber supports
-for `w`, each of size at most `s`, whose union with `{w}` equals `L`. -/
-def IsFan {V : Type*} (G : SimpleGraph V) (w : V) (r s : ℕ) (L : Finset V) : Prop :=
-  w ∈ L ∧
-    ∃ supports : Fin r → Finset V,
-      Pairwise (fun i j => Disjoint (supports i) (supports j)) ∧
-      (∀ i : Fin r, IsAbsorberSupport G w (supports i) s) ∧
-      ∀ x : V, x ∈ L ↔ x = w ∨ ∃ i : Fin r, x ∈ supports i
+/-- A single base/absorbing path pair in `G` with shared distinct endpoints `src ≠ dst`. -/
+structure AbsorberPathPair {V : Type*} (G : SimpleGraph V) where
+  src : V
+  dst : V
+  ne : src ≠ dst
+  base : G.Walk src dst
+  abs : G.Walk src dst
+  base_isPath : base.IsPath
+  abs_isPath : abs.IsPath
 
-/-- `G` is `(r, s)`-fan-free if it contains no `(r, s)`-fan. -/
-def IsFanFree {V : Type*} (G : SimpleGraph V) (r s : ℕ) : Prop :=
-  ∀ (w : V) (L : Finset V), ¬ IsFan G w r s L
+/-- A multi-path absorber for root `w` on support `S` in `G` (Definition 2.2(2)): `w ∉ S`, and
+there exists a finite list of simple path pairs `((a_j, b_j), P_j^-, P_j^+)` (`a_j ≠ b_j`) whose
+base paths are pairwise vertex-disjoint and partition `S`, and whose absorbing paths are pairwise
+vertex-disjoint and partition `S ∪ {w}`. -/
+def MultiPathAbsorber {V : Type*} (G : SimpleGraph V) (w : V) (S : Finset V) : Prop :=
+  w ∉ S ∧
+    ∃ parts : List (AbsorberPathPair G),
+      parts.Pairwise (fun p q => ∀ x : V, x ∈ p.base.support → x ∉ q.base.support) ∧
+      parts.Pairwise (fun p q => ∀ x : V, x ∈ p.abs.support → x ∉ q.abs.support) ∧
+      (∀ x : V, x ∈ S ↔ ∃ p ∈ parts, x ∈ p.base.support) ∧
+      (∀ x : V, x = w ∨ x ∈ S ↔ ∃ p ∈ parts, x ∈ p.abs.support)
+
+/-- Quadratic local reflection-switch deletion and support budget `s₀(D₀) := 2 D₀² + 4 D₀ + 2`. -/
+def s0 (D₀ : ℕ) : ℕ := 2 * D₀ ^ 2 + 4 * D₀ + 2
+
+/-- Weighted robust-diameter scale `D' := ⌈2000 (ln n) (ln ln n)⌉` (Section 2.1). -/
+noncomputable def Dprime (n : ℕ) : ℕ :=
+  Nat.ceil (2000 * Real.log (n : ℝ) * Real.log (Real.log (n : ℝ)))
+
+/-- Dense auxiliary-core diameter scale `D_aux := ⌈100 (ln n) (ln ln n)⌉` (Section 2.1). -/
+noncomputable def Daux (n : ℕ) : ℕ :=
+  Nat.ceil (100 * Real.log (n : ℝ) * Real.log (Real.log (n : ℝ)))
+
+/-- Local absorber scale `s_*' := s₀(D')` (Section 2.3). -/
+noncomputable def sStarPrime (n : ℕ) : ℕ := s0 (Dprime n)
+
+/-- Lifted-union diameter scale `D_lift := (⌊D_aux / 2⌋ + 1)(D' + 2)` (Section 2.3). -/
+noncomputable def Dlift (n : ℕ) : ℕ := (Daux n / 2 + 1) * (Dprime n + 2)
+
+/-- Lifted absorber scale `s_{**} := D_aux² (D')²` (Section 2.3). -/
+noncomputable def sDoubleStar (n : ℕ) : ℕ := Daux n ^ 2 * Dprime n ^ 2
+
+/-- Hybrid switch robustness budget `s_hyb(d) := 4 d²` (Section 4.1). -/
+def shyb (d : ℕ) : ℕ := 4 * d ^ 2
+
+/-- Hybrid switch `V_rest`-projection size cap `s_rest(d) := d²` (Section 4.1). -/
+def srest (d : ℕ) : ℕ := d ^ 2
+
+/-- Hybrid switch routing-slice size cap `s_route(d, D₁) := d² (D₁ + 1)` (Section 4.1). -/
+def sroute (d D₁ : ℕ) : ℕ := d ^ 2 * (D₁ + 1)
 
 end CoreStructures
 
@@ -133,7 +192,13 @@ section ExternalInterfaces
 For a finite root set `R`, finite host set `H0`, rank bound `s`, and candidate support families
 `E u` of subsets of `H0` of size at most `s`, if every nonempty `U ⊆ R` has host-side transversal
 number strictly exceeding `(2 * s - 1) * (|U| - 1)`, then every root `u ∈ R` can be assigned a
-support `f u ∈ E u` so that the chosen supports are pairwise disjoint. -/
+support `f u ∈ E u` so that the chosen supports are pairwise disjoint.
+
+This general formulation reduces directly to Haxell's (1995) theorem on disjoint sides with
+nonempty edges of rank `1 ≤ |A| ≤ s`: overlapping `R ∩ H0` is separated by taking disjoint copies
+`R ⊕ H0`; roots with `∅ ∈ E u` are assigned `∅` first while restricting the transversal bound to
+the remaining roots; and for `s = 0` every `S ∈ E u` is `∅`, with `|U| = 1, W = ∅` giving
+nonemptiness of each `E u`. -/
 def HaxellBoundedRankHyp : Prop :=
   ∀ {V : Type u} (R H0 : Finset V) (s : ℕ) (E : V → Set (Finset V)),
     (∀ u ∈ R, ∀ S ∈ E u, S ⊆ H0 ∧ S.card ≤ s) →
@@ -192,6 +257,27 @@ def MengerTwoDisjointHyp : Prop :=
       p₁.IsPath ∧ p₂.IsPath ∧ ∀ x : V, x ∈ p₁.support → x ∉ p₂.support) ∨
     (∃ (p₁ : G.Walk a₁ b₂) (p₂ : G.Walk a₂ b₁),
       p₁.IsPath ∧ p₂.IsPath ∧ ∀ x : V, x ∈ p₁.support → x ∉ p₂.support)
+
+/-- **Thomas--Wollan Linear Linkage Theorem (2005, Corollary 1.3):**
+For every integer `k ≥ 1`, every `10k`-connected finite graph is `k`-linked. -/
+def ThomasWollanLinkedHyp : Prop :=
+  ∀ {V : Type u} [Fintype V] (F : SimpleGraph V) (k : ℕ),
+    1 ≤ k → IsKConnected F (10 * k) → IsKLinked F k
+
+/-- **Vertex-Cut Strong-Diameter Low-Diameter Decomposition (Lemma 4.1, Miller--Peng--Xu 2013):**
+For `n ≥ 5`, `1 ≤ |K| ≤ n`, nonempty `N' ⊆ V(K)`, and integer `D₁ ≥ 40 ln n`, there exists a vertex
+cut `Z₁ ⊆ V(K)` whose deletion leaves connected components of intrinsic diameter at most `D₁`,
+with `|Z₁| ≤ (60 ln n / D₁) |K|` and `|Z₁ ∩ N'| ≤ (60 ln n / D₁) |N'|`. -/
+def MpxLddHyp : Prop :=
+  ∀ {V : Type u} [Fintype V] [DecidableEq V] (n D₁ : ℕ) (K : SimpleGraph V) (N' : Finset V),
+    5 ≤ n → 1 ≤ Fintype.card V → Fintype.card V ≤ n →
+    N'.Nonempty → (40 : ℝ) * Real.log (n : ℝ) ≤ (D₁ : ℝ) →
+    ∃ Z₁ : Finset V,
+      (∀ u v : {x : V // x ∉ Z₁},
+        (deleteVerts K Z₁).Reachable u v →
+        ∃ p : (deleteVerts K Z₁).Walk u v, p.IsPath ∧ p.length ≤ D₁) ∧
+      (Z₁.card : ℝ) ≤ (60 * Real.log (n : ℝ) / (D₁ : ℝ)) * (Fintype.card V : ℝ) ∧
+      ((Z₁ ∩ N').card : ℝ) ≤ (60 * Real.log (n : ℝ) / (D₁ : ℝ)) * (N'.card : ℝ)
 
 end ExternalInterfaces
 
@@ -344,9 +430,11 @@ lemma IsHamiltonPath.of_iso {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W
 
 lemma IsHamiltonConnected.of_iso {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
     (iso : G ≃g H) (h : IsHamiltonConnected G) : IsHamiltonConnected H := by
-  intro u v huv
-  have hne : iso.symm u ≠ iso.symm v := fun heq => huv (iso.symm.injective heq)
-  simpa using (h (iso.symm u) (iso.symm v) hne).of_iso iso
+  refine ⟨?_, fun u v huv => ?_⟩
+  · rw [← Nat.card_congr iso.toEquiv]
+    exact h.1
+  · have hne : iso.symm u ≠ iso.symm v := fun heq => huv (iso.symm.injective heq)
+    simpa using (h.2 (iso.symm u) (iso.symm v) hne).of_iso iso
 
 lemma absorber_iff_toFinset {V : Type*} [DecidableEq V] {G : SimpleGraph V}
     {w : V} {S : Finset V} :
@@ -402,70 +490,82 @@ lemma Absorber.map_embedding {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph 
       · exact ⟨w, (hPwsupp w).mpr (Or.inl rfl), rfl⟩
       · exact ⟨x, (hPwsupp x).mpr (Or.inr hxS), rfl⟩
 
-lemma isFan_iff_biUnion {V : Type*} [DecidableEq V] {G : SimpleGraph V}
-    {w : V} {r s : ℕ} {L : Finset V} :
-    IsFan G w r s L ↔
-      w ∈ L ∧
-        ∃ supports : Fin r → Finset V,
-          Pairwise (fun i j => Disjoint (supports i) (supports j)) ∧
-          (∀ i : Fin r, supports i ⊆ L.erase w) ∧
-          (∀ i : Fin r, IsAbsorberSupport G w (supports i) s) ∧
-          L = insert w (Finset.univ.biUnion supports) := by
-  constructor
-  · rintro ⟨hw, supports, hdisj, habs, hL⟩
-    refine ⟨hw, supports, hdisj, ?_, habs, ?_⟩
-    · intro i x hx
-      refine Finset.mem_erase.mpr ⟨?_, (hL x).mpr (Or.inr ⟨i, hx⟩)⟩
-      rintro rfl
-      exact (habs i).2.1 hx
-    · ext x
-      simp [hL x]
-  · rintro ⟨hw, supports, hdisj, _, habs, hL⟩
-    refine ⟨hw, supports, hdisj, habs, fun x => ?_⟩
-    simp [hL]
+/-- Monotonicity of `k`-connectivity in `k`. -/
+lemma IsKConnected.mono {V : Type*} {G : SimpleGraph V} {k₁ k₂ : ℕ}
+    (h : IsKConnected G k₂) (hle : k₁ ≤ k₂) : IsKConnected G k₁ :=
+  ⟨by have := h.1; omega, fun S hS => h.2 S (by omega)⟩
 
-lemma IsFan.card_le {V : Type*} {G : SimpleGraph V} {w : V} {r s : ℕ} {L : Finset V}
-    (h : IsFan G w r s L) : L.card ≤ 1 + r * s := by
-  classical
-  rcases isFan_iff_biUnion.mp h with ⟨_, supports, _, _, habs, hL⟩
-  rw [hL]
-  calc (insert w (Finset.univ.biUnion supports)).card
-      ≤ 1 + (Finset.univ.biUnion supports).card := by
-        have := Finset.card_insert_le w (Finset.univ.biUnion supports)
-        omega
-    _ ≤ 1 + ∑ i : Fin r, (supports i).card :=
-        Nat.add_le_add_left Finset.card_biUnion_le 1
-    _ ≤ 1 + ∑ _i : Fin r, s :=
-        Nat.add_le_add_left (Finset.sum_le_sum fun i _ => (habs i).1) 1
-    _ = 1 + r * s := by simp
-
-lemma IsFanFree.induce {V : Type*} {G : SimpleGraph V} {r s : ℕ}
-    (h : IsFanFree G r s) (U : Set V) : IsFanFree (G.induce U) r s := by
-  intro w L hfan
-  rcases hfan with ⟨hw, supports, hdisj, habs, hL⟩
-  let f : G.induce U ↪g G := Embedding.induce U
-  refine h w.1 (L.map f.toEmbedding) ⟨Finset.mem_map_of_mem _ hw,
-    fun i => (supports i).map f.toEmbedding, ?_, ?_, ?_⟩
-  · intro i j hij
-    rw [Finset.disjoint_left]
-    intro x hxi hxj
-    rcases Finset.mem_map.mp hxi with ⟨a, ha, rfl⟩
-    rcases Finset.mem_map.mp hxj with ⟨b, hb, hba⟩
-    have hEq : b = a := f.injective hba
-    exact Finset.disjoint_left.mp (hdisj hij) ha (hEq ▸ hb)
-  · intro i
-    refine ⟨?_, (habs i).2.map_embedding f⟩
-    simpa using (habs i).1
+/-- Every simple `Absorber` is a 1-path `MultiPathAbsorber`. -/
+lemma Absorber.toMultiPathAbsorber {V : Type*} {G : SimpleGraph V} {w : V} {S : Finset V}
+    (h : Absorber G w S) : MultiPathAbsorber G w S := by
+  rcases h with ⟨hw, a, b, _, _, hab, ⟨P, hP, hPsupp⟩, ⟨Pw, hPw, hPwsupp⟩⟩
+  refine ⟨hw, [⟨a, b, hab, P, Pw, hP, hPw⟩], List.pairwise_singleton _ _,
+    List.pairwise_singleton _ _, ?_, ?_⟩
   · intro x
-    simp only [Finset.mem_map]
+    simp [hPsupp x]
+  · intro x
+    simp [hPwsupp x]
+
+lemma MultiPathAbsorber.two_le_card {V : Type*} {G : SimpleGraph V} {w : V} {S : Finset V}
+    (h : MultiPathAbsorber G w S) : 2 ≤ S.card := by
+  rcases h with ⟨_, parts, _, _, hbase, habs⟩
+  obtain ⟨p, hp, _⟩ := (habs w).mp (Or.inl rfl)
+  have hsrc : p.src ∈ S := (hbase p.src).mpr ⟨p, hp, p.base.start_mem_support⟩
+  have hdst : p.dst ∈ S := (hbase p.dst).mpr ⟨p, hp, p.base.end_mem_support⟩
+  exact Finset.one_lt_card.mpr ⟨p.src, hsrc, p.dst, hdst, p.ne⟩
+
+lemma MultiPathAbsorber.map_embedding {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
+    (f : G ↪g H) {w : V} {S : Finset V} (h : MultiPathAbsorber G w S) :
+    MultiPathAbsorber H (f w) (S.map f.toEmbedding) := by
+  rcases h with ⟨hw, parts, hbase_pw, habs_pw, hbase, habs⟩
+  let mapPair : AbsorberPathPair G → AbsorberPathPair H := fun p =>
+    { src := f p.src
+      dst := f p.dst
+      ne := f.injective.ne p.ne
+      base := p.base.map f.toHom
+      abs := p.abs.map f.toHom
+      base_isPath := p.base_isPath.map f.injective
+      abs_isPath := p.abs_isPath.map f.injective }
+  refine ⟨?_, parts.map mapPair, ?_, ?_, ?_, ?_⟩
+  · intro hmem
+    rcases Finset.mem_map.mp hmem with ⟨x, hx, hfx⟩
+    exact hw (f.injective hfx ▸ hx)
+  · rw [List.pairwise_map]
+    refine hbase_pw.imp fun {p q} hdisj y hy1 hy2 => ?_
+    rw [Walk.support_map, List.mem_map] at hy1 hy2
+    rcases hy1 with ⟨x1, hx1, rfl⟩
+    rcases hy2 with ⟨x2, hx2, hxEq⟩
+    exact hdisj x1 hx1 (f.injective hxEq ▸ hx2)
+  · rw [List.pairwise_map]
+    refine habs_pw.imp fun {p q} hdisj y hy1 hy2 => ?_
+    rw [Walk.support_map, List.mem_map] at hy1 hy2
+    rcases hy1 with ⟨x1, hx1, rfl⟩
+    rcases hy2 with ⟨x2, hx2, hxEq⟩
+    exact hdisj x1 hx1 (f.injective hxEq ▸ hx2)
+  · intro y
+    simp only [Finset.mem_map, List.mem_map, exists_exists_and_eq_and]
     constructor
-    · rintro ⟨y, hy, rfl⟩
-      rcases (hL y).mp hy with rfl | ⟨i, hi⟩
+    · rintro ⟨x, hxS, rfl⟩
+      rcases (hbase x).mp hxS with ⟨p, hp, hxp⟩
+      exact ⟨p, hp, by rw [Walk.support_map, List.mem_map]; exact ⟨x, hxp, rfl⟩⟩
+    · rintro ⟨p, hp, hyp⟩
+      rw [Walk.support_map, List.mem_map] at hyp
+      rcases hyp with ⟨x, hxp, rfl⟩
+      exact ⟨x, (hbase x).mpr ⟨p, hp, hxp⟩, rfl⟩
+  · intro y
+    simp only [Finset.mem_map, List.mem_map, exists_exists_and_eq_and]
+    constructor
+    · rintro (rfl | ⟨x, hxS, rfl⟩)
+      · rcases (habs w).mp (Or.inl rfl) with ⟨p, hp, hwp⟩
+        exact ⟨p, hp, by rw [Walk.support_map, List.mem_map]; exact ⟨w, hwp, rfl⟩⟩
+      · rcases (habs x).mp (Or.inr hxS) with ⟨p, hp, hxp⟩
+        exact ⟨p, hp, by rw [Walk.support_map, List.mem_map]; exact ⟨x, hxp, rfl⟩⟩
+    · rintro ⟨p, hp, hyp⟩
+      rw [Walk.support_map, List.mem_map] at hyp
+      rcases hyp with ⟨x, hxp, rfl⟩
+      rcases (habs x).mpr ⟨p, hp, hxp⟩ with rfl | hxS
       · exact Or.inl rfl
-      · exact Or.inr ⟨i, y, hi, rfl⟩
-    · rintro (rfl | ⟨i, y, hi, rfl⟩)
-      · exact ⟨w, hw, rfl⟩
-      · exact ⟨y, (hL y).mpr (Or.inr ⟨i, hi⟩), rfl⟩
+      · exact Or.inr ⟨x, hxS, rfl⟩
 
 lemma IsBipartite.induce {V : Type*} {G : SimpleGraph V} (h : IsBipartite G) (s : Set V) :
     IsBipartite (G.induce s) := by
@@ -806,6 +906,48 @@ lemma IsTough.noncomplete_card_ge {V : Type*} [Fintype V] {G : SimpleGraph V} {t
   have hScast : (S.card : ℝ) + 2 = (Fintype.card V : ℝ) := by exact_mod_cast hScard
   linarith
 
+/-- Every disconnecting vertex cut `S` in a `t`-tough graph (`t ≥ 0`) has size at least `2 * t`. -/
+lemma IsTough.cut_card_ge {V : Type*} {G : SimpleGraph V} {t : ℝ}
+    (ht : IsTough G t) (ht0 : 0 ≤ t) {S : Finset V}
+    (hS : 2 ≤ numComponents (deleteVerts G S)) :
+    2 * t ≤ (S.card : ℝ) := by
+  have hle := ht S hS
+  have hc2 : (2 : ℝ) ≤ (numComponents (deleteVerts G S) : ℝ) := by exact_mod_cast hS
+  nlinarith
+
+/-- Every noncomplete `t`-tough finite graph is `k`-connected for every `k ≤ 2 * t`
+(Lemma 2.3 connectivity bound). -/
+lemma IsTough.kConnected_of_noncomplete {V : Type*} [Fintype V] {G : SimpleGraph V} {t : ℝ}
+    (ht : IsTough G t) (hnon : G ≠ ⊤) {k : ℕ} (hk : (k : ℝ) ≤ 2 * t) :
+    IsKConnected G k := by
+  classical
+  have ht0 : 0 ≤ t := by
+    have hk0 : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+    linarith
+  have hcardR := ht.noncomplete_card_ge hnon
+  have hcard_ge : k + 2 ≤ Fintype.card V := by
+    have hR : ((k + 2 : ℕ) : ℝ) ≤ (Fintype.card V : ℝ) := by
+      push_cast
+      linarith
+    exact_mod_cast hR
+  refine ⟨by rw [Nat.card_eq_fintype_card]; omega, fun S hSk => ?_⟩
+  have hne : (Finset.univ \ S).Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]
+    intro hemp
+    have hsub : (Finset.univ : Finset V) ⊆ S := Finset.sdiff_eq_empty_iff_subset.mp hemp
+    have hle : Fintype.card V ≤ S.card := by
+      simpa [Finset.card_univ] using Finset.card_le_card hsub
+    omega
+  obtain ⟨v₀, hv₀⟩ := hne
+  have : Nonempty {x : V // x ∉ S} := ⟨⟨v₀, (Finset.mem_sdiff.mp hv₀).2⟩⟩
+  refine ⟨?_⟩
+  by_contra hnot
+  have h2 : 2 ≤ numComponents (deleteVerts G S) :=
+    (two_le_numComponents_iff_not_preconnected _).mpr hnot
+  have hcut := ht.cut_card_ge ht0 h2
+  have hSkR : (S.card : ℝ) < (k : ℝ) := by exact_mod_cast hSk
+  linarith
+
 /-- Every vertex in a noncomplete `t`-tough finite graph has degree at least `2 * t`. -/
 lemma IsTough.min_degree_ge {V : Type*} [Fintype V] {G : SimpleGraph V} {t : ℝ}
     (ht : IsTough G t) (hnon : G ≠ ⊤) (v : V) [Fintype (G.neighborSet v)] :
@@ -912,12 +1054,11 @@ lemma IsTough.indepNum_le {V : Type*} [Fintype V] {G : SimpleGraph V} {t : ℝ}
       exact_mod_cast hunion
     linarith
 
-/-- Every complete finite graph is Hamilton-connected (vacuously if `|V| < 2`, and explicitly on
-`≥ 2` vertices). -/
-lemma complete_hamiltonConnected {V : Type*} [Fintype V] {G : SimpleGraph V} (hG : G = ⊤) :
-    IsHamiltonConnected G := by
+/-- Every complete finite graph has a Hamiltonian path between any two distinct vertices. -/
+lemma complete_hamiltonPath {V : Type*} [Fintype V] {G : SimpleGraph V} (hG : G = ⊤)
+    {u v : V} (huv : u ≠ v) :
+    IsHamiltonPath G u v := by
   classical
-  intro u v huv
   let rest : Finset V := (Finset.univ.erase u).erase v
   let L : List V := rest.toList
   have hLnodup : L.Nodup := Finset.nodup_toList rest
@@ -970,10 +1111,16 @@ lemma complete_hamiltonConnected {V : Type*} [Fintype V] {G : SimpleGraph V} (hG
     · exact Or.inr (Or.inr (Or.inl hxv))
     · exact Or.inr (Or.inl ⟨hxv, hxu⟩)
 
-/-- Complete graphs on `≥ 2` vertices are Hamilton-connected. -/
+/-- Every complete finite graph on at least `3` vertices is Hamilton-connected. -/
+lemma complete_hamiltonConnected {V : Type*} [Fintype V] {G : SimpleGraph V} (hG : G = ⊤)
+    (hcard : 3 ≤ Fintype.card V) :
+    IsHamiltonConnected G :=
+  ⟨by rw [Nat.card_eq_fintype_card]; exact hcard, fun _ _ huv => complete_hamiltonPath hG huv⟩
+
+/-- Complete graphs on `≥ 3` vertices are Hamilton-connected. -/
 lemma IsTough.complete_hamiltonConnected {V : Type*} [Fintype V] {G : SimpleGraph V}
-    (hG : G = ⊤) (_hcard : 2 ≤ Fintype.card V) : IsHamiltonConnected G :=
-  SubSqrtToughness.complete_hamiltonConnected hG
+    (hG : G = ⊤) (hcard : 3 ≤ Fintype.card V) : IsHamiltonConnected G :=
+  SubSqrtToughness.complete_hamiltonConnected hG hcard
 
 /-- If `G` is a noncomplete `(t + 1)`-tough finite graph with `t ≥ 1/2` and `G - {u, v}` is
 complete for distinct `u ≠ v`, then `G` has a Hamiltonian `u`-`v` path. -/
@@ -1023,11 +1170,9 @@ lemma IsTough.hamiltonPath_of_deletePair_complete {V : Type*} [Fintype V] [Decid
   have hbv_ne : b ≠ v := hbv.ne
   have haH : a ∉ ({u, v} : Finset V) := by simp [hau_ne, hav]
   have hbH : b ∉ ({u, v} : Finset V) := by simp [hbu, hbv_ne]
-  have hHC : IsHamiltonConnected (deleteVerts G {u, v}) :=
-    SubSqrtToughness.complete_hamiltonConnected hH
   have habH : (⟨a, haH⟩ : {x : V // x ∉ ({u, v} : Finset V)}) ≠ ⟨b, hbH⟩ :=
     fun heq => hba (congrArg Subtype.val heq).symm
-  obtain ⟨pH, hpH_path, hpH_mem⟩ := hHC ⟨a, haH⟩ ⟨b, hbH⟩ habH
+  obtain ⟨pH, hpH_path, hpH_mem⟩ := complete_hamiltonPath hH habH
   let emb : deleteVerts G {u, v} ↪g G := Embedding.induce _
   have hemb_a : emb.toHom ⟨a, haH⟩ = a := rfl
   have hemb_b : emb.toHom ⟨b, hbH⟩ = b := rfl

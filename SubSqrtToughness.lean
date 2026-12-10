@@ -1,6 +1,9 @@
 import SubSqrtToughness.Defs
-import SubSqrtToughness.Decomposition
-import SubSqrtToughness.ReflectionSwitch
-import SubSqrtToughness.ClosureAndGallai
-import SubSqrtToughness.MultiPathCascade
-import SubSqrtToughness.PathOfCliques
+import SubSqrtToughness.CoreDecomp
+import SubSqrtToughness.ReflectionCore
+import SubSqrtToughness.BootstrapCascade
+import SubSqrtToughness.CombSharpness
+import SubSqrtToughness.HybridSwitch
+import SubSqrtToughness.HybridPass
+import SubSqrtToughness.FixedPoint
+import SubSqrtToughness.ClosureAndAssembly
