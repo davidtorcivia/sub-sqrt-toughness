@@ -7,6 +7,8 @@
 
 Companion repository for the manuscript *Toughness $n^{2/9+o(1)}$ implies Hamilton-connectedness* ([`paper/main.pdf`](paper/main.pdf)) by David Torcivia (developed with AI research and writing assistance from Gemini, Codex, and Claude).
 
+**Status:** No human has reviewed the Lean statement or proof, and the manuscript has not been refereed.
+
 ## Main Results
 
 - **Hamilton-connectedness at $n^{2/9+o(1)}$ toughness (Theorem 1.1 & Corollary 1.2):** For all sufficiently large $n$, every $n$-vertex graph $G$ (with no forbidden subgraphs or degree assumptions) satisfying
